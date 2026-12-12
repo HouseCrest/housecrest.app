@@ -2,27 +2,138 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'none'">
-<title>House Crest privacy</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>House Crest: privacy</title>
+<meta name="description" content="What House Crest can see, where your things are kept, what leaves your Google account, and how to delete everything.">
 <link rel="icon" href="../icons/favicon.ico">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:#f6f3ee;--text:#1b1f2a;--muted:#6b7280;--line:#d9d2c5}
-@media (prefers-color-scheme:dark){:root{--bg:#0b0f17;--text:#f3f4f6;--muted:#9ca3af;--line:#2a3344}}
-body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-main{max-width:560px;margin:0 auto;padding:40px 20px 60px}
-h1{font-family:Georgia,"Times New Roman",serif;font-size:28px;margin:0 0 12px}
-p{margin:0 0 14px}.m{color:var(--muted)}
-footer{border-top:1px solid var(--line);margin-top:28px;padding-top:14px;font-size:15px}
-a{color:inherit}
+/* House Crest privacy page (36f release 3). Lives at housecrest.app/privacy/ (pwa/families/privacy/index.html once the site repo has it).
+   The look-up lines are word for word from lookups/WHAT_IS_SENT.md (preview/test_setup36f.mjs checks they match). No script. */
+:root{
+  --ground:#F2ECE0; --card:#FBF8F1; --ink:#211D18; --muted:#5F574B; --line:#D9CDB6; --accent:#7B2027; --gold:#7F5E12;
+  --display:"Playfair Display", Georgia, "Times New Roman", serif;
+  --body:Outfit, "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --ground:#111317; --card:#1A1D22; --ink:#EFE8DA; --muted:#B5AC9C; --line:#2E333B; --accent:#E58A8F; --gold:#DDBA68;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.65 var(--body);
+  padding:0 max(18px, env(safe-area-inset-right, 0px)) 0 max(18px, env(safe-area-inset-left, 0px))}
+main{max-width:680px;margin:0 auto;padding:36px 0 56px;display:grid;gap:34px}
+h1,h2{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(34px,7vw,48px);font-weight:700}
+h2{font-size:clamp(23px,4.2vw,28px);font-weight:700}
+p{margin:0}
+a{color:var(--accent)}
+section{display:grid;gap:12px}
+.eyebrow{font:600 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.lead{font-size:19px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:grid;gap:12px}
+ul{margin:0;padding-left:20px;display:grid;gap:10px}
+li::marker{color:var(--gold)}
+.muted{color:var(--muted)}
+.big{font-size:19px;font-weight:600}
+footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--muted);font-size:15px}
+footer .brand{font:700 17px/1 var(--display);color:var(--ink)}
+@media (max-width:640px){ main{padding-top:24px;gap:28px} .card{padding:18px} }
 </style>
 </head>
 <body>
 <main>
-<h1>Privacy</h1>
-<p>Your family's things are kept in your family's own Google account, in your own copy of House Crest. This site only holds the app itself.</p>
-<p class="m">The full privacy page, with exactly what the app can see and what it sends, is coming soon.</p>
-<footer><a href="../start/">House Crest</a></footer>
+
+  <header style="display:grid;gap:12px">
+    <p class="eyebrow">House Crest</p>
+    <h1>Your house, your Google account</h1>
+    <p class="lead">House Crest runs as your own copy, inside your own Google account. This page says what it can see, where your things are kept, the little that ever leaves your account, and how to delete everything.</p>
+  </header>
+
+  <section aria-labelledby="who">
+    <h2 id="who">Who can see your things</h2>
+    <div class="card">
+      <p class="big">Only your house.</p>
+      <p>When you make your copy, the app and everything you put in it live in a Google Sheet in your Google Drive. House Crest has no copy of it, no account for you, and no way to open it. Nobody else can see it unless you share the Sheet yourself.</p>
+      <p>The phones in your house join with a one-time QR code from Set up. Each phone gets its own sign-in, and grown-up settings need the house password.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="see">
+    <h2 id="see">What your copy can see</h2>
+    <div class="card">
+      <p>When you run Set up, Google asks you to allow your copy to:</p>
+      <ul>
+        <li><strong>See and change the House Crest Sheet</strong>, where your lists, meals, reminders and notes are kept.</li>
+        <li><strong>Make and use a House Crest calendar</strong> in your Google Calendar, for the events you add in the app.</li>
+        <li><strong>Keep a House Crest folder in your Google Drive</strong>, for photos, receipts and a nightly backup of the Sheet.</li>
+        <li><strong>Fetch public information from the web</strong>, such as the weather, and a recipe from a link you give it.</li>
+        <li><strong>Send an email from your account</strong>, only when you ask it to (for example sending accounts to your accountant).</li>
+      </ul>
+      <p class="muted">All of this happens inside your Google account, as you. It does not read your other files, your email or your other calendars.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="leaves">
+    <h2 id="leaves">What leaves your Google account</h2>
+    <div class="card">
+      <p>Nothing you type is sent to House Crest. A few things are asked of outside services so the app can show them:</p>
+      <ul>
+        <li><strong>Weather, sky, flooding, air quality and power cuts.</strong> Your home position, from your postcode, is sent to the free public services that give these (for example Open-Meteo, the Environment Agency and your power network).</li>
+        <li><strong>Your postcode or town</strong>, when you type it in Set up or Admin, is looked up (postcodes.io or Open-Meteo) to find your area. The first half of your postcode is sent to the National Grid's carbon intensity service, to show how green the electricity is.</li>
+        <li><strong>A recipe link</strong>, when you add a recipe from a web page, is opened to read the recipe.</li>
+        <li><strong>Trips.</strong> The country and currency of a trip you add are sent to free public services for the exchange rate and that country's bank holidays.</li>
+        <li><strong>Energy</strong>, only if you connect your own Octopus Energy account in Admin: your key is used to fetch your own meter readings from Octopus. It stays in your copy.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="lookups">
+    <h2 id="lookups">The look-ups, word for word</h2>
+    <div class="card">
+      <p>Every look-up is also sent your household code: a random code made in your own copy of House Crest, linked to no name, email or Google account. It is used only to count today's look-ups, so that one household cannot use up a service for everyone; the count is forgotten within a day.</p>
+      <p>The look-ups keep nothing about what was asked and cannot tell who asked: the question comes from Google's servers running your own copy, not from your phone. Each one can be switched off in Admin, and then nothing is sent.</p>
+      <ul>
+        <li><strong>Trains.</strong> When you have a train journey saved, the station codes of the journey (for example LDS and YRK) and how far ahead to look are sent to National Rail through House Crest's train look-up, to get the live times. The look-up keeps nothing.</li>
+        <li><strong>Fuel prices.</strong> Your home position, or your phone's position when you tap Near me, rounded to about 1 km, with the fuel and how many miles to look, is sent to House Crest's fuel look-up. It picks the cheapest stations near you from the public Fuel Finder prices. The look-up keeps nothing about you; it holds only the public price list.</li>
+        <li><strong>Chargers.</strong> Your home position, or your phone's position when you tap Near me, rounded to about 1 km, with how many miles to look, is sent to Open Charge Map through House Crest's charger look-up. The look-up keeps nothing.</li>
+        <li><strong>Car look-ups.</strong> When you add a car or check one, its number plate is sent to DVLA through House Crest's car look-up to get the MOT and tax dates. The look-up keeps nothing and cannot tell who asked.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="phones">
+    <h2 id="phones">On your phones</h2>
+    <div class="card">
+      <p>Each phone keeps a copy of what it last saw, so the app opens quickly and works without a signal. The screens themselves come from housecrest.app; your things come only from your own copy.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="delete">
+    <h2 id="delete">How to delete everything</h2>
+    <div class="card">
+      <ul>
+        <li><strong>Delete the House Crest Sheet</strong> from your Google Drive. That deletes your house and the app with it.</li>
+        <li>If you want them gone too, delete the <strong>House Crest</strong> folder in your Drive and the <strong>House Crest</strong> calendar in Google Calendar.</li>
+        <li>On each phone, remove the House Crest icon from the home screen.</li>
+      </ul>
+      <p class="muted">There is no account with us to close, and nothing of yours is left with House Crest.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="ask">
+    <h2 id="ask">Questions</h2>
+    <div class="card">
+      <p>Email <a href="mailto:housecrestapp@gmail.com">housecrestapp@gmail.com</a>.</p>
+    </div>
+  </section>
+
+  <footer><span class="brand">House Crest</span><a href="../start/">Get started</a><span>Last changed 11 December 2026</span></footer>
 </main>
 </body>
 </html>
