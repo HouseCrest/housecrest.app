@@ -5,245 +5,309 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>House Crest: get started</title>
-<meta name="description" content="A free app for your family's calendar, shopping, meals, reminders and notes, kept in your own Google account.">
+<title>House Crest: the free family app</title>
+<meta name="description" content="The family calendar, meals, shopping list, reminders and the car, in one app the whole house shares. Free, no adverts, and private to your family.">
 <link rel="icon" href="../icons/favicon.ico">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap">
 <style>
-/* House Crest start page (36f release 3). Lives at housecrest.app/start/ (pwa/families/start/index.html once the site repo has it).
-   No script. Light first; dark follows the phone. Fonts: Outfit for text, Playfair Display for headings and the family name. */
+/* House Crest start page (36f, rewritten 12 Dec 2026 to sell first and keep set-up to three steps). Lives at housecrest.app/start/
+   (pwa/families/start/index.html; guide/start.html is the same file). No script. Light first; dark follows the phone.
+   Fonts: Outfit for text, Playfair Display for headings. Screens in img/ are the app's own preview (House Smith), light and dark. */
 :root{
-  --ground:#F2ECE0; --card:#FBF8F1; --card2:#F5EFE3; --ink:#211D18; --muted:#5F574B; --line:#D9CDB6;
-  --accent:#7B2027; --accent-ink:#FFFFFF; --gold:#7F5E12; --field:#6E1C22; --field-deep:#561419; --rim:#C9A04A;
-  --soft:#F1E4DA;
+  --ground:#F2ECE0; --ground2:#EAE2D2; --card:#FBF8F1; --ink:#211D18; --muted:#5F574B; --line:#DCD0B9;
+  --accent:#7B2027; --accent-ink:#FFFFFF; --gold:#8A6A1C; --gilt:#C9A04A; --field:#6E1C22; --field-deep:#4E1217;
+  --bezel:#1C1A17; --shadow:0 24px 48px -18px rgba(60,40,20,.35);
   --display:"Playfair Display", Georgia, "Times New Roman", serif;
   --body:Outfit, "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 @media (prefers-color-scheme: dark){:root{
-  --ground:#111317; --card:#1A1D22; --card2:#20242A; --ink:#EFE8DA; --muted:#B5AC9C; --line:#2E333B;
-  --accent:#E58A8F; --accent-ink:#1A1D22; --gold:#DDBA68; --field:#7B2027; --field-deep:#5E171D; --rim:#DDBA68;
-  --soft:#2A2024;
+  --ground:#111317; --ground2:#16191E; --card:#1B1E23; --ink:#EFE8DA; --muted:#B3AA9A; --line:#2D3239;
+  --accent:#E58A8F; --accent-ink:#1A1D22; --gold:#DDBA68; --gilt:#DDBA68; --field:#7B2027; --field-deep:#4A1116;
+  --bezel:#000; --shadow:0 24px 48px -18px rgba(0,0,0,.7);
 }}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.6 var(--body);
-  padding:0 max(18px, env(safe-area-inset-right, 0px)) 0 max(18px, env(safe-area-inset-left, 0px))}
-main{max-width:760px;margin:0 auto;padding:36px 0 56px;display:grid;gap:52px}
-h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
-h1{font-size:clamp(38px,8vw,58px);font-weight:700;letter-spacing:-.01em}
-h2{font-size:clamp(26px,4.6vw,34px);font-weight:700}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.6 var(--body)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px))}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(42px,7.4vw,72px);font-weight:700;letter-spacing:-.015em}
+h1 em,h2 em{font-style:italic;font-weight:600;color:var(--accent)}
+h2{font-size:clamp(30px,4.6vw,44px);font-weight:700;letter-spacing:-.01em}
 h3{font-size:20px;font-weight:600}
 p{margin:0}
 a{color:var(--accent)}
-.eyebrow{font:600 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.lead{font-size:19px;color:var(--muted);max-width:34em}
-.muted{color:var(--muted)}
+.eyebrow{font:600 12.5px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:7px;height:7px;background:var(--gilt);transform:rotate(45deg)}
+.lead{font-size:clamp(18px,2.2vw,21px);color:var(--muted);max-width:30em}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font:700 21px/1 var(--display);color:var(--ink);text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:9px}
+.top a.small{font-weight:500;font-size:15px;color:var(--muted);text-decoration:none}
+
+/* the button */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:var(--accent-ink);text-decoration:none;
+  font:600 19px/1 var(--body);padding:19px 30px;border-radius:16px;box-shadow:0 10px 22px -8px rgba(123,32,39,.55)}
+.btn::after{content:"\2192";font-weight:500}
+.btn:focus-visible{outline:3px solid var(--gilt);outline-offset:3px}
+.fine{font-size:15px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+.fine span{display:inline-flex;align-items:center;gap:6px}
+.fine span::before{content:"\2713";color:var(--gold);font-weight:700}
 
 /* hero */
-.hero{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
-.hero .text{display:grid;gap:14px}
-.crest{width:150px;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(33,29,24,.18))}
-.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:6px}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--accent-ink);text-decoration:none;
-  font:600 18px/1 var(--body);padding:17px 24px;border-radius:14px;box-shadow:0 6px 16px rgba(123,32,39,.22)}
-.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.time{font-size:15px;color:var(--muted)}
-.time b{color:var(--ink);font-weight:600}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:28px 0 64px}
+.hero .text{display:grid;gap:22px;align-content:center}
+.cta{display:grid;gap:14px;justify-items:start;margin-top:6px}
 
-/* three promises */
-.promises{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:8px;align-content:start}
-.card p{color:var(--muted);font-size:16px}
-.tag{justify-self:start;font:600 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+/* phones */
+.phone{position:relative;width:min(300px,78vw);margin:0 auto;background:var(--bezel);border-radius:46px;padding:11px;box-shadow:var(--shadow)}
+.phone img{display:block;width:100%;height:auto;border-radius:36px}
+.phone.sm{width:min(260px,72vw)}
+.hero .phone{transform:rotate(2deg)}
+.hero .badge{position:absolute;left:-46px;bottom:70px;width:110px;filter:drop-shadow(0 14px 22px rgba(33,29,24,.35));transform:rotate(-6deg)}
+.hero .badge svg{width:100%;height:auto;display:block}
 
-/* the five steps */
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
-.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;grid-template-columns:48px 1fr;gap:16px}
-.step .n{width:48px;height:48px;border-radius:50%;background:var(--field);color:#F6E7C4;display:grid;place-items:center;font:700 22px/1 var(--display)}
-.step .body{display:grid;gap:10px;min-width:0}
+/* promise strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:84px}
+.strip div{background:var(--card);padding:20px 18px;display:grid;gap:4px}
+.strip b{font:700 19px/1.2 var(--display)}
+.strip span{font-size:15px;color:var(--muted)}
+
+/* feature rows */
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:96px}
+.feature .text{display:grid;gap:16px}
+.feature.flip .text{order:2}
+.feature p{color:var(--muted);font-size:18px;max-width:28em}
+.ticks{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px}
+.ticks li{display:flex;gap:10px;align-items:baseline}
+.ticks li::before{content:"";flex:none;width:8px;height:8px;background:var(--gilt);transform:rotate(45deg) translateY(-2px)}
+
+/* and more */
+.more{margin-bottom:96px;display:grid;gap:22px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 18px;display:grid;gap:4px}
+.tile b{font-weight:600;font-size:16.5px}
+.tile span{font-size:14.5px;color:var(--muted);line-height:1.45}
+.note{color:var(--muted)}
+
+/* crest */
+.crestband{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:40px 44px;margin-bottom:96px}
+.crestband .crest{width:170px;height:auto;display:block;filter:drop-shadow(0 14px 22px rgba(33,29,24,.28))}
+.crestband .text{display:grid;gap:12px}
+.crestband .name{font:700 30px/1 var(--display)}
+.crestband p{color:var(--muted);font-size:18px;max-width:30em}
+
+/* set-up */
+.setup{display:grid;gap:26px;margin-bottom:96px}
+.setup .head{display:grid;gap:12px;max-width:40em}
+.setup .head p{color:var(--muted);font-size:18px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:12px;align-content:start}
+.step .n{width:46px;height:46px;border-radius:50%;background:var(--field);color:#F3DDA0;display:grid;place-items:center;font:700 22px/1 var(--display);box-shadow:inset 0 0 0 2px var(--gilt)}
 .step p{color:var(--muted);font-size:16px}
-
-/* small drawn pictures of what each step looks like (no images to load) */
-.pic{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px;font-size:14px;line-height:1.35;max-width:440px}
-.pic .bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.pic .chip{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 9px;color:var(--ink)}
-.pic .chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
-.pic .dlg{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:8px}
-.pic .dlg b{font-weight:600}
-.pic .row{display:flex;justify-content:flex-end;gap:8px}
-.pic .link{color:var(--accent);text-decoration:underline}
-.pic .warn{font-weight:600}
-.pic .arrow{color:var(--gold);font-weight:600}
-.pic .field{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 9px;color:var(--muted)}
-.pic .qr{width:64px;height:64px;border-radius:6px;background:
-  conic-gradient(from 90deg at 30% 30%, var(--ink) 25%, transparent 0) 0 0/16px 16px, var(--card);border:4px solid var(--card)}
-.pic .phone{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;justify-items:center;max-width:220px}
-.pic .app{width:38px;height:38px;border-radius:10px;background:var(--line)}
-.pic .app.me{background:#211D18;display:grid;place-items:center}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-
-/* inside */
-.inside{display:flex;flex-wrap:wrap;gap:10px}
-.inside span{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:500}
+.tip{background:var(--ground2);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.45;color:var(--muted)}
+.tip b{color:var(--ink);font-weight:600}
+.done{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--gilt);border-radius:20px;padding:20px 24px}
+.done .tickc{flex:none;width:44px;height:44px;border-radius:50%;background:var(--gilt);color:#211D18;display:grid;place-items:center;font:700 22px/1 var(--body)}
+.done p{font-size:17px}
+.done b{font-weight:600}
 
 /* questions */
+.faq{display:grid;gap:22px;margin-bottom:96px}
 .qa{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.qa .card h3{font-size:18px}
+.qa div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:grid;gap:6px}
+.qa h3{font-size:19px}
+.qa p{color:var(--muted);font-size:16px}
 
-footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;color:var(--muted);font-size:15px}
-footer .brand{font:700 17px/1 var(--display);color:var(--ink)}
+/* last call */
+.final{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--field) 0%,var(--field-deep) 100%);color:#F6EAD0;border-radius:30px;
+  padding:48px 44px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;margin-bottom:56px}
+.final h2{color:#FFF6E2}
+.final p{color:#E9D6B8;font-size:18px;margin-top:10px}
+.final .btn{background:#F3DDA0;color:#3A1014;box-shadow:0 10px 22px -8px rgba(0,0,0,.5)}
 
-@media (max-width:640px){
-  main{gap:40px;padding-top:24px}
-  .hero{grid-template-columns:1fr;gap:18px}
-  .hero .crest{grid-row:1;width:104px}
-  .promises,.qa,.two{grid-template-columns:1fr}
-  .step{grid-template-columns:1fr;gap:12px;padding:18px}
-  .step .n{width:40px;height:40px;font-size:19px}
-  .btn{width:100%;justify-content:center}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;color:var(--muted);font-size:15px}
+footer .b{font:700 17px/1 var(--display);color:var(--ink)}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;gap:44px;padding-top:12px}
+  .hero .badge{left:-18px;width:86px}
+  .strip{grid-template-columns:1fr 1fr;margin-bottom:64px}
+  .feature,.feature.flip{grid-template-columns:1fr;gap:28px;margin-bottom:72px}
+  .feature.flip .text{order:0}
+  .tiles{grid-template-columns:1fr 1fr}
+  .crestband{grid-template-columns:1fr;padding:30px 24px;gap:22px;margin-bottom:72px}
+  .crestband .crest{width:130px}
+  .steps,.qa{grid-template-columns:1fr}
+  .final{grid-template-columns:1fr;padding:36px 26px}
+  .more,.setup,.faq{margin-bottom:72px}
+}
+@media (max-width:520px){
+  .btn{width:100%}
+  .cta{justify-items:stretch}
+  .strip div{padding:16px 14px}
+  .strip b{font-size:17px}
 }
 </style>
 </head>
 <body>
-<main>
+<div class="wrap">
 
-  <header class="hero">
-    <div class="text">
-      <p class="eyebrow">House Crest</p>
-      <h1>House Smith</h1>
-      <p class="lead">Your family's calendar, shopping, meals, reminders and notes, together on every phone in the house. Free, and kept in your own Google account.</p>
-      <div class="cta">
-        <!-- template/push.ps1 writes the template Sheet's "Make a copy" link into this href -->
-        <a id="make-copy" class="btn" href="https://docs.google.com/spreadsheets/d/1t6k4NarvE2k45UK4SwtN_yhvANT-F5Ag55Fb6ELewF0/copy" rel="noopener">Make my copy</a>
-        <span class="time"><b>About 10 minutes</b>, once, by whoever sets it up</span>
-      </div>
+<nav class="top" aria-label="House Crest">
+  <span class="brand"><img src="../icons/icon-192.png" alt="" width="34" height="34">House Crest</span>
+  <a class="small" href="../privacy/">Privacy</a>
+</nav>
+
+<header class="hero">
+  <div class="text">
+    <p class="eyebrow">The free family app</p>
+    <h1>Your whole house, <em>on every phone.</em></h1>
+    <p class="lead">The family calendar, dinners, the shopping list, reminders and the car, in one app you all share. Free, with no adverts, and only your family can see it.</p>
+    <div class="cta">
+      <!-- template/push.ps1 writes the template's "Make a copy" link into every a#make-copy... href -->
+      <a id="make-copy" class="btn" href="https://docs.google.com/spreadsheets/d/1t6k4NarvE2k45UK4SwtN_yhvANT-F5Ag55Fb6ELewF0/copy" rel="noopener">Make my copy</a>
+      <p class="fine"><span>Free for good</span><span>Ready in about 10 minutes</span><span>Nothing to download</span></p>
     </div>
-    <svg class="crest" viewBox="0 0 100 120" role="img" aria-label="An example crest: a shield with a brushed gold letter S"><defs><path id="hc-sh" d="M3 5Q50 14 97 5L97 70A47 47 0 0 1 3 70Z"/><clipPath id="hc-in"><use href="#hc-sh"/></clipPath><linearGradient id="hc-gu" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="120"><stop offset="0" stop-color="#F1D88E"/><stop offset=".5" stop-color="#D4AE55"/><stop offset="1" stop-color="#A9822F"/></linearGradient><linearGradient id="hc-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1D88E"/><stop offset=".5" stop-color="#D4AE55"/><stop offset="1" stop-color="#A9822F"/></linearGradient><pattern id="hc-sc" width="8" height="7" patternUnits="userSpaceOnUse"><path d="M0 7A4 4 0 0 1 8 7M-4 3.5A4 4 0 0 1 4 3.5M4 3.5A4 4 0 0 1 12 3.5" fill="none" stroke="#000" stroke-opacity=".34" stroke-width=".9"/></pattern><radialGradient id="hc-dome" cx=".35" cy=".25" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".30"/></radialGradient><linearGradient id="hc-mg" gradientUnits="userSpaceOnUse" x1="20" y1="24" x2="80" y2="96"><stop offset="0" stop-color="#fff"/><stop offset=".42" stop-color="#fff"/><stop offset=".62" stop-color="#000"/></linearGradient><linearGradient id="hc-mh" gradientUnits="userSpaceOnUse" x1="20" y1="24" x2="80" y2="96"><stop offset=".38" stop-color="#000"/><stop offset=".58" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="hc-ml" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="120"><use href="#hc-sh" fill="none" stroke="url(#hc-mg)" stroke-width="4.4"/><use href="#hc-sh" fill="none" stroke="#000" stroke-width="2.8"/></mask><mask id="hc-md" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="120"><use href="#hc-sh" fill="none" stroke="url(#hc-mh)" stroke-width="16"/><use href="#hc-sh" fill="none" stroke="#000" stroke-width="14.4"/></mask></defs><use href="#hc-sh" fill="#6E1C22"/><g clip-path="url(#hc-in)"><path d="M100 0V120H0Z" fill="#000" fill-opacity=".32"/><path d="M100 0L0 120" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1.1"/><path d="M100 0V120H0Z" fill="url(#hc-sc)"/><use href="#hc-sh" fill="url(#hc-dome)"/></g><use href="#hc-sh" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="19.6" clip-path="url(#hc-in)"/><use href="#hc-sh" fill="none" stroke="url(#hc-gu)" stroke-width="16" clip-path="url(#hc-in)"/><use href="#hc-sh" fill="none" stroke="#000" stroke-opacity=".26" stroke-width="16" clip-path="url(#hc-in)"/><use href="#hc-sh" fill="none" stroke="url(#hc-gu)" stroke-width="9.4" clip-path="url(#hc-in)"/><rect width="100" height="120" fill="#5E4310" fill-opacity=".5" mask="url(#hc-md)" clip-path="url(#hc-in)"/><rect width="100" height="120" fill="#FFF1BF" fill-opacity=".6" mask="url(#hc-ml)" clip-path="url(#hc-in)"/><use href="#hc-sh" fill="none" stroke="#211D18" stroke-opacity=".7" stroke-width="2.8" clip-path="url(#hc-in)"/><path id="hc-S" transform="translate(24.73 27.1) scale(0.184)" fill="#F1D88E" fill-rule="evenodd" d="M274 0l-6 5-7 4 1 2-4 3 0 2-3 2-9 5-2 0-2-2-14 4-5 0-2-2 3-2 8-2-13 3-14 0-2 1-4 0-4-1-1-2-2 0-6 3-8 0-18 5-9 1-27 10-14 8-5 0-8 6-10 6-2 5-6 3-1 0-2 2 0 2-3 2-4 4 1 1 0 2-8 8 1 2-4 7 1 4-2 6 0 1 2 3-1 7 3 5 0-2 1-2 2 3 1 4 6 5 0 2 6 3 3 1 5 3 4 1 1 2 8 1 3 2 4 0 6 2 41 7 26 6 9 5 6 5 2 5-1 5-3 6-4 5-9 8-21 17-11 8-7 3-1 2 1 1-2 1-10 4-6 4-6 2-9 5-28 10 28-8 4-2 7 0 0 1-1 1-27 10-41 12-7 4-4 0-2 1 0 2-1 1-11 4-1 2-11 5-12 10 9-5 12-4 0-3 2-1 3 0 4-2 5 0 2-2 4-1 15 0 17-2 2 1 0 2-17 4-3 0 5 0 22-3 5 0 29-5 1 1 1 1-4 3 1 1 4 0 20-8 9-4 2 0 0 2 2-1 4-1 6-4 3 0 5-3 2-1 11-8 7-4 2 1 1 0 5-5 3-1 4-4 5-2 2-3 3-2 4-5 6-5 0-2 3-4 3-6 1-1 1 1 0 2 4-7 1-6 4-8 1-7 0-4-1 2-1-1 2-8-2-5 0-3-1-2 0 1-1 1-2-3 0-3-7-10 0-2-3-2-2 0-4-3 0-2-5-3-6-1-2-3-24-7-17-3-31-4-21-3-10-4-3-4 0-5 6-9 14-13 6-3 8-7 8-3 1-1 0-2 2-2 6-2 3 0 6-3 13-5 6 0 3-2 12-3 11-3 11-3-3 0-20 5-5-2 2-2 24-6 2-1 12-2 12-6 3-3 4 0 4-2 3-4 5-2 0-2-2 0-1-2 12-10z"/><path transform="translate(25.23 28.1) scale(0.184)" fill="#000" fill-opacity=".55" fill-rule="evenodd" d="M274 0l-6 5-7 4 1 2-4 3 0 2-3 2-9 5-2 0-2-2-14 4-5 0-2-2 3-2 8-2-13 3-14 0-2 1-4 0-4-1-1-2-2 0-6 3-8 0-18 5-9 1-27 10-14 8-5 0-8 6-10 6-2 5-6 3-1 0-2 2 0 2-3 2-4 4 1 1 0 2-8 8 1 2-4 7 1 4-2 6 0 1 2 3-1 7 3 5 0-2 1-2 2 3 1 4 6 5 0 2 6 3 3 1 5 3 4 1 1 2 8 1 3 2 4 0 6 2 41 7 26 6 9 5 6 5 2 5-1 5-3 6-4 5-9 8-21 17-11 8-7 3-1 2 1 1-2 1-10 4-6 4-6 2-9 5-28 10 28-8 4-2 7 0 0 1-1 1-27 10-41 12-7 4-4 0-2 1 0 2-1 1-11 4-1 2-11 5-12 10 9-5 12-4 0-3 2-1 3 0 4-2 5 0 2-2 4-1 15 0 17-2 2 1 0 2-17 4-3 0 5 0 22-3 5 0 29-5 1 1 1 1-4 3 1 1 4 0 20-8 9-4 2 0 0 2 2-1 4-1 6-4 3 0 5-3 2-1 11-8 7-4 2 1 1 0 5-5 3-1 4-4 5-2 2-3 3-2 4-5 6-5 0-2 3-4 3-6 1-1 1 1 0 2 4-7 1-6 4-8 1-7 0-4-1 2-1-1 2-8-2-5 0-3-1-2 0 1-1 1-2-3 0-3-7-10 0-2-3-2-2 0-4-3 0-2-5-3-6-1-2-3-24-7-17-3-31-4-21-3-10-4-3-4 0-5 6-9 14-13 6-3 8-7 8-3 1-1 0-2 2-2 6-2 3 0 6-3 13-5 6 0 3-2 12-3 11-3 11-3-3 0-20 5-5-2 2-2 24-6 2-1 12-2 12-6 3-3 4 0 4-2 3-4 5-2 0-2-2 0-1-2 12-10z"/><path transform="translate(24.73 27.6) scale(0.184)" fill="url(#hc-gl)" fill-rule="evenodd" d="M274 0l-6 5-7 4 1 2-4 3 0 2-3 2-9 5-2 0-2-2-14 4-5 0-2-2 3-2 8-2-13 3-14 0-2 1-4 0-4-1-1-2-2 0-6 3-8 0-18 5-9 1-27 10-14 8-5 0-8 6-10 6-2 5-6 3-1 0-2 2 0 2-3 2-4 4 1 1 0 2-8 8 1 2-4 7 1 4-2 6 0 1 2 3-1 7 3 5 0-2 1-2 2 3 1 4 6 5 0 2 6 3 3 1 5 3 4 1 1 2 8 1 3 2 4 0 6 2 41 7 26 6 9 5 6 5 2 5-1 5-3 6-4 5-9 8-21 17-11 8-7 3-1 2 1 1-2 1-10 4-6 4-6 2-9 5-28 10 28-8 4-2 7 0 0 1-1 1-27 10-41 12-7 4-4 0-2 1 0 2-1 1-11 4-1 2-11 5-12 10 9-5 12-4 0-3 2-1 3 0 4-2 5 0 2-2 4-1 15 0 17-2 2 1 0 2-17 4-3 0 5 0 22-3 5 0 29-5 1 1 1 1-4 3 1 1 4 0 20-8 9-4 2 0 0 2 2-1 4-1 6-4 3 0 5-3 2-1 11-8 7-4 2 1 1 0 5-5 3-1 4-4 5-2 2-3 3-2 4-5 6-5 0-2 3-4 3-6 1-1 1 1 0 2 4-7 1-6 4-8 1-7 0-4-1 2-1-1 2-8-2-5 0-3-1-2 0 1-1 1-2-3 0-3-7-10 0-2-3-2-2 0-4-3 0-2-5-3-6-1-2-3-24-7-17-3-31-4-21-3-10-4-3-4 0-5 6-9 14-13 6-3 8-7 8-3 1-1 0-2 2-2 6-2 3 0 6-3 13-5 6 0 3-2 12-3 11-3 11-3-3 0-20 5-5-2 2-2 24-6 2-1 12-2 12-6 3-3 4 0 4-2 3-4 5-2 0-2-2 0-1-2 12-10z"/></svg>
-  </header>
+  </div>
+  <div class="phone">
+    <picture><source media="(prefers-color-scheme: dark)" srcset="img/home-dark.webp"><img src="img/home-light.webp" width="600" height="1298" alt="House Crest's Home screen for an example family, House Smith: the weather, today's reminders and tonight's dinner"></picture>
+    <span class="badge" aria-hidden="true"><svg viewBox="0 0 100 120" aria-hidden="true"><defs><path id="ha-sh" d="M3 5Q50 14 97 5L97 70A47 47 0 0 1 3 70Z"/><clipPath id="ha-in"><use href="#ha-sh"/></clipPath><linearGradient id="ha-gu" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="120"><stop offset="0" stop-color="#F1D88E"/><stop offset=".5" stop-color="#D4AE55"/><stop offset="1" stop-color="#A9822F"/></linearGradient><linearGradient id="ha-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1D88E"/><stop offset=".5" stop-color="#D4AE55"/><stop offset="1" stop-color="#A9822F"/></linearGradient><pattern id="ha-sc" width="8" height="7" patternUnits="userSpaceOnUse"><path d="M0 7A4 4 0 0 1 8 7M-4 3.5A4 4 0 0 1 4 3.5M4 3.5A4 4 0 0 1 12 3.5" fill="none" stroke="#000" stroke-opacity=".34" stroke-width=".9"/></pattern><radialGradient id="ha-dome" cx=".35" cy=".25" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".30"/></radialGradient><linearGradient id="ha-mg" gradientUnits="userSpaceOnUse" x1="20" y1="24" x2="80" y2="96"><stop offset="0" stop-color="#fff"/><stop offset=".42" stop-color="#fff"/><stop offset=".62" stop-color="#000"/></linearGradient><linearGradient id="ha-mh" gradientUnits="userSpaceOnUse" x1="20" y1="24" x2="80" y2="96"><stop offset=".38" stop-color="#000"/><stop offset=".58" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="ha-ml" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="120"><use href="#ha-sh" fill="none" stroke="url(#ha-mg)" stroke-width="4.4"/><use href="#ha-sh" fill="none" stroke="#000" stroke-width="2.8"/></mask><mask id="ha-md" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="120"><use href="#ha-sh" fill="none" stroke="url(#ha-mh)" stroke-width="16"/><use href="#ha-sh" fill="none" stroke="#000" stroke-width="14.4"/></mask></defs><use href="#ha-sh" fill="#6E1C22"/><g clip-path="url(#ha-in)"><path d="M100 0V120H0Z" fill="#000" fill-opacity=".32"/><path d="M100 0L0 120" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1.1"/><path d="M100 0V120H0Z" fill="url(#ha-sc)"/><use href="#ha-sh" fill="url(#ha-dome)"/></g><use href="#ha-sh" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="19.6" clip-path="url(#ha-in)"/><use href="#ha-sh" fill="none" stroke="url(#ha-gu)" stroke-width="16" clip-path="url(#ha-in)"/><use href="#ha-sh" fill="none" stroke="#000" stroke-opacity=".26" stroke-width="16" clip-path="url(#ha-in)"/><use href="#ha-sh" fill="none" stroke="url(#ha-gu)" stroke-width="9.4" clip-path="url(#ha-in)"/><rect width="100" height="120" fill="#5E4310" fill-opacity=".5" mask="url(#ha-md)" clip-path="url(#ha-in)"/><rect width="100" height="120" fill="#FFF1BF" fill-opacity=".6" mask="url(#ha-ml)" clip-path="url(#ha-in)"/><use href="#ha-sh" fill="none" stroke="#211D18" stroke-opacity=".7" stroke-width="2.8" clip-path="url(#ha-in)"/><path id="ha-S" transform="translate(24.73 27.1) scale(0.184)" fill="#F1D88E" fill-rule="evenodd" d="M274 0l-6 5-7 4 1 2-4 3 0 2-3 2-9 5-2 0-2-2-14 4-5 0-2-2 3-2 8-2-13 3-14 0-2 1-4 0-4-1-1-2-2 0-6 3-8 0-18 5-9 1-27 10-14 8-5 0-8 6-10 6-2 5-6 3-1 0-2 2 0 2-3 2-4 4 1 1 0 2-8 8 1 2-4 7 1 4-2 6 0 1 2 3-1 7 3 5 0-2 1-2 2 3 1 4 6 5 0 2 6 3 3 1 5 3 4 1 1 2 8 1 3 2 4 0 6 2 41 7 26 6 9 5 6 5 2 5-1 5-3 6-4 5-9 8-21 17-11 8-7 3-1 2 1 1-2 1-10 4-6 4-6 2-9 5-28 10 28-8 4-2 7 0 0 1-1 1-27 10-41 12-7 4-4 0-2 1 0 2-1 1-11 4-1 2-11 5-12 10 9-5 12-4 0-3 2-1 3 0 4-2 5 0 2-2 4-1 15 0 17-2 2 1 0 2-17 4-3 0 5 0 22-3 5 0 29-5 1 1 1 1-4 3 1 1 4 0 20-8 9-4 2 0 0 2 2-1 4-1 6-4 3 0 5-3 2-1 11-8 7-4 2 1 1 0 5-5 3-1 4-4 5-2 2-3 3-2 4-5 6-5 0-2 3-4 3-6 1-1 1 1 0 2 4-7 1-6 4-8 1-7 0-4-1 2-1-1 2-8-2-5 0-3-1-2 0 1-1 1-2-3 0-3-7-10 0-2-3-2-2 0-4-3 0-2-5-3-6-1-2-3-24-7-17-3-31-4-21-3-10-4-3-4 0-5 6-9 14-13 6-3 8-7 8-3 1-1 0-2 2-2 6-2 3 0 6-3 13-5 6 0 3-2 12-3 11-3 11-3-3 0-20 5-5-2 2-2 24-6 2-1 12-2 12-6 3-3 4 0 4-2 3-4 5-2 0-2-2 0-1-2 12-10z"/><path transform="translate(25.23 28.1) scale(0.184)" fill="#000" fill-opacity=".55" fill-rule="evenodd" d="M274 0l-6 5-7 4 1 2-4 3 0 2-3 2-9 5-2 0-2-2-14 4-5 0-2-2 3-2 8-2-13 3-14 0-2 1-4 0-4-1-1-2-2 0-6 3-8 0-18 5-9 1-27 10-14 8-5 0-8 6-10 6-2 5-6 3-1 0-2 2 0 2-3 2-4 4 1 1 0 2-8 8 1 2-4 7 1 4-2 6 0 1 2 3-1 7 3 5 0-2 1-2 2 3 1 4 6 5 0 2 6 3 3 1 5 3 4 1 1 2 8 1 3 2 4 0 6 2 41 7 26 6 9 5 6 5 2 5-1 5-3 6-4 5-9 8-21 17-11 8-7 3-1 2 1 1-2 1-10 4-6 4-6 2-9 5-28 10 28-8 4-2 7 0 0 1-1 1-27 10-41 12-7 4-4 0-2 1 0 2-1 1-11 4-1 2-11 5-12 10 9-5 12-4 0-3 2-1 3 0 4-2 5 0 2-2 4-1 15 0 17-2 2 1 0 2-17 4-3 0 5 0 22-3 5 0 29-5 1 1 1 1-4 3 1 1 4 0 20-8 9-4 2 0 0 2 2-1 4-1 6-4 3 0 5-3 2-1 11-8 7-4 2 1 1 0 5-5 3-1 4-4 5-2 2-3 3-2 4-5 6-5 0-2 3-4 3-6 1-1 1 1 0 2 4-7 1-6 4-8 1-7 0-4-1 2-1-1 2-8-2-5 0-3-1-2 0 1-1 1-2-3 0-3-7-10 0-2-3-2-2 0-4-3 0-2-5-3-6-1-2-3-24-7-17-3-31-4-21-3-10-4-3-4 0-5 6-9 14-13 6-3 8-7 8-3 1-1 0-2 2-2 6-2 3 0 6-3 13-5 6 0 3-2 12-3 11-3 11-3-3 0-20 5-5-2 2-2 24-6 2-1 12-2 12-6 3-3 4 0 4-2 3-4 5-2 0-2-2 0-1-2 12-10z"/><path transform="translate(24.73 27.6) scale(0.184)" fill="url(#ha-gl)" fill-rule="evenodd" d="M274 0l-6 5-7 4 1 2-4 3 0 2-3 2-9 5-2 0-2-2-14 4-5 0-2-2 3-2 8-2-13 3-14 0-2 1-4 0-4-1-1-2-2 0-6 3-8 0-18 5-9 1-27 10-14 8-5 0-8 6-10 6-2 5-6 3-1 0-2 2 0 2-3 2-4 4 1 1 0 2-8 8 1 2-4 7 1 4-2 6 0 1 2 3-1 7 3 5 0-2 1-2 2 3 1 4 6 5 0 2 6 3 3 1 5 3 4 1 1 2 8 1 3 2 4 0 6 2 41 7 26 6 9 5 6 5 2 5-1 5-3 6-4 5-9 8-21 17-11 8-7 3-1 2 1 1-2 1-10 4-6 4-6 2-9 5-28 10 28-8 4-2 7 0 0 1-1 1-27 10-41 12-7 4-4 0-2 1 0 2-1 1-11 4-1 2-11 5-12 10 9-5 12-4 0-3 2-1 3 0 4-2 5 0 2-2 4-1 15 0 17-2 2 1 0 2-17 4-3 0 5 0 22-3 5 0 29-5 1 1 1 1-4 3 1 1 4 0 20-8 9-4 2 0 0 2 2-1 4-1 6-4 3 0 5-3 2-1 11-8 7-4 2 1 1 0 5-5 3-1 4-4 5-2 2-3 3-2 4-5 6-5 0-2 3-4 3-6 1-1 1 1 0 2 4-7 1-6 4-8 1-7 0-4-1 2-1-1 2-8-2-5 0-3-1-2 0 1-1 1-2-3 0-3-7-10 0-2-3-2-2 0-4-3 0-2-5-3-6-1-2-3-24-7-17-3-31-4-21-3-10-4-3-4 0-5 6-9 14-13 6-3 8-7 8-3 1-1 0-2 2-2 6-2 3 0 6-3 13-5 6 0 3-2 12-3 11-3 11-3-3 0-20 5-5-2 2-2 24-6 2-1 12-2 12-6 3-3 4 0 4-2 3-4 5-2 0-2-2 0-1-2 12-10z"/></svg></span>
+  </div>
+</header>
 
-  <section aria-labelledby="why" style="display:grid;gap:18px">
-    <h2 id="why">Three things to know</h2>
-    <div class="promises">
-      <div class="card">
-        <span class="tag">Free</span>
-        <h3>Free for every family</h3>
-        <p>No subscription and no adverts. Every family gets the same app.</p>
-      </div>
-      <div class="card">
-        <span class="tag">Yours</span>
-        <h3>Kept in your Google account</h3>
-        <p>Everything lives in a Google Sheet in your own Google Drive. It is not on our computers and we cannot see it. <a href="../privacy/">How your things are kept</a>.</p>
-      </div>
-      <div class="card">
-        <span class="tag">No download</span>
-        <h3>Feels like an app</h3>
-        <p>Nothing to download from an app store. Each phone opens a link and adds it to the home screen, with your family's crest as the icon.</p>
-      </div>
-    </div>
-  </section>
+<section class="strip" aria-label="Why families like it">
+  <div><b>Free</b><span>No subscription, ever</span></div>
+  <div><b>No adverts</b><span>Nothing selling to you</span></div>
+  <div><b>Private</b><span>Kept in your own Google account</span></div>
+  <div><b>No app store</b><span>Your crest on the home screen</span></div>
+</section>
 
-  <section aria-labelledby="steps" style="display:grid;gap:18px">
-    <h2 id="steps">Five steps</h2>
-    <ol class="steps">
-      <li class="step">
-        <span class="n" aria-hidden="true">1</span>
-        <div class="body">
-          <h3>Choose the Google account for the house</h3>
-          <p>The house lives in one Google account. A new Gmail just for the house works best: it belongs to nobody in particular, and the house calendar can be shared with each person's own Google account. One of your own Gmails is fine too.</p>
-        </div>
-      </li>
-      <li class="step">
-        <span class="n" aria-hidden="true">2</span>
-        <div class="body">
-          <h3>Make your copy</h3>
-          <p>Signed in to that account, tap <strong>Make my copy</strong> above. Google asks if you want to make a copy of House Crest: tap <strong>Make a copy</strong>. Your own House Crest Sheet is now in your Drive.</p>
-          <div class="pic" aria-hidden="true">
-            <div class="dlg"><b>Copy document</b><span>Make a copy of House Crest?</span><div class="row"><span class="chip on">Make a copy</span></div></div>
-          </div>
-        </div>
-      </li>
-      <li class="step">
-        <span class="n" aria-hidden="true">3</span>
-        <div class="body">
-          <h3>Open Set up, and allow it once</h3>
-          <p>In your Sheet, a <strong>House Crest</strong> menu appears at the top (give it a few seconds). Choose <strong>House Crest</strong>, then <strong>Set up</strong>. Google asks you to allow your copy to work. Because the copy is your own, Google shows one extra screen first: tap <strong>Advanced</strong>, then <strong>Go to House Crest</strong>, then <strong>Allow</strong>.</p>
-          <div class="two" aria-hidden="true">
-            <div class="pic"><div class="bar"><span class="chip">Extensions</span><span class="chip">Help</span><span class="chip on">House Crest</span></div><div class="dlg"><span>Set up</span><span class="muted">Reset password</span></div></div>
-            <div class="pic"><div class="dlg"><span class="warn">Google hasn't verified this app</span><span><span class="link">Advanced</span> <span class="arrow">then</span> <span class="link">Go to House Crest</span></span><div class="row"><span class="chip on">Allow</span></div></div></div>
-          </div>
-        </div>
-      </li>
-      <li class="step">
-        <span class="n" aria-hidden="true">4</span>
-        <div class="body">
-          <h3>Answer five questions, then publish</h3>
-          <p>Set up asks for a password for the grown-up settings, your surname, the grown-ups, the children, and your postcode (for the weather and bin days). It makes your calendar, folder and lists. Then it shows four pictures for one last job, publishing your app, and a box for the web address Google gives you.</p>
-          <div class="pic" aria-hidden="true">
-            <div class="field">Surname: Smith</div>
-            <div class="two"><div class="field">Grown-ups: Mark, Rita</div><div class="field">Children: Amy</div></div>
-            <div class="field">Postcode: YO1 7HH</div>
-            <div class="row"><span class="chip on">Set up House Smith</span></div>
-          </div>
-        </div>
-      </li>
-      <li class="step">
-        <span class="n" aria-hidden="true">5</span>
-        <div class="body">
-          <h3>Scan the code on each phone</h3>
-          <p>Set up then shows a QR code. Point each phone's camera at it, tap who you are, and you are in. Nobody types a password on their phone. Then add it to the home screen: on an iPhone tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>; on Android tap the <strong>⋮</strong> menu, then <strong>Add to Home screen</strong>.</p>
-          <div class="two" aria-hidden="true">
-            <div class="pic" style="justify-items:start"><span class="qr"></span><span class="muted">Scan with the camera</span></div>
-            <div class="pic"><div class="phone"><span class="app"></span><span class="app"></span><span class="app me" role="img" aria-label="The family crest as the phone icon"><svg viewBox="0 0 100 120" width="26" height="31" aria-hidden="true"><path d="M3 5Q50 14 97 5L97 70A47 47 0 0 1 3 70Z" fill="#6E1C22" stroke="#D4AE55" stroke-width="7"/><path transform="translate(22.62 25.05) scale(0.1993)" fill="#E9C66F" fill-rule="evenodd" d="M274 0l-6 5-7 4 1 2-4 3 0 2-3 2-9 5-2 0-2-2-14 4-5 0-2-2 3-2 8-2-13 3-14 0-2 1-4 0-4-1-1-2-2 0-6 3-8 0-18 5-9 1-27 10-14 8-5 0-8 6-10 6-2 5-6 3-1 0-2 2 0 2-3 2-4 4 1 1 0 2-8 8 1 2-4 7 1 4-2 6 0 1 2 3-1 7 3 5 0-2 1-2 2 3 1 4 6 5 0 2 6 3 3 1 5 3 4 1 1 2 8 1 3 2 4 0 6 2 41 7 26 6 9 5 6 5 2 5-1 5-3 6-4 5-9 8-21 17-11 8-7 3-1 2 1 1-2 1-10 4-6 4-6 2-9 5-28 10 28-8 4-2 7 0 0 1-1 1-27 10-41 12-7 4-4 0-2 1 0 2-1 1-11 4-1 2-11 5-12 10 9-5 12-4 0-3 2-1 3 0 4-2 5 0 2-2 4-1 15 0 17-2 2 1 0 2-17 4-3 0 5 0 22-3 5 0 29-5 1 1 1 1-4 3 1 1 4 0 20-8 9-4 2 0 0 2 2-1 4-1 6-4 3 0 5-3 2-1 11-8 7-4 2 1 1 0 5-5 3-1 4-4 5-2 2-3 3-2 4-5 6-5 0-2 3-4 3-6 1-1 1 1 0 2 4-7 1-6 4-8 1-7 0-4-1 2-1-1 2-8-2-5 0-3-1-2 0 1-1 1-2-3 0-3-7-10 0-2-3-2-2 0-4-3 0-2-5-3-6-1-2-3-24-7-17-3-31-4-21-3-10-4-3-4 0-5 6-9 14-13 6-3 8-7 8-3 1-1 0-2 2-2 6-2 3 0 6-3 13-5 6 0 3-2 12-3 11-3 11-3-3 0-20 5-5-2 2-2 24-6 2-1 12-2 12-6 3-3 4 0 4-2 3-4 5-2 0-2-2 0-1-2 12-10z"/></svg></span><span class="app"></span></div></div>
-          </div>
-        </div>
-      </li>
-    </ol>
-  </section>
+<section class="feature" aria-labelledby="f-cal">
+  <div class="text">
+    <p class="eyebrow">Calendar</p>
+    <h2 id="f-cal">Everyone's week, <em>at a glance.</em></h2>
+    <p>Each person has their own colour, so you can see who's where. Bin days and bank holidays go in by themselves.</p>
+    <ul class="ticks"><li>Day, week and month views</li><li>Show everyone, or just one person</li><li>Today's plans waiting on Home each morning</li></ul>
+  </div>
+  <div class="phone sm"><picture><source media="(prefers-color-scheme: dark)" srcset="img/calendar-dark.webp"><img src="img/calendar-light.webp" width="600" height="1298" loading="lazy" alt="The family calendar in month view, with a colour for each person"></picture></div>
+</section>
 
-  <section aria-labelledby="inside" style="display:grid;gap:18px">
-    <h2 id="inside">What's inside</h2>
-    <div class="inside">
-      <span>Calendar</span><span>Shopping</span><span>Meals and recipes</span><span>Reminders</span><span>Cars: MOT and tax dates</span>
-      <span>Notes</span><span>Fitness</span><span>Work and self-employed</span><span>A private cycle tracker</span><span>Train times</span>
-      <span>Fuel prices</span><span>Car chargers</span><span>Weather and bin days</span>
-    </div>
-    <p class="muted">Switch off anything you don't need, and choose who sees what, in Admin.</p>
-  </section>
+<section class="feature flip" aria-labelledby="f-meals">
+  <div class="text">
+    <p class="eyebrow">Meals</p>
+    <h2 id="f-meals">Dinner, <em>sorted.</em></h2>
+    <p>Plan the week's dinners and lunches together. Add any recipe from a website link, and the week's ingredients go on the shopping list.</p>
+    <ul class="ticks"><li>Swap days with one tap</li><li>Ideas for when nobody can decide</li><li>Packed lunch or school dinner, for each person</li></ul>
+  </div>
+  <div class="phone sm"><picture><source media="(prefers-color-scheme: dark)" srcset="img/food-dark.webp"><img src="img/food-light.webp" width="600" height="1298" loading="lazy" alt="The week's meal plan, with tonight's dinner at the top"></picture></div>
+</section>
 
-  <section aria-labelledby="qs" style="display:grid;gap:18px">
-    <h2 id="qs">Good questions</h2>
-    <div class="qa">
-      <div class="card">
-        <h3>Who can see our things?</h3>
-        <p>Only the people in your house. Your Sheet sits in your Google account, and we have no copy of it.</p>
-      </div>
-      <div class="card">
-        <h3>Is anything sent to you?</h3>
-        <p>No. A few look-ups (train times, fuel prices, chargers, car dates) send only what they need and keep nothing. <a href="../privacy/">The privacy page</a> lists exactly what.</p>
-      </div>
-      <div class="card">
-        <h3>Forgotten the password?</h3>
-        <p>Open your House Crest Sheet and choose House Crest, then Reset password. Everyone's phones stay signed in.</p>
-      </div>
-      <div class="card">
-        <h3>Can we leave?</h3>
-        <p>Any time. Delete the Sheet and your house is gone. There is no account with us to close.</p>
-      </div>
-      <div class="card">
-        <h3>Can two of us run it?</h3>
-        <p>Yes. Every grown-up you add can change things in Admin with the password.</p>
-      </div>
-      <div class="card">
-        <h3>Does it cost anything later?</h3>
-        <p>No. It runs on Google's free services in your own account.</p>
-      </div>
-    </div>
-  </section>
+<section class="feature" aria-labelledby="f-shop">
+  <div class="text">
+    <p class="eyebrow">Shopping</p>
+    <h2 id="f-shop">One list, <em>every phone.</em></h2>
+    <p>Anyone can add to it, from anywhere. It sorts itself by aisle, and when you tick things off in the shop, everyone's list keeps up.</p>
+    <ul class="ticks"><li>Sorted into aisles for you</li><li>Amounts on each item</li><li>No more "did anyone get milk?"</li></ul>
+  </div>
+  <div class="phone sm"><picture><source media="(prefers-color-scheme: dark)" srcset="img/shopping-dark.webp"><img src="img/shopping-light.webp" width="600" height="1298" loading="lazy" alt="The shared shopping list, sorted into aisles"></picture></div>
+</section>
 
-  <footer><span class="brand">House Crest</span><span>Free for every family.</span><a href="../privacy/">Privacy</a></footer>
-</main>
+<section class="feature flip" aria-labelledby="f-car">
+  <div class="text">
+    <p class="eyebrow">Reminders</p>
+    <h2 id="f-car">Nothing <em>forgotten.</em></h2>
+    <p>Type in the number plate and the MOT, tax and insurance dates become reminders by themselves. Bins, PE kits and the dentist are on Home on the right day.</p>
+    <ul class="ticks"><li>Every dated thing in one place</li><li>Tick it off and everyone knows</li><li>Pets, trips and the house too</li></ul>
+  </div>
+  <div class="phone sm"><picture><source media="(prefers-color-scheme: dark)" srcset="img/cars-dark.webp"><img src="img/cars-light.webp" width="600" height="1298" loading="lazy" alt="A car with its MOT, tax and insurance dates counting down"></picture></div>
+</section>
+
+<section class="more" aria-labelledby="f-more">
+  <h2 id="f-more">And plenty <em>more.</em></h2>
+  <div class="tiles">
+    <div class="tile"><b>Notes</b><span>Lists and plans for everyone</span></div>
+    <div class="tile"><b>Fitness</b><span>Workouts and running plans</span></div>
+    <div class="tile"><b>Cycle tracker</b><span>Private to whoever uses it</span></div>
+    <div class="tile"><b>Trips</b><span>Holidays, packing and money</span></div>
+    <div class="tile"><b>Pets</b><span>Jabs, flea and worm dates</span></div>
+    <div class="tile"><b>Trains</b><span>Live times for your station</span></div>
+    <div class="tile"><b>Fuel and chargers</b><span>Cheapest nearby</span></div>
+    <div class="tile"><b>Weather</b><span>Plus flood and power cut alerts</span></div>
+    <div class="tile"><b>The night sky</b><span>What's up tonight</span></div>
+    <div class="tile"><b>Work</b><span>Self-employed income and receipts</span></div>
+    <div class="tile"><b>Kids' view</b><span>A simpler view for children</span></div>
+    <div class="tile"><b>Who sees what</b><span>You choose, person by person</span></div>
+  </div>
+  <p class="note">Switch off anything you don't need. The app only shows what your family uses.</p>
+</section>
+
+<section class="crestband" aria-labelledby="f-crest">
+  <svg class="crest" viewBox="0 0 100 120" role="img" aria-label="House Smith's crest: a brushed gold S on a red shield"><defs><path id="hb-sh" d="M3 5Q50 14 97 5L97 70A47 47 0 0 1 3 70Z"/><clipPath id="hb-in"><use href="#hb-sh"/></clipPath><linearGradient id="hb-gu" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="120"><stop offset="0" stop-color="#F1D88E"/><stop offset=".5" stop-color="#D4AE55"/><stop offset="1" stop-color="#A9822F"/></linearGradient><linearGradient id="hb-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1D88E"/><stop offset=".5" stop-color="#D4AE55"/><stop offset="1" stop-color="#A9822F"/></linearGradient><pattern id="hb-sc" width="8" height="7" patternUnits="userSpaceOnUse"><path d="M0 7A4 4 0 0 1 8 7M-4 3.5A4 4 0 0 1 4 3.5M4 3.5A4 4 0 0 1 12 3.5" fill="none" stroke="#000" stroke-opacity=".34" stroke-width=".9"/></pattern><radialGradient id="hb-dome" cx=".35" cy=".25" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".30"/></radialGradient><linearGradient id="hb-mg" gradientUnits="userSpaceOnUse" x1="20" y1="24" x2="80" y2="96"><stop offset="0" stop-color="#fff"/><stop offset=".42" stop-color="#fff"/><stop offset=".62" stop-color="#000"/></linearGradient><linearGradient id="hb-mh" gradientUnits="userSpaceOnUse" x1="20" y1="24" x2="80" y2="96"><stop offset=".38" stop-color="#000"/><stop offset=".58" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="hb-ml" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="120"><use href="#hb-sh" fill="none" stroke="url(#hb-mg)" stroke-width="4.4"/><use href="#hb-sh" fill="none" stroke="#000" stroke-width="2.8"/></mask><mask id="hb-md" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="120"><use href="#hb-sh" fill="none" stroke="url(#hb-mh)" stroke-width="16"/><use href="#hb-sh" fill="none" stroke="#000" stroke-width="14.4"/></mask></defs><use href="#hb-sh" fill="#6E1C22"/><g clip-path="url(#hb-in)"><path d="M100 0V120H0Z" fill="#000" fill-opacity=".32"/><path d="M100 0L0 120" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1.1"/><path d="M100 0V120H0Z" fill="url(#hb-sc)"/><use href="#hb-sh" fill="url(#hb-dome)"/></g><use href="#hb-sh" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="19.6" clip-path="url(#hb-in)"/><use href="#hb-sh" fill="none" stroke="url(#hb-gu)" stroke-width="16" clip-path="url(#hb-in)"/><use href="#hb-sh" fill="none" stroke="#000" stroke-opacity=".26" stroke-width="16" clip-path="url(#hb-in)"/><use href="#hb-sh" fill="none" stroke="url(#hb-gu)" stroke-width="9.4" clip-path="url(#hb-in)"/><rect width="100" height="120" fill="#5E4310" fill-opacity=".5" mask="url(#hb-md)" clip-path="url(#hb-in)"/><rect width="100" height="120" fill="#FFF1BF" fill-opacity=".6" mask="url(#hb-ml)" clip-path="url(#hb-in)"/><use href="#hb-sh" fill="none" stroke="#211D18" stroke-opacity=".7" stroke-width="2.8" clip-path="url(#hb-in)"/><path id="hb-S" transform="translate(24.73 27.1) scale(0.184)" fill="#F1D88E" fill-rule="evenodd" d="M274 0l-6 5-7 4 1 2-4 3 0 2-3 2-9 5-2 0-2-2-14 4-5 0-2-2 3-2 8-2-13 3-14 0-2 1-4 0-4-1-1-2-2 0-6 3-8 0-18 5-9 1-27 10-14 8-5 0-8 6-10 6-2 5-6 3-1 0-2 2 0 2-3 2-4 4 1 1 0 2-8 8 1 2-4 7 1 4-2 6 0 1 2 3-1 7 3 5 0-2 1-2 2 3 1 4 6 5 0 2 6 3 3 1 5 3 4 1 1 2 8 1 3 2 4 0 6 2 41 7 26 6 9 5 6 5 2 5-1 5-3 6-4 5-9 8-21 17-11 8-7 3-1 2 1 1-2 1-10 4-6 4-6 2-9 5-28 10 28-8 4-2 7 0 0 1-1 1-27 10-41 12-7 4-4 0-2 1 0 2-1 1-11 4-1 2-11 5-12 10 9-5 12-4 0-3 2-1 3 0 4-2 5 0 2-2 4-1 15 0 17-2 2 1 0 2-17 4-3 0 5 0 22-3 5 0 29-5 1 1 1 1-4 3 1 1 4 0 20-8 9-4 2 0 0 2 2-1 4-1 6-4 3 0 5-3 2-1 11-8 7-4 2 1 1 0 5-5 3-1 4-4 5-2 2-3 3-2 4-5 6-5 0-2 3-4 3-6 1-1 1 1 0 2 4-7 1-6 4-8 1-7 0-4-1 2-1-1 2-8-2-5 0-3-1-2 0 1-1 1-2-3 0-3-7-10 0-2-3-2-2 0-4-3 0-2-5-3-6-1-2-3-24-7-17-3-31-4-21-3-10-4-3-4 0-5 6-9 14-13 6-3 8-7 8-3 1-1 0-2 2-2 6-2 3 0 6-3 13-5 6 0 3-2 12-3 11-3 11-3-3 0-20 5-5-2 2-2 24-6 2-1 12-2 12-6 3-3 4 0 4-2 3-4 5-2 0-2-2 0-1-2 12-10z"/><path transform="translate(25.23 28.1) scale(0.184)" fill="#000" fill-opacity=".55" fill-rule="evenodd" d="M274 0l-6 5-7 4 1 2-4 3 0 2-3 2-9 5-2 0-2-2-14 4-5 0-2-2 3-2 8-2-13 3-14 0-2 1-4 0-4-1-1-2-2 0-6 3-8 0-18 5-9 1-27 10-14 8-5 0-8 6-10 6-2 5-6 3-1 0-2 2 0 2-3 2-4 4 1 1 0 2-8 8 1 2-4 7 1 4-2 6 0 1 2 3-1 7 3 5 0-2 1-2 2 3 1 4 6 5 0 2 6 3 3 1 5 3 4 1 1 2 8 1 3 2 4 0 6 2 41 7 26 6 9 5 6 5 2 5-1 5-3 6-4 5-9 8-21 17-11 8-7 3-1 2 1 1-2 1-10 4-6 4-6 2-9 5-28 10 28-8 4-2 7 0 0 1-1 1-27 10-41 12-7 4-4 0-2 1 0 2-1 1-11 4-1 2-11 5-12 10 9-5 12-4 0-3 2-1 3 0 4-2 5 0 2-2 4-1 15 0 17-2 2 1 0 2-17 4-3 0 5 0 22-3 5 0 29-5 1 1 1 1-4 3 1 1 4 0 20-8 9-4 2 0 0 2 2-1 4-1 6-4 3 0 5-3 2-1 11-8 7-4 2 1 1 0 5-5 3-1 4-4 5-2 2-3 3-2 4-5 6-5 0-2 3-4 3-6 1-1 1 1 0 2 4-7 1-6 4-8 1-7 0-4-1 2-1-1 2-8-2-5 0-3-1-2 0 1-1 1-2-3 0-3-7-10 0-2-3-2-2 0-4-3 0-2-5-3-6-1-2-3-24-7-17-3-31-4-21-3-10-4-3-4 0-5 6-9 14-13 6-3 8-7 8-3 1-1 0-2 2-2 6-2 3 0 6-3 13-5 6 0 3-2 12-3 11-3 11-3-3 0-20 5-5-2 2-2 24-6 2-1 12-2 12-6 3-3 4 0 4-2 3-4 5-2 0-2-2 0-1-2 12-10z"/><path transform="translate(24.73 27.6) scale(0.184)" fill="url(#hb-gl)" fill-rule="evenodd" d="M274 0l-6 5-7 4 1 2-4 3 0 2-3 2-9 5-2 0-2-2-14 4-5 0-2-2 3-2 8-2-13 3-14 0-2 1-4 0-4-1-1-2-2 0-6 3-8 0-18 5-9 1-27 10-14 8-5 0-8 6-10 6-2 5-6 3-1 0-2 2 0 2-3 2-4 4 1 1 0 2-8 8 1 2-4 7 1 4-2 6 0 1 2 3-1 7 3 5 0-2 1-2 2 3 1 4 6 5 0 2 6 3 3 1 5 3 4 1 1 2 8 1 3 2 4 0 6 2 41 7 26 6 9 5 6 5 2 5-1 5-3 6-4 5-9 8-21 17-11 8-7 3-1 2 1 1-2 1-10 4-6 4-6 2-9 5-28 10 28-8 4-2 7 0 0 1-1 1-27 10-41 12-7 4-4 0-2 1 0 2-1 1-11 4-1 2-11 5-12 10 9-5 12-4 0-3 2-1 3 0 4-2 5 0 2-2 4-1 15 0 17-2 2 1 0 2-17 4-3 0 5 0 22-3 5 0 29-5 1 1 1 1-4 3 1 1 4 0 20-8 9-4 2 0 0 2 2-1 4-1 6-4 3 0 5-3 2-1 11-8 7-4 2 1 1 0 5-5 3-1 4-4 5-2 2-3 3-2 4-5 6-5 0-2 3-4 3-6 1-1 1 1 0 2 4-7 1-6 4-8 1-7 0-4-1 2-1-1 2-8-2-5 0-3-1-2 0 1-1 1-2-3 0-3-7-10 0-2-3-2-2 0-4-3 0-2-5-3-6-1-2-3-24-7-17-3-31-4-21-3-10-4-3-4 0-5 6-9 14-13 6-3 8-7 8-3 1-1 0-2 2-2 6-2 3 0 6-3 13-5 6 0 3-2 12-3 11-3 11-3-3 0-20 5-5-2 2-2 24-6 2-1 12-2 12-6 3-3 4 0 4-2 3-4 5-2 0-2-2 0-1-2 12-10z"/></svg>
+  <div class="text">
+    <p class="eyebrow">Your crest</p>
+    <h2 id="f-crest">It feels like <em>your own app.</em></h2>
+    <p>Every family gets its own crest: your letter in brushed gold on a shield, in the shape and colour you choose. It's the icon on everyone's home screen, like House Smith's here.</p>
+  </div>
+</section>
+
+<section class="setup" aria-labelledby="f-setup">
+  <div class="head">
+    <p class="eyebrow">Getting started</p>
+    <h2 id="f-setup">Set up in <em>three steps.</em></h2>
+    <p>One grown-up does this once, on a computer, in about 10 minutes. Everyone else just scans a code.</p>
+  </div>
+  <ol class="steps">
+    <li class="step">
+      <span class="n" aria-hidden="true">1</span>
+      <h3>Make your copy</h3>
+      <p>Tap <strong>Make my copy</strong>, then <strong>Make a copy</strong>. Your family's own House Crest is made, in your Google account.</p>
+      <p class="tip"><b>Tip:</b> a new Gmail just for the house works best, so it belongs to nobody in particular. Your own Gmail is fine too.</p>
+    </li>
+    <li class="step">
+      <span class="n" aria-hidden="true">2</span>
+      <h3>Run Set up</h3>
+      <p>In the copy, choose <strong>House Crest</strong>, then <strong>Set up</strong> from the menu at the top. It asks your surname, who's in the family and your postcode, then walks you through the rest.</p>
+      <p class="tip"><b>Google will check it's you.</b> As the copy is your own, it says it "hasn't verified this app". That's normal: tap <b>Advanced</b>, <b>Go to House Crest</b>, then <b>Allow</b>.</p>
+    </li>
+    <li class="step">
+      <span class="n" aria-hidden="true">3</span>
+      <h3>Scan on each phone</h3>
+      <p>Set up shows a code. Point each phone's camera at it and tap who you are. No passwords on the phones.</p>
+      <p class="tip"><b>Add it to the home screen:</b> on iPhone, Share, then Add to Home Screen. On Android, the <b>&#8942;</b> menu, then Add to Home screen.</p>
+    </li>
+  </ol>
+  <div class="done">
+    <span class="tickc" aria-hidden="true">&#10003;</span>
+    <p><b>That's it.</b> From then on you only use the app. You never need to open the copy or Google Drive again: House Crest looks after itself, and backs itself up every night.</p>
+  </div>
+</section>
+
+<section class="faq" aria-labelledby="f-faq">
+  <h2 id="f-faq">Good <em>questions.</em></h2>
+  <div class="qa">
+    <div><h3>Who can see our things?</h3><p>Only your family. Everything is kept in your own Google account, and we have no copy of it. <a href="../privacy/">How your things are kept</a>.</p></div>
+    <div><h3>Is it really free?</h3><p>Yes, for good. It runs on Google's free services in your own account, so there is nothing to pay and no adverts.</p></div>
+    <div><h3>Can two of us run it?</h3><p>Yes. Every grown-up you add can change the settings, with the house password.</p></div>
+    <div><h3>Forgotten the password?</h3><p>Open your copy and choose House Crest, then Reset password. Everyone's phones stay signed in.</p></div>
+    <div><h3>Does it work on Android and iPhone?</h3><p>Both. It opens from a link and sits on the home screen like any other app.</p></div>
+    <div><h3>Can we leave?</h3><p>Any time. Delete the Sheet that holds your copy and your house is gone. There is no account with us to close.</p></div>
+  </div>
+</section>
+
+<section class="final" aria-labelledby="f-go">
+  <div>
+    <h2 id="f-go">Bring the house together.</h2>
+    <p>Free, private, and ready in about 10 minutes.</p>
+  </div>
+  <a id="make-copy-2" class="btn" href="https://docs.google.com/spreadsheets/d/1t6k4NarvE2k45UK4SwtN_yhvANT-F5Ag55Fb6ELewF0/copy" rel="noopener">Make my copy</a>
+</section>
+
+<footer><span class="b">House Crest</span><span>Free for every family.</span><a href="../privacy/">Privacy</a></footer>
+
+</div>
 </body>
 </html>
