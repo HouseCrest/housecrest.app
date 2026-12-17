@@ -559,8 +559,6 @@ button.item:disabled{opacity:.4}
 .nt-body{flex:1;min-width:0}
 .nt-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:4px}
 .nt-links a,.nt-open{color:var(--gold);font-weight:600;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
-.nt-hint{display:flex;align-items:flex-start;gap:6px;margin-top:-6px;margin-bottom:14px;font-size:12px;color:var(--muted)}
-.nt-hint svg{flex:none;margin-top:1px}
 .pa-state{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .pa-state svg{flex:none;color:var(--muted)}
 .pa-state.on svg{color:var(--green,#2e9d5b)}
@@ -3261,7 +3259,7 @@ function ribbonsSync(el) {   // puts the underline under the chosen tab (call af
   var on = r.querySelector('[aria-selected="true"]'), bar = r.querySelector('.rb-bar'); if (!on || !bar) return;
   bar.style.transform = 'translateX(' + Math.round(on.offsetLeft + (on.offsetWidth - 22) / 2) + 'px)';
 }
-var VERSION = 'House Crest v27.30 · Your alerts in House Crest';
+var VERSION = 'House Crest v27.31 · Tidier reminder alerts';
 var SCH = null, SCH_HID = [];   // phase 23: the schools list and the hidden school dates (from getSettings), for Settings and the event sheet
 var PW = '';
 var PROFILE = '';
@@ -13887,7 +13885,6 @@ function openAddSheet(kind0, item, opts) {   // kind0: 'event' or 'rem'. item: t
         '<div class="fld"><label class="f">Repeats</label><select name="repm">' + optList(remRepOpts(rm0, wk0).map(function (o) { return { value: o[0], label: o[1] }; }), wk0 > 0 ? 'w' + wk0 : String(rm0)) + '</select></div>' + rem35wSheetHtml(base) +
       '</div>' +
       '<div class="fld"><label class="f">Notes' + (kind0 === 'rem' ? ' (optional)' : '') + '</label><textarea name="notes" style="min-height:64px" maxlength="1000">' + esc(kind0 === 'event' ? (ed ? cleanDesc(e.desc) : '') : (base.notes || '')) + '</textarea></div>' +
-      (hhSuper() ? '<div class="nt-hint rm-only" style="margin-top:0">' + ico('bell', 14) + '<span>Phones get a notification when it starts (if they’ve turned notifications on).</span></div>' : '') +
       '<div id="ad-kit"></div>' +
     '</div>' +
     '<div id="ad-move"></div>' +
