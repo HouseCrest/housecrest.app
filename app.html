@@ -3259,7 +3259,7 @@ function ribbonsSync(el) {   // puts the underline under the chosen tab (call af
   var on = r.querySelector('[aria-selected="true"]'), bar = r.querySelector('.rb-bar'); if (!on || !bar) return;
   bar.style.transform = 'translateX(' + Math.round(on.offsetLeft + (on.offsetWidth - 22) / 2) + 'px)';
 }
-var VERSION = 'House Crest v27.32 · No more widget';
+var VERSION = 'House Crest v27.33 · Alerts show your house name';
 var SCH = null, SCH_HID = [];   // phase 23: the schools list and the hidden school dates (from getSettings), for Settings and the event sheet
 var PW = '';
 var PROFILE = '';
@@ -3390,7 +3390,7 @@ function paSection(s) {   // Settings > Notifications for every family (v27.30: 
     var sup = st.sup, others = st.phones - (st.here ? 1 : 0);
     var also = others > 0 ? '<div class="xs muted" style="margin-top:10px">Also on ' + (others === 1 ? '1 other phone' : others + ' other phones') + ' of yours.</div>' : '';
     if (st.here) return '<div class="card"><div class="pa-state on">' + ico('check', 18) + '<b>On for this phone</b></div>' +
-      '<div class="xs muted sp-b">Alerts arrive as House Crest, even when the app is closed.</div>' +
+      '<div class="xs muted sp-b">Alerts arrive as ' + esc(appName()) + ', even when the app is closed.</div>' +   // v27.33: the house's own name is each alert's first line
       '<div class="row wrap"><button class="btn gold grow" data-act="patest">Send a test</button><button class="btn grow" data-act="paoff">Turn off</button></div>' + also + '</div>';
     if (sup === 'home') return '<div class="card"><div class="pa-state">' + ico('bell', 18) + '<b>Add House Crest to your Home Screen first</b></div>' +
       '<div class="sm muted">On an iPhone, alerts work once the app is on your Home Screen. In Safari tap Share, then Add to Home Screen, and open House Crest from its icon. Then come back here.</div>' + also + '</div>';
