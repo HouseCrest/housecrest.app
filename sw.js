@@ -5,7 +5,7 @@ var VERSION = 'tyler-app-v6';   // v5 (v27.14): only the site's own root is the 
 var FONTS = 'crest-fonts-v1';
 var NAV_WAIT_MS = 3000;
 var PRECACHE = ['./', './index.html', './manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
-var ROOT = (function () { try { return new URL('./', self.location.href).pathname; } catch (e) { return '/'; } })();   // '/tyler-app/' on the first house's site, '/' on housecrest.app
+var ROOT = (function () { try { return new URL('./', self.location.href).pathname; } catch (e) { return '/'; } })();   // the sub-folder on the first house's own site, '/' on housecrest.app
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
@@ -72,11 +72,21 @@ self.addEventListener('push', function (e) {
   if (d.g) opts.tag = String(d.g).slice(0, 60);
   e.waitUntil(self.registration.showNotification(title, opts));
 });
+// v27.30 (SETUP 108): an alert may name a section of the app ('https://housecrest.app/#money'): a closed app opens there; an open one is brought
+// forward and told which section to show. Only a short #word on this site's own address is ever used.
 self.addEventListener('notificationclick', function (e) {
   e.notification.close();
   var home = new URL('./', self.location.href).href;   // only ever this site's own app
+  var u = String((e.notification.data && e.notification.data.u) || ''), h = '';
+  try { var x = new URL(u); if (x.origin === self.location.origin && /^#[a-z]{2,20}$/.test(x.hash)) h = x.hash; } catch (er) { h = ''; }
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (cs) {
-    for (var i = 0; i < cs.length; i++) { if (cs[i].url.indexOf(home) === 0 && 'focus' in cs[i]) return cs[i].focus(); }
-    return self.clients.openWindow ? self.clients.openWindow(home) : null;
+    for (var i = 0; i < cs.length; i++) {
+      if (cs[i].url.indexOf(home) === 0 && 'focus' in cs[i]) {
+        var c = cs[i];
+        if (h) { try { c.postMessage({ hc: 'go', h: h }); } catch (er2) { /* just bring it forward */ } }
+        return c.focus();
+      }
+    }
+    return self.clients.openWindow ? self.clients.openWindow(home + h) : null;
   }));
 });

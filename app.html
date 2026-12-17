@@ -1432,6 +1432,7 @@ html[data-theme=light] .cal-mcard .cc.td .n{color:#211D18}
 .ad-ppl::-webkit-scrollbar{display:none}
 .ad-more{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;margin-top:14px;padding:6px 2px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);background:none;color:var(--ink-soft);font-weight:600;font-size:14px;text-align:left;border-radius:0}
 .ad-more small{display:block;font-weight:500;font-size:12px;color:var(--muted);margin-top:2px}
+.ad-bell{margin:14px 0 0}   /* v27.30: Alert my phone in the sheet's main part */
 .ad-more .chv{display:flex;color:var(--muted);transition:transform .15s;flex:none}
 .ad-more.open .chv{transform:rotate(90deg)}
 .ad-x{padding-top:12px;border-bottom:1px solid var(--hair);margin-bottom:2px}
@@ -3025,7 +3026,7 @@ shieldsUnpack();
 <script>
 'use strict';
 /* =====================================================================
-   Tyler App v2 - core: helpers, data layer, sheets, nav, profile
+   House Crest - core: helpers, data layer, sheets, nav, profile
    ===================================================================== */
 /* line icons (one set, one stroke); filled into any [data-ico] at start-up */
 var ICONS = {
@@ -3260,7 +3261,7 @@ function ribbonsSync(el) {   // puts the underline under the chosen tab (call af
   var on = r.querySelector('[aria-selected="true"]'), bar = r.querySelector('.rb-bar'); if (!on || !bar) return;
   bar.style.transform = 'translateX(' + Math.round(on.offsetLeft + (on.offsetWidth - 22) / 2) + 'px)';
 }
-var VERSION = 'House Crest v27.29 · Everything from housecrest.app';
+var VERSION = 'House Crest v27.30 · Your alerts in House Crest';
 var SCH = null, SCH_HID = [];   // phase 23: the schools list and the hidden school dates (from getSettings), for Settings and the event sheet
 var PW = '';
 var PROFILE = '';
@@ -3277,15 +3278,14 @@ var loaded = {};
 var cur = 'home';
 var TABS = ['home', 'house', 'cars', 'trains', 'pets', 'fitness', 'food', 'shopping', 'calendar', 'notes', 'selfemp', 'pink', 'trips', 'energy', 'space', 'quests'];
 /* ===== 35x SECTIONS TABLE (begin): the one list of bottom-bar sections. Add a new section as one row here (and its screen + LOADERS entry). ===== */
-/* 35x: every section of the bottom bar, in the usual order: id, label, icon. A section shows only when tabAllowed(id). The Tyler kit adds its own
+/* 35x: every section of the bottom bar, in the usual order: id, label, icon. A section shows only when tabAllowed(id). The extras kit adds its own
    (Money, Energy) through registerExtras at their `after` place; Space and Pets arrive in later releases and slot in here. */
 var SECTIONS = [['home', 'Home', 'home'], ['calendar', 'Calendar', 'calendar'], ['house', 'Reminders', 'bell'], ['shopping', 'Shopping', 'basket'], ['food', 'Food', 'food'],
   ['notes', 'Notes', 'notes'], ['fitness', 'Fitness', 'fitness'], ['cars', 'Cars', 'car'], ['trains', 'Trains', 'train'], ['pink', 'Pink', 'pink'], ['energy', 'Energy', 'energy'], ['trips', 'Trips', 'suitcase'], ['pets', 'Pets', 'paw'], ['space', 'Space', 'saturn'], ['quests', 'Side Quests', 'questpin'], ['selfemp', 'Work', 'selfemp']];   // 35w-1 Trips, 35w-2 Pets, 35w-7 Space: all before Work
 /* ===== 35x SECTIONS TABLE (end) ===== */
-/* ---------- phase 35p step 2: sockets for the Tyler kit ----------
-   What only the Tyler family has (the Money and Energy tabs, their Home cards and stats, the warning rows on the Reminders card,
-   the message and alert switches on events and reminders, the notification settings, the DVLA key box) is NOT in this file. It is in tyler/TylerKit.html,
-   which the server sends only to a signed-in Tyler phone (getExtras). The kit calls registerExtras({...}) and plugs into the lists
+/* ---------- phase 35p step 2: sockets for the extras kit ----------
+   What only the first house has (its own extra tabs, their Home cards and stats, extra rows and switches, its own settings) is NOT in this file.
+   It is in a separate kit file, which the server sends only to a signed-in phone of the first house (getExtras). The kit calls registerExtras({...}) and plugs into the lists
    in KX. Every list is empty until a kit arrives, so without one this screen is exactly what any other family sees. */
 var KX = { tab: {}, kidOut: {}, hydrate: [], boot: [], prefetch: [], reset: [], live: {}, label: {}, homeOk: {}, homeAfter: {}, layout: [], homeTop: [], brief: [], stats: { a: [], b: [] }, remTop: [], sheet: null, settings: [], sec: {}, saved: [], superPanel: null, energy: null };
 KX.kidOut.energy = true;   // 35w-4: Energy is a shared section, adults only
@@ -3294,13 +3294,13 @@ function kitScreen(id) {   // a kit tab's screen: made by the kit before its own
   if (!s) { s = document.createElement('section'); s.className = 'screen'; s.id = 'scr-' + id; s.innerHTML = '<div id="' + id + '-body"></div>'; document.querySelector('main').appendChild(s); }
   return s;
 }
-function sheetNil() { return { html: function () { return ''; }, mount: function () {}, acts: {}, check: function () { return ''; }, apply: function () {}, extra: function () { return null; }, vis: function () {} }; }
+function sheetNil() { return { top: function () { return ''; }, html: function () { return ''; }, mount: function () {}, acts: {}, check: function () { return ''; }, apply: function () {}, extra: function () { return null; }, vis: function () {}, timed: function () {} }; }   // v27.30: top = rows shown straight away (not under More options); timed(t) = the reminder has a time now (t) or not
 function sheetX(kind) { return (KX.sheet && KX.sheet(kind)) || (paOn() ? paSheet(kind) : sheetNil()); }   // the kit's extra rows for the 'event' or 'reminder' sheet (36n: every other family's own)
 
-/* ---------- 36n (v27.23, SETUP 103): phone alerts for every family. The Superhost's family keeps its own Notifications (the kit's); every other
- * family's grown-ups get alerts straight to the House Crest app on their phone (web push, sent by their own backend through the shared relay).
- * This phone's push address goes to the server once (addAlertPhone) and is never shown or sent back. ---------- */
-function paOn() { return !!HH && !hhSuper() && !isKid() && !KX.sec.notify && !KX.sheet; }
+/* ---------- 36n (v27.23, SETUP 103): phone alerts for every family. Every family's grown-ups get alerts straight to the House Crest app on their
+ * phone (web push, sent by their own backend through the shared relay). Since v27.30 (SETUP 108) the Superhost's family too: its kit no longer has
+ * its own Notifications page or sheet rows. This phone's push address goes to the server once (addAlertPhone) and is never shown or sent back. ---------- */
+function paOn() { return !!HH && !isKid() && !KX.sec.notify && !KX.sheet; }
 var PA = null;   // {who, phones, here, prefs, last}: this person's answer from getPhoneAlerts, for the sheets; dropped when the person changes
 var paDev = window.__paDev || {   // the phone's own push switch (the preview swaps in a pretend one)
   support: function () {
@@ -3329,8 +3329,10 @@ function paLoad() {   // this person's alerts, with whether this very phone is o
   });
 }
 function paOthers() { return hhMembers().filter(function (m) { return m.kind === 'adult' && m.profile !== false && m.name !== PROFILE; }).map(function (m) { return m.name; }); }
-function paSheet(kind) {   // "Also message someone" on events and reminders, "Alert my phone" on reminders: the same rows the Superhost's kit draws
-  var nf = { on: false, to: paOthers() }, rem = kind === 'reminder', root = null, on0 = '';
+// v27.30 (SETUP 108): "Alert my phone" sits in the sheet's main part (top), not under More options. A new reminder with a time starts with it on,
+// an all-day one (or one due by a date) off; until the person touches it, changing the time flips it to match. An edit keeps the saved setting.
+function paSheet(kind) {   // "Also message someone" on events and reminders, "Alert my phone" on reminders
+  var nf = { on: false, to: paOthers() }, rem = kind === 'reminder', root = null, on0 = '', isNew = true, dflt = false, touched = false;
   function draw() {
     var w = root && root.querySelector('#nf-who'); if (!w) return;
     w.classList.toggle('hide', !nf.on);
@@ -3340,16 +3342,26 @@ function paSheet(kind) {   // "Also message someone" on events and reminders, "A
     }).join('');
   }
   return {
+    top: function () { return rem ? '<div class="fld hide ad-bell" id="al-box"><label class="sw"><input type="checkbox" name="alerton"><span class="tg"></span><span class="grow">Alert my phone<span class="xs muted" style="display:block">Sends this one to your phone when it starts or is due. Just for you.</span></span></label></div>' : ''; },
     html: function () {
       return (paOthers().length ? '<div class="fld" id="nf-box"><label class="sw"><input type="checkbox" name="nfon" data-chg="nfon"><span class="tg"></span><span class="grow">Also message someone<span class="xs muted" style="display:block">Sends an alert to the people you tick when you save, if they have alerts on.</span></span></label>' +
-        '<div class="whochips hide" id="nf-who" style="margin-top:8px"></div></div>' : '') +
-        (rem ? '<div class="fld hide" id="al-box"><label class="sw"><input type="checkbox" name="alerton"><span class="tg"></span><span class="grow">Alert my phone<span class="xs muted" style="display:block">Sends this one to your phone when it starts or is due. Just for you.</span></span></label></div>' : '');
+        '<div class="whochips hide" id="nf-who" style="margin-top:8px"></div></div>' : '');
     },
     mount: function (r, base) {
-      root = r; on0 = base ? base.alert_on : ''; draw();
+      root = r; on0 = base ? base.alert_on : ''; isNew = !(base && base.id); touched = false; draw();
       if (!rem) return;
-      var show = function (p) { var box = r.querySelector('#al-box'); if (!box || !r.isConnected || !(p && p.phones > 0)) return; box.classList.remove('hide'); box.querySelector('input').checked = remList(on0).indexOf(PROFILE) >= 0; };
+      var box0 = r.querySelector('#al-box');
+      if (box0) box0.querySelector('input').addEventListener('click', function () { touched = true; });   // click comes before the input event the sheet listens to
+      var show = function (p) {
+        var box = r.querySelector('#al-box'); if (!box || !r.isConnected || !(p && p.phones > 0)) return;
+        box.classList.remove('hide'); box.querySelector('input').checked = isNew && !touched ? dflt : remList(on0).indexOf(PROFILE) >= 0;
+      };
       if (PA && PA.who === PROFILE) show(PA); else paLoad().then(show, function () { /* no switch */ });
+    },
+    timed: function (t) {   // the sheet says whether the reminder has a time; a new one's untouched switch follows it
+      dflt = !!t;
+      var box = root && root.querySelector('#al-box');
+      if (rem && isNew && !touched && box && !box.classList.contains('hide')) box.querySelector('input').checked = dflt;
     },
     acts: {
       nfon: function (el) { nf.on = !!el.checked; draw(); },
@@ -3367,7 +3379,7 @@ function paSheet(kind) {   // "Also message someone" on events and reminders, "A
   };
 }
 function paSectionHtml() { return '<div id="pa-box">' + skel(3) + '</div>'; }
-function paSection(s) {   // Settings > Notifications for every family but the Superhost's
+function paSection(s) {   // Settings > Notifications for every family (v27.30: the Superhost's too)
   var st = null, seq = 0;   // st: {err} | PA plus {sup}
   function box() { return s.body.querySelector('#pa-box'); }
   function lastLine(l) {
@@ -3479,7 +3491,7 @@ function registerExtras(x) {
   if (x.energy) KX.energy = x.energy;   // 35w-4: the Energy screen's extras (hero, old, extra, tail, budget, got, seen, drawn, start, stop)
   (x.settings || []).forEach(function (s) { KX.settings.push(s); KX.sec[s.id] = s; if (s.setFor) SET_SEC_FOR[s.setFor] = s.id; });   // {id, label, desc, after, setFor, attr, visible, html(cfg, sx), init(s, cfg, sx)}
   if (x.superPanel) KX.superPanel = x.superPanel;
-  if (x.schoolPages) Object.assign(SCH_PAGE, x.schoolPages);   // the Tyler family's two school calendar pages
+  if (x.schoolPages) Object.assign(SCH_PAGE, x.schoolPages);   // the first house's own school calendar pages
   if (x.pinkAdvice) Object.assign(PK_ADVICE, x.pinkAdvice);   // the Pink advice wording, plans and plan screens (see PK_ADVICE in the Pink engine)
   TAB_DEF = null;   // the bar's own order is read again with the kit's buttons in it
   try { applyTabs(); } catch (eT) { /* the bar is drawn again at the next start-up step */ }
@@ -3502,7 +3514,7 @@ function kitApply(text) {
   return KIT_ON;
 }
 function kitForget() { ls(KIT_KEY, null); }
-function kitStart() {   // before the first screen: a Tyler phone that already holds the kit uses it from its own memory
+function kitStart() {   // before the first screen: a phone that already holds the kit uses it from its own memory
   if (DEMO || CREST_PFX) return;
   if (HH && !hhSuper()) { kitForget(); return; }
   ls('tylerKit', null);   // v27.03: the kit an older screen kept (up to half a megabyte); this screen keeps its own under KIT_KEY
@@ -3542,7 +3554,7 @@ function hhProg() { return !HH || hhFit().some(function (p) { return hhFitStyle(
 function hhFitStyle(p) { var st = ''; (HH && HH.fitness || []).forEach(function (f) { if (f.name === p) st = f.style; }); return st; }
 function hhSurname() { return HH && HH.surname ? HH.surname : ''; }
 function hhSuper() { return !!(HH && HH.superhost); }
-function pkAdvice() { return !!(HH && HH.pinkAdvice); }   // phase 35d: Pink advice only where the household has it; its wording and plans are PK_ADVICE, from the Tyler kit
+function pkAdvice() { return !!(HH && HH.pinkAdvice); }   // phase 35d: Pink advice only where the household has it; its wording and plans are PK_ADVICE, from the extras kit
 function hhNameOf(rec) { return rec && rec.nameStyle === 'names' && rec.names ? rec.names : (rec && rec.surname) || ''; }   // phase 35e: what follows "House of"
 function hhLetter() { return CrestText.markText(hhCrestText(HH), SHIELDS) || 'H'; }   // the first letter or digit on the shield (never "&"), for the tab mark and the phase 36 icon
 // 35m: "Mark and Rita" / "Mark & Rita" / "Mark, Rita and Mia" -> "Mark & Rita" / "Mark, Rita & Mia" (display only; stored as typed)
@@ -3550,7 +3562,7 @@ function hhJoinNames(t) {
   var p = String(t || '').split(/\s*,\s*|\s*&\s*|\s+and\s+/i).map(function (x) { return x.trim(); }).filter(function (x) { return x; });
   return p.length <= 1 ? (p[0] || '') : p.slice(0, -1).join(', ') + ' & ' + p[p.length - 1];
 }
-// 35m: a surname reads "House Tyler"; first names read "House of Mark & Rita"; 35n: nothing yet reads "House Crest"
+// 35m: a surname reads "House Smith"; first names read "House of Mark & Rita"; 35n: nothing yet reads "House Crest"
 function hhDisplayName(rec) {
   var names = rec && rec.nameStyle === 'names' ? hhJoinNames(rec.names) : '';
   if (names) return 'House of ' + names;
@@ -3576,7 +3588,7 @@ function hhCrestText(rec) {   // the 1 to 3 characters on the shield: the family
 function hhCrestHtml(rec, tier, w, h) { return crestSvg({ shield: hhShield(rec), tier: tier, text: hhCrestText(rec), w: w, h: h }); }
 /* v27.27: the phone icon is the family's own crest (HOUSEHOLD_PLAN: "the phone icon is the family's shield with its letters"; phase 36 wires it).
    Once signed in, the page's Home Screen icon (apple-touch-icon for an iPhone, the manifest's icons for Android) is drawn from this household's
-   crest by crestIconPng, so Add to Home Screen offers the family's shield and letters under the family's name ("House Tyler", set in hhTitle).
+   crest by crestIconPng, so Add to Home Screen offers the family's shield and letters under the family's name ("House Smith", set in hhTitle).
    Drawn on the phone once per crest; nothing is sent anywhere. Not checked on a real phone yet: see SETUP 104. */
 var CREST_ICON = { key: '', busy: false };
 function crestIconKey() { return HH ? [hhShield(HH), hhCrestColour(HH), hhCrestText(HH), appName()].join('|') : ''; }   // what the icon shows: shield, colour, letters and its name
@@ -3617,7 +3629,7 @@ function hhTitle() {   // 35f: size by length, then step down until the name fit
   try { if (typeof mealsLabels === 'function') mealsLabels(); } catch (e0) { /* tab label only */ }
   try {
     var t = document.querySelector('.top-in .title'), n = appName(); document.title = n;
-    try { var am = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (am) am.setAttribute('content', n); } catch (eM) { /* old browser */ }   // 35m: Add to Home Screen offers "House Tyler"
+    try { var am = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (am) am.setAttribute('content', n); } catch (eM) { /* old browser */ }   // 35m: Add to Home Screen offers "House Smith"
     try { crestIconWire(); } catch (eI) { /* the plain House Crest icon stays */ }   // v27.27: and the family's crest as its icon
     if (!t) return;
     if (HH) crestApply(hhCrestColour(HH));
@@ -3767,7 +3779,7 @@ function money(n) {
   var s = Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   return (n < 0 ? '-' : '') + '£' + s;
 }
-/* ---------- helpers the Tyler kit also uses (35p step 2): they stay here, in the shared screen ---------- */
+/* ---------- helpers the extras kit also uses (35p step 2): they stay here, in the shared screen ---------- */
 function enReduce() { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } }
 var settingsFocus = '';                          // id of a Settings block to scroll to when the sheet opens
 /* count-up figures: a <span class="cu" data-ck="key" data-cu="n"> counts from the last value shown for that key (0 on the first paint of the session) to n,
@@ -3999,7 +4011,7 @@ function demoExit() {
 }
 function demoBar() {
   var b = $('demobar'); if (!b || !DEMO) return;
-  b.innerHTML = '<span class="dm-t">Viewing as the Smiths. Nothing is saved.</span><span class="dm-b"><button type="button" data-act="demochange">Change</button><button type="button" data-act="demoback">Back to Tyler</button></span>';
+  b.innerHTML = '<span class="dm-t">Viewing as the Smiths. Nothing is saved.</span><span class="dm-b"><button type="button" data-act="demochange">Change</button><button type="button" data-act="demoback">Back to ours</button></span>';
   b.className = 'on';
 }
 function demoApplied() {   // read the household again so tabs follow the change at once
@@ -4142,7 +4154,7 @@ function opLabel(fn, a) {
   function nt(id) { var n = typeof nById === 'function' ? nById(id) : null; return n ? (n.title || 'Untitled') : 'a note'; }
   function q(t) { t = String(t == null ? '' : t); return '\u2018' + (t.length > 40 ? t.slice(0, 38) + '\u2026' : t) + '\u2019'; }
   var o, v;
-  if (KX.label[fn]) return KX.label[fn](a);   // the Tyler kit's own change names
+  if (KX.label[fn]) return KX.label[fn](a);   // the extras kit's own change names
   switch (fn) {
     case 'batchShopping':
       if ((a[0] || []).length === 1) { o = a[0][0]; v = { check: 'Tick', uncheck: 'Untick', 'delete': 'Delete', update: 'Edit', add: 'Add' }[o.op] || 'Change'; return v + ' ' + q(o.op === 'add' ? o.item : shn(o.id)) + ' in Shopping'; }
@@ -4868,7 +4880,7 @@ function hydrate() {
   function seed(slot, d) { if (!RK[slot]) RK[slot] = jsonKey(d); }   // the cached copy counts as "last answer", so an identical first bootstrap does not re-render
   if (!H && (c = cacheGet('getHome', [PROFILE]))) { H = c.data; seed('home:' + PROFILE, H); if (H.profiles && H.profiles.length) PROFILES = H.profiles; if (H.kids) setKids(H.kids); hhApply(H.household); }
   if (!RM && !isKid() && (c = cacheGet('getReminders', []))) { RM = c.data; seed('rem', c.data.reminders); }
-  KX.hydrate.forEach(function (f) { f(seed); });   // the Tyler kit's own cached screens
+  KX.hydrate.forEach(function (f) { f(seed); });   // the extras kit's own cached screens
   if (pinkKnown() && !pinkOk()) pkDropCaches(); else if (pinkOk() && !PK && (c = pkCacheGet())) { pkPrune(); pkApply(c.data); seed(pkRK(), PK); }   // phase 34: Pink is kept only on the profiles that can see one (35c: each Pink on its own)
   if (!CFG && (c = cacheGet('getSettings', []))) { applySettingsInfo(c.data); seed('settings', c.data); }
   if (!F && (c = cacheGet('getFitness', [PROFILE]))) { F = normalizeFitness(c.data); fitOk = true; seed('fitness', c.data); }
@@ -4882,7 +4894,7 @@ function hydrate() {
 function applyBootstrap(res) {
   var ch = false;
   if (res.home && changed('home:' + PROFILE, res.home)) { ch = true; cachePut('getHome', [PROFILE], res.home); H = res.home; if (H.profiles && H.profiles.length) PROFILES = H.profiles; if (H.kids) setKids(H.kids); hhApply(H.household); }
-  KX.boot.forEach(function (f) { if (f(res)) ch = true; });   // the Tyler kit's part of the bootstrap answer
+  KX.boot.forEach(function (f) { if (f(res)) ch = true; });   // the extras kit's part of the bootstrap answer
   if (res.fitness && changed('fitness', res.fitness)) { ch = true; cachePut('getFitness', [PROFILE], res.fitness); F = normalizeFitness(res.fitness); fitOk = true; }
   if (res.shopping && changed('shopping', res.shopping)) { ch = true; cachePut('getShopping', [], res.shopping); applyShop(res.shopping); }
   if (res.dinners) {
@@ -4949,7 +4961,7 @@ function prefetchRun() {
   if (!pfAt.lib || Date.now() - pfAt.lib > FRESH_MS) pf(function () { return call('getDinnerLibrary', '', sort).then(function () { pfAt.lib = Date.now(); }); });
   pfWeather();                                                       // Home's weather card, good for 30 minutes
   if (!KX.energy && !isKid() && can('energy') && (!EN || Date.now() - ENat >= FRESH_MS)) pf(function () { return enFetch(true); });   // Home's Energy card and the Energy page, for a family without the kit
-  KX.prefetch.forEach(function (f) { f(); });   // the Tyler kit's own warm-up
+  KX.prefetch.forEach(function (f) { f(); });   // the extras kit's own warm-up
   if (pinkOk() && (!PK || Date.now() - (pfAt.pink || 0) > FRESH_MS)) pf(function () { pfAt.pink = Date.now(); return pkFetch(false); });   // phase 34
   if (!isKid() && (!RM || Date.now() - (pfAt.rem || 0) > FRESH_MS)) pf(function () { return call('getReminders').then(function (r) { pfAt.rem = Date.now(); if (changed('rem', r.reminders) || !RM) { RM = r; if (cur === 'house') bgRender('house', renderReminders); } }); });
 }
@@ -5822,7 +5834,7 @@ function statCatalog(d) {
     var tcj = toClaimTotals(d);
     add('toclaim', 'To claim', money(tcj.total), 'To claim' + (tcj.count ? ' (' + tcj.count + ')' : ''), 'selfemp', true);
   }
-  KX.stats.a.forEach(function (f) { f(d, add, kid); });   // the Tyler kit's tiles that sit here
+  KX.stats.a.forEach(function (f) { f(d, add, kid); });   // the extras kit's tiles that sit here
   add('dinners', 'Dinners planned', d.dinners_ahead != null ? Math.min(7, Number(d.dinners_ahead) || 0) + ' of 7' : null, 'Dinners planned', 'food');
   if (!kid) { var rs = remSplit(d.reminders || [], remNow()); add('reminders', 'Reminders today', d.reminders ? String(rs.now.length + rs.later.length) : null, 'Reminders today', 'house'); }
   add('events', 'Events today', d.today ? String(evOn(homeEvents(d), d.today).length) : null, 'Events today', 'calendar');
@@ -6627,7 +6639,7 @@ function renderHome() {
   var h = heraldHtml(d, tod, kid, lay);
   h += floodHtml(d);   // 35s: a live flood alert or warning near the home
   h += powerBannerHtml(d);   // 35w-6: a live power cut (or planned work from 6pm the evening before) at the home postcode, for everyone
-  KX.homeTop.forEach(function (f) { h += f(d); });   // the Tyler kit's banner above the cards
+  KX.homeTop.forEach(function (f) { h += f(d); });   // the extras kit's banner above the cards
   lay.forEach(function (c) {
     if (!c.on || !homeCardOk(c.id)) return;
     if (kid && (c.id === 'stats' || c.id === 'today' || KX.kidOut[c.id])) return;   // a child has no Quick stats and no Today card ("Then:" under Your next thing replaces it)
@@ -6823,7 +6835,7 @@ function openCal7() {   // from Home: the Calendar on its Week ahead tab, from t
   go('calendar');
 }
 
-var HOME_ACTS = {   // the one click map for the Home screen (the reminder actions are added further down, the Tyler kit's when it arrives)
+var HOME_ACTS = {   // the one click map for the Home screen (the reminder actions are added further down, the extras kit's when it arrives)
   retry: function () { H = null; loadHome(true); },
   go: function (el) { if (el.getAttribute('data-sid') === 'toclaim') seToClaimFocus(); go(el.getAttribute('data-t')); },
   train: function (el) { openFitnessFor(el.getAttribute('data-p')); },
@@ -6866,7 +6878,7 @@ function wxKind(code) {
 function wxDeg(v) { return v == null || isNaN(Number(v)) ? '–' : Math.round(Number(v)) + '°'; }
 function wxSt(k) { return WXS[k] || (WXS[k] = { d: null, at: 0, busy: false }); }
 function wxFresh(k) { var s = wxSt(k || 'minster'); return !!s.d && Date.now() - s.at < WX_FRESH; }   // a failed answer counts too: s.at is set so it is asked again after 2 minutes, not on every pass
-// extra places for this profile: stored per phone and profile, the partner starts with Southampton
+// extra places for this profile: stored per phone and profile
 function wxExtra() {
   var out = (HH && HH.places && HH.places[PROFILE] || []).slice(), raw = ls('tylerWxPlaces_' + PROFILE);
   if (raw) {
@@ -7324,7 +7336,7 @@ function remApply(r) {   // a reminder came back from the server: swap it in
   if (cur === 'house') renderReminders();
 }
 // add / edit: on screen at once under a temp id, saved in the background. An edit carries base_updated_at (worked out at send time) so a stale form can never silently undo the other phone's edit
-function remSaveOpt(o, existing, extra) {   // extra: fields sent with the save only (the Tyler kit's), never kept on the reminder
+function remSaveOpt(o, existing, extra) {   // extra: fields sent with the save only (the extras kit's), never kept on the reminder
   var tid = '', r, snap = null, payload = Object.assign({}, o);
   if (extra) Object.keys(extra).forEach(function (k) { payload[k] = extra[k]; });
   if (existing) {
@@ -7452,7 +7464,7 @@ var REM_ACTS = {
 };
 
 [REM_ACTS].forEach(function (m) { Object.keys(m).forEach(function (k) { if (HOME_ACTS[k]) console.warn('Home action defined twice: ' + k); HOME_ACTS[k] = m[k]; }); });
-bindActs($('scr-home'), HOME_ACTS);   // bound once, so two handlers can never fire for the same data-act (the Tyler kit adds its own to HOME_ACTS)
+bindActs($('scr-home'), HOME_ACTS);   // bound once, so two handlers can never fire for the same data-act (the extras kit adds its own to HOME_ACTS)
 
 /* --- the Reminders tab (35v step 3): one card, each reminder once, in Now, Today or Coming up --- */
 function remWhoPref() { return ls('tylerRemWho') === 'me' ? 'me' : 'all'; }
@@ -13605,7 +13617,7 @@ function evDelete(e, scope) {
   });
 }
 /* ---------- phase 23: school dates you can hide or change ---------- */
-var SCH_PAGE = {};   // school id -> the school's own calendar page; a household's known schools come from the Tyler kit (registerExtras schoolPages)
+var SCH_PAGE = {};   // school id -> the school's own calendar page; a household's known schools come from the extras kit (registerExtras schoolPages)
 function schPageUrl(e) {   // a link to the school's own calendar page, never the private feed address
   if (/^https?:\/\//i.test(e.school_url || '')) return e.school_url;   // the server names the page
   var l = (SCH || []).filter(function (x) { return x && (x.id === e.school_id || x.name === e.who); })[0];
@@ -13831,7 +13843,7 @@ function openAddSheet(kind0, item, opts) {   // kind0: 'event' or 'rem'. item: t
   function rwhoNow() { return A.forTouched ? A.rwho : (A.section === 'general' ? 'me' : 'both'); }
   function usesMore() {
     if (kind0 === 'event') return !!(ed && (cleanDesc(e.desc) || e.vis === 'private' || e.recurring));
-    return !!(ed && (base.notes || A.type === 'due' || A.sticky || base.until || (+base.end_offset || 0) > 0 || (A.every > 1 && A.rep !== 'fortnightly') || (A.rep === 'weekly' && A.days.length !== 1) || base.alert_on));
+    return !!(ed && (base.notes || A.type === 'due' || A.sticky || base.until || (+base.end_offset || 0) > 0 || (A.every > 1 && A.rep !== 'fortnightly') || (A.rep === 'weekly' && A.days.length !== 1)));   // v27.30: Alert my phone is no longer under More options
   }
   A.more = usesMore();
   var nums = []; for (var i = 1; i <= 12; i++) nums.push({ value: String(i), label: String(i) });
@@ -13853,6 +13865,7 @@ function openAddSheet(kind0, item, opts) {   // kind0: 'event' or 'rem'. item: t
       '<div class="ad-win" id="ad-win"></div></div>' +
     '<div id="ad-whow"><div class="ad-lab">Who</div><div class="ad-ppl" id="ad-who"></div></div>' +
     '<div id="ad-repw"><div class="ad-lab">Repeats</div><div class="ad-row" id="ad-rep"></div></div>' +
+    '<div id="ad-top"></div>' +   // v27.30: rows shown straight away (Alert my phone)
     '<button class="ad-more" data-act="admore" id="ad-moreb" aria-expanded="false"><span>More options<small id="ad-mhint"></small></span><span class="chv">' + ico('chev', 16) + '</span></button>' +
     '<div class="ad-x hide" id="ad-x">' +
       '<div id="ev-rmore" class="ev-only hide"><div class="fld hide" id="ev-rdays"><label class="f">On</label><div class="rptchips" id="ev-rchips"></div></div>' +
@@ -13886,6 +13899,7 @@ function openAddSheet(kind0, item, opts) {   // kind0: 'event' or 'rem'. item: t
   var acts = {};
   function mountKit() {
     var k = kitFor(kind), box = $s('ad-kit'), isEv = kind === 'event';
+    $s('ad-top').innerHTML = k.top ? k.top() : '';
     box.innerHTML = k.html();
     k.mount(s.body, isEv ? undefined : base);
     kitKeys.forEach(function (n) { delete acts[n]; });
@@ -13911,6 +13925,7 @@ function openAddSheet(kind0, item, opts) {   // kind0: 'event' or 'rem'. item: t
       txt = adDayWord(A.day) + ', ' + st + ' · ' + w + rp + ' · on the calendar';
     } else txt = w + ' · ' + remWords(draft()) + ' · goes in Reminders';
     $s('ad-sum').textContent = txt;
+    var kx = kits[kind]; if (kx && kx.timed) kx.timed(kind === 'rem' && A.type !== 'due' && A.tm !== 'any');   // v27.30: Alert my phone's starting value follows the time
   }
   function drawKind() {
     var box = $s('ad-kind'); if (!box) return;
@@ -13980,7 +13995,7 @@ function openAddSheet(kind0, item, opts) {   // kind0: 'event' or 'rem'. item: t
     [].forEach.call($s('rs-days').children, function (b) { var on = A.days.indexOf(+b.getAttribute('data-d')) >= 0; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     $s('ad-x').classList.toggle('hide', !A.more);
     $s('ad-moreb').classList.toggle('open', A.more); $s('ad-moreb').setAttribute('aria-expanded', A.more);
-    var kit = !!KX.sheet || paOn(), parts = isEv ? ['Notes', 'who can see it'].concat(!ed && A.rep !== 'none' ? ['repeat details'] : []).concat(kit ? ['message someone'] : []) : ['Due by a date', 'keep showing until done', 'notes'].concat(kit ? ['alert my phone'] : []);
+    var kit = !!KX.sheet || paOn(), parts = isEv ? ['Notes', 'who can see it'].concat(!ed && A.rep !== 'none' ? ['repeat details'] : []).concat(kit ? ['message someone'] : []) : ['Due by a date', 'keep showing until done', 'notes'].concat(kit ? ['message someone'] : []);   // v27.30: Alert my phone is in the main part
     $s('ad-mhint').textContent = parts.join(', ').replace(/^./, function (c) { return c.toUpperCase(); });
   }
   function drawFoot() {
@@ -16995,7 +17010,7 @@ function tickBottom() {
   var v = CFG && CFG['notes_tick_bottom_' + PROFILE];
   if (v === '1' || v === 1) return true;
   if (v === '0' || v === 0) return false;
-  return !hhSuper();   // new families start with it on; the Tylers keep their lists where they are until they choose
+  return !hhSuper();   // new families start with it on; the first house keeps its lists where they are until it chooses
 }
 function setTickLine(l, done) { return l.replace(/^(\s*)- \[( |x|X)\]/, '$1- [' + (done ? 'x' : ' ') + ']'); }
 // a tick line's own lines: the old two-space sub lines and anything indented under it
@@ -17293,7 +17308,7 @@ function nViewBtn() { var l = nView() === 'list'; return '<button class="iconbtn
 function nSortMode() {
   var v = ls('tylerNSort');
   if (v === 'edited' || v === 'created' || v === 'title' || v === 'order') return v;
-  return hhSuper() ? 'order' : 'edited';   // the Tylers' lists stay in their own order until they pick another
+  return hhSuper() ? 'order' : 'edited';   // the first house's lists stay in their own order until it picks another
 }
 var N_SORTS = [['edited', 'Date edited'], ['created', 'Date created'], ['title', 'Title'], ['order', 'My order']];
 function noteSort(a, b) { var d = num(a.sort) - num(b.sort); return d || String(b.updated_at).localeCompare(String(a.updated_at)); }
@@ -17751,7 +17766,7 @@ var pExp = '';
 var pHl = [];
 var INC_TYPES_T = ['Consultation', 'Package instalment', 'Testing kit', 'Supplement sale/commission', 'Workshop', 'Other'];
 var EXP_CATS_T = ['Clinic room and premises', 'Working from home (flat rate)', 'Professional fees and registration', 'Insurance', 'Training and CPD', 'Books and journals', 'Testing kits and lab fees', 'Supplements for resale', 'Software and subscriptions', 'Payment fees', 'Marketing and website', 'Travel', 'Phone and internet', 'Equipment', 'Other'];
-var INC_TYPES_G = ['Sale', 'Service', 'Commission', 'Other'];   // phase 35e: what a new family sees; the Tyler (nutritionist) lists above stay the Superhost's
+var INC_TYPES_G = ['Sale', 'Service', 'Commission', 'Other'];   // phase 35e: what a new family sees; the lists above stay the Superhost's
 var EXP_CATS_G = ['Materials', 'Equipment', 'Travel', 'Phone and internet', 'Software and subscriptions', 'Marketing and website', 'Premises', 'Insurance', 'Professional fees', 'Other'];
 var JOB_CATS_G = ['Travel and parking', 'Meals and subsistence', 'Hotels', 'Equipment and tools', 'Uniform and workwear', 'Training and courses', 'Phone and internet', 'Professional fees', 'Other'];   // phase 35i: a job's expense types
 function incTypes() { return !HH || hhSuper() ? INC_TYPES_T : INC_TYPES_G; }
@@ -19065,7 +19080,7 @@ async function openAdmin() {
   function binsHtml() {   // 35s step 1: the council's bin page, a calendar link, or a typed pattern
     var B = A.bins, ev = [[1, 'Every week'], [2, 'Every 2 weeks'], [3, 'Every 3 weeks'], [4, 'Every 4 weeks']];
     return '<div id="adm-bins"><div class="sm" style="margin:2px 0 10px"><b>Bins</b></div><div class="sm sp-b">Find your council\u2019s bin page</div>' +
-      '<div class="row"><input name="adm_bpc" type="text" maxlength="9" placeholder="Postcode, like CT12 4HQ" autocomplete="off" autocapitalize="characters" value="' + esc(B.postcode || '') + '" data-enter="bcouncil" style="flex:1;min-width:0"><button class="btn" data-act="bcouncil">Find</button></div>' +
+      '<div class="row"><input name="adm_bpc" type="text" maxlength="9" placeholder="Postcode, like SW1A 1AA" autocomplete="off" autocapitalize="characters" value="' + esc(B.postcode || '') + '" data-enter="bcouncil" style="flex:1;min-width:0"><button class="btn" data-act="bcouncil">Find</button></div>' +
       (B.council ? '<div class="sm" style="margin:10px 0 8px">Your council: <b>' + esc(B.council) + '</b></div><a class="btn block" href="https://www.gov.uk/rubbish-collection-day" target="_blank" rel="noopener">Find your bin day</a>' : '') +
       '<hr class="sep"><div class="sm sp-b"><b>Paste your council\u2019s calendar link</b></div>' +
       (B.ics ? '<div class="xs muted sp-b">A link is saved. Bin days show in the calendar and as an evening reminder.</div><button class="btn sm danger" data-act="bicsx">Remove the link</button>' :
@@ -19207,7 +19222,7 @@ async function openAdmin() {
     trains: function (el) { A.trains = !!el.checked; },
     bcouncil: function (btn) {
       var q = String(val(s.body, 'adm_bpc') || '').trim();
-      if (q.replace(/\s/g, '').length < 5) { toast('Type a full postcode, like CT12 4HQ', 'err'); return; }
+      if (q.replace(/\s/g, '').length < 5) { toast('Type a full postcode, like SW1A 1AA', 'err'); return; }
       busy(btn, async function () {
         try {
           var c = await call('lookupCouncil', q);
@@ -19372,9 +19387,9 @@ function openClearCalendars() {
 }
 
 var SET_SEC_FOR = { pink: 'pink', home: 'home', calendar: 'calendar', food: 'food', fitness: 'fitness', selfemp: 'se', house: 'general', notes: 'notes' };
-/* ---------- phase 25: home-screen widget (Scriptable on iPhone). The script text is pwa/widget/tyler-widget.js; Settings > Widget fills in the server URL (API_URL), a token of its own and the profile ---------- */
+/* ---------- phase 25: home-screen widget (Scriptable on iPhone). The script text is in pwa/widget/; Settings > Widget fills in the server URL (API_URL), a token of its own and the profile ---------- */
 var WIDGET_LOADER_URL = 'https://housecrest.app/';
-var WIDGET_SCRIPT = String.raw`// Tyler App home-screen widget for the Scriptable app (iPhone).
+var WIDGET_SCRIPT = String.raw`// __APP_NAME__ home-screen widget for the Scriptable app (iPhone).
 // Settings > Widget in the app fills in the values below for you. This copy keeps the placeholders, for reference.
 // The widget has its own sign-in (listed under Signed-in phones as "Widget (name)"). Treat the token like a password.
 // The layout itself comes from the app each time, so changes to the widget never need this script pasted again.
@@ -19445,7 +19460,7 @@ function plain(w, o) {
 }
 function message(w, text) {
   w.backgroundColor = Color.dynamic(new Color("#f6f3ee"), new Color("#0b0f17"));
-  var t = w.addText("Tyler App");
+  var t = w.addText("__APP_NAME__");
   t.font = Font.boldSystemFont(15);
   t.textColor = GOLD;
   w.addSpacer(6);
@@ -19472,7 +19487,7 @@ if (config.runsInWidget) Script.setWidget(widget);
 else widget.presentMedium();   // run inside Scriptable: preview the wide widget
 Script.complete();`;
 function widgetScriptFor(token, profile) {
-  return WIDGET_SCRIPT.split('Tyler App').join(appName()).split('tyler-widget-').join(hhSuper() ? 'tyler-widget-' : 'crest-widget-')   // v27.16: another family's script names its own files.split('"__API_URL__"').join(JSON.stringify(API_URL)).split('"__TOKEN__"').join(JSON.stringify(token))
+  return WIDGET_SCRIPT.split('__APP_NAME__').join(appName()).split('tyler-widget-').join(hhSuper() ? 'tyler-widget-' : 'crest-widget-')   // v27.16: another family's script names its own files.split('"__API_URL__"').join(JSON.stringify(API_URL)).split('"__TOKEN__"').join(JSON.stringify(token))
     .split('"__PROFILE__"').join(JSON.stringify(profile)).split('"__LOADER_URL__"').join(JSON.stringify(WIDGET_LOADER_URL));
 }
 function widgetHtml() {
@@ -19653,13 +19668,13 @@ async function openSettings(want) {
   var hasPin = !!(PINFLAGS && PINFLAGS[PROFILE]);
   var SECS = [['general', 'You'], ['home', 'Home'], ['calendar', 'Calendar'], ['food', secLabel('food')], ['notes', 'Notes'], ['fitness', 'Fitness'], ['se', 'Work'], ['widget', 'Widget'], ['advanced', 'Help']];   // v27.16: You and Help; Food reads as on the bar
   SECS = SECS.filter(function (x) { return x[0] === 'se' ? can('selfemp') : (['calendar', 'food', 'notes', 'fitness'].indexOf(x[0]) >= 0 ? can(x[0]) : true); });   // phase 35e, v27.16: a tab's page goes when the tab is switched off
-  KX.settings.forEach(function (x) {   // the Tyler kit's sections (Notifications, Energy, Money): each says where it goes and when it shows
+  KX.settings.forEach(function (x) {   // the extras kit's sections: each says where it goes and when it shows
     if (x.visible && !x.visible()) return;
     var at = -1; (x.after || []).forEach(function (a) { SECS.forEach(function (y, k) { if (at < 0 && y[0] === a) at = k; }); });
     if (at < 0) SECS.forEach(function (y, k) { if (y[0] === 'widget') at = k - 1; });   // v27.16: its neighbour is switched off: next to the other tabs
     SECS.splice(at + 1, 0, [x.id, x.label]);
   });
-  if (paOn()) { var paAt = -1; SECS.forEach(function (y, k) { if (y[0] === 'general') paAt = k; }); SECS.splice(paAt + 1, 0, ['notify', 'Notifications']); }   // 36n: every other family's grown-ups (the Superhost's kit has its own)
+  if (paOn()) { var paAt = -1; SECS.forEach(function (y, k) { if (y[0] === 'general') paAt = k; }); SECS.splice(paAt + 1, 0, ['notify', 'Notifications']); }   // 36n: every family's grown-ups
   var pkAt = SECS.length - 1; SECS.forEach(function (y, k) { if (y[0] === 'widget') pkAt = k; });   // v27.16: Pink sits with the other tabs, before Widget
   if (pinkSetOn()) SECS.splice(pkAt, 0, ['pink', 'Pink']);   // whoever can change a Pink, owns one or may start one (35c)
   if (hhOwnerMe()) SECS.unshift(['admin', 'Admin']);   // phase 35b: the household's owners get Admin first
@@ -19691,7 +19706,7 @@ async function openSettings(want) {
   P.home = '<div class="sech" style="margin-top:0">Arrange Home</div><div class="eh-root" id="eh-set"></div>' +   // v27.11: the list itself, not a button to it
     (H && H.trains ? '<div class="sech">Trains</div><div class="card"><p class="sm muted sp-b">The school and work trains on your Home screen.</p><button class="btn block" data-act="trnopen">My trains</button></div>' : '') +
     (!hhSuper() ? '' : '<div class="sech">Home links</div><div class="card">' +
-    '<div class="fld"><label class="f">Home links (JSON)</label><textarea name="home_links" style="font-family:ui-monospace,Consolas,monospace;font-size:14px;min-height:90px" spellcheck="false">' + esc(cfg.home_links || '[]') + '</textarea><div class="help">e.g. [{"label":"Home Energy","url":"http://raspberrypi.local:8765"}]</div></div>' +
+    '<div class="fld"><label class="f">Home links (JSON)</label><textarea name="home_links" style="font-family:ui-monospace,Consolas,monospace;font-size:14px;min-height:90px" spellcheck="false">' + esc(cfg.home_links || '[]') + '</textarea><div class="help">e.g. [{"label":"Solar","url":"https://example.com"}]</div></div>' +
     ssave('csave_home', 'Save home settings') + '</div>');
   var schOn0 = !(cfg.school_on != null && String(cfg.school_on).trim() === '0'), schMode0 = String(cfg.school_mode || 'key') === 'all' ? 'all' : 'key';
   var schName0 = String(cfg.school_name || '').trim() || 'School', schUrl0 = String(cfg.school_ics_url || '');
@@ -19918,7 +19933,7 @@ async function openSettings(want) {
         if (CFG) Object.assign(CFG, patch);
         if (F && cur === 'fitness' && Object.keys(patch).some(function (k) { return /^fit_units_/.test(k); })) renderFitness();
         var sc = cacheGet('getSettings', []); if (sc && sc.data.config) { Object.assign(sc.data.config, patch); cachePut('getSettings', [], sc.data); }
-        KX.saved.forEach(function (f) { f(patch, diff); });   // the Tyler kit reacts to its own settings
+        KX.saved.forEach(function (f) { f(patch, diff); });   // the extras kit reacts to its own settings
         if (diff(['school_on', 'school_mode', 'school_name', 'school_ics_url'])) {   // school events changed: every events list asks again
           calReset(); cal7Reset();
           if (H) loadHome(true);
@@ -20135,10 +20150,10 @@ async function openSettings(want) {
 /* =====================================================================
    PINK (phase 34): cycle tracker. The owner logs (role edit), people she shares it with read (role view), nobody else sees it.
    The engine below is pure (no DOM, no outside globals): preview/test_pink.mjs runs it as it stands.
-   The advice wording (food and supplement tips, course lines, plans) is not in this file: it is PK_ADVICE, filled by the Tyler kit.
+   The advice wording (food and supplement tips, course lines, plans) is not in this file: it is PK_ADVICE, filled by the extras kit.
    ===================================================================== */
 // PINK-ENGINE-START
-// the advice wording, empty here: a household with Pink advice gets it from the Tyler kit (registerExtras pinkAdvice). Everything below falls back to the plain, NHS-friendly wording.
+// the advice wording, empty here: a household with Pink advice gets it from the extras kit (registerExtras pinkAdvice). Everything below falls back to the plain, NHS-friendly wording.
 var PK_ADVICE = {};
 function peTip(tips, k) { if (PK_ADVICE[k]) tips.push(PK_ADVICE[k]); }
 var PE_PN = { menstrual: 'Menstrual', follicular: 'Follicular', ovulatory: 'Ovulatory', early_luteal: 'Early luteal', late_luteal: 'Late luteal' };
@@ -22064,7 +22079,7 @@ function tpHomeHtml(t) {
 }
 HC.trip = function (d) { return d && d.trip ? tpHomeHtml(d.trip) : ''; };
 KX.tab.trips = { again: function () { renderTripsTab(); loadTrips(false); } };   // coming back to the tab shows what changed while it was away
-/* ===== 35w-4 (v27.00): Energy, one shared screen. Octopus and typed readings come later in this release; the Tyler kit plugs its extras in through KX.energy
+/* ===== 35w-4 (v27.00): Energy, one shared screen. Octopus and typed readings come later in this release; the extras kit plugs its extras in through KX.energy
    ({old, hero, extra, tail, budget, got, seen, drawn, start, stop}): with no kit this screen is what any other family sees. ===== */
 var EN = null, ENat = 0, ENkey = '', ENbusy = false;   // the last getEnergy answer, when it came, its fingerprint, a fetch in flight
 function enSock(name, a) { var k = KX.energy; return k && typeof k[name] === 'function' ? k[name](a) : ''; }
@@ -22707,7 +22722,7 @@ HOME_ACTS.gotrip = function (el) { tpOpenTrip(el.getAttribute('data-id')); };
    BOOT
    ===================================================================== */
 (function boot() {
-  kitStart();   // a Tyler phone's kit goes in before the first tab bar and screen are drawn
+  kitStart();   // a phone's extras kit goes in before the first tab bar and screen are drawn
   demoBar();
   seeAsBar();   // 36k
   updateChip();
@@ -22752,6 +22767,12 @@ HOME_ACTS.gotrip = function (el) { tpOpenTrip(el.getAttribute('data-id')); };
     var t = hashTab((location.hash || '').replace('#', ''));
     if (t && PROFILE) { go(t); if (t === 'calendar' && cur === 'calendar') loadCalendar(false); }
   });
+  try {   // v27.30: an alert tapped while the app is already open: the site's own service worker names the section (sw.js notificationclick)
+    if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', function (ev) {
+      var d = ev && ev.data, t = d && d.hc === 'go' && /^#[a-z]{2,20}$/.test(String(d.h || '')) ? hashTab(String(d.h).slice(1)) : '';
+      if (t && PROFILE) go(t);
+    });
+  } catch (e) { /* no service worker here */ }
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden && getQueue().length) drain();
     if (!document.hidden && PROFILE && !BOOTING && Date.now() - BOOT_AT > 60000) bootstrap(true);

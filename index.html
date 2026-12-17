@@ -16,7 +16,7 @@ window.__crestLoader = (function () {
     for (i = 0; i < u.length; i++) { h ^= u.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
     return 'hc' + ('0000000' + h.toString(16)).slice(-8) + ':';
   }
-  // 36f release 2 (v27.14): which site this is. true = the first house's own site (cantcode4toffee.github.io/tyler-app), where the first house still
+  // 36f release 2 (v27.14): which site this is. true = the first house's own site (its own GitHub Pages copy), where the first house still
   // gets its screen from its own backend (getPage). pwa/build_sites.py writes false here for housecrest.app, the new families' site.
   var homeSite = false;
   return { home: home, ok: ok, pfx: pfx, homeSite: homeSite };
