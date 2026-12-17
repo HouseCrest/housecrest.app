@@ -3259,7 +3259,7 @@ function ribbonsSync(el) {   // puts the underline under the chosen tab (call af
   var on = r.querySelector('[aria-selected="true"]'), bar = r.querySelector('.rb-bar'); if (!on || !bar) return;
   bar.style.transform = 'translateX(' + Math.round(on.offsetLeft + (on.offsetWidth - 22) / 2) + 'px)';
 }
-var VERSION = 'House Crest v27.31 · Tidier reminder alerts';
+var VERSION = 'House Crest v27.32 · No more widget';
 var SCH = null, SCH_HID = [];   // phase 23: the schools list and the hidden school dates (from getSettings), for Settings and the event sheet
 var PW = '';
 var PROFILE = '';
@@ -19386,6 +19386,8 @@ function openClearCalendars() {
 var SET_SEC_FOR = { pink: 'pink', home: 'home', calendar: 'calendar', food: 'food', fitness: 'fitness', selfemp: 'se', house: 'general', notes: 'notes' };
 /* ---------- phase 25: home-screen widget (Scriptable on iPhone). The script text is in pwa/widget/; Settings > Widget fills in the server URL (API_URL), a token of its own and the profile ---------- */
 var WIDGET_LOADER_URL = 'https://housecrest.app/';
+var WIDGET_ON = false;   // v27.32 (17 Dec 2026): the widget is hidden for every family. On an iPhone a widget tap opens Safari, which on housecrest.app
+// does not know the family (it showed the start page). Widgets already made keep working; true brings Settings > Widget back.
 var WIDGET_SCRIPT = String.raw`// __APP_NAME__ home-screen widget for the Scriptable app (iPhone).
 // Settings > Widget in the app fills in the values below for you. This copy keeps the placeholders, for reference.
 // The widget has its own sign-in (listed under Signed-in phones as "Widget (name)"). Treat the token like a password.
@@ -19638,7 +19640,7 @@ async function openSettings(want) {
       (H && H.trains ? '<div class="sech">Trains</div><div class="card"><button class="btn block" data-act="trnopen">My trains</button></div>' : '') +
       (pinkSetOn() ? '<div id="pk-kset">' + pinkSetHtml(true) + '</div>' : '') +
       '<div class="sech">PIN</div><div class="card" id="kpin-card"></div>' +
-      '<div class="sech">Widget</div>' + widgetHtml());
+      (WIDGET_ON ? '<div class="sech">Widget</div>' + widgetHtml() : ''));
     function kpin() {   // 36s D P1: a child can have a PIN too (set, change, remove); their own flag comes from deviceState when this phone has not seen it yet
       var has = !!(PINFLAGS && PINFLAGS[PROFILE]), el = ks.body.querySelector('#kpin-card'); if (!el || ks.closed) return;
       el.innerHTML = '<div class="sp-b"><b>My PIN</b><div class="xs muted">' + (has ? 'A PIN is set. Other phones ask for it when switching to ' + esc(PROFILE) + '.' : 'No PIN. Set one so nobody else can choose ' + esc(PROFILE) + ' on another phone.') + '</div></div>' +
@@ -19674,6 +19676,7 @@ async function openSettings(want) {
   if (paOn()) { var paAt = -1; SECS.forEach(function (y, k) { if (y[0] === 'general') paAt = k; }); SECS.splice(paAt + 1, 0, ['notify', 'Notifications']); }   // 36n: every family's grown-ups
   var pkAt = SECS.length - 1; SECS.forEach(function (y, k) { if (y[0] === 'widget') pkAt = k; });   // v27.16: Pink sits with the other tabs, before Widget
   if (pinkSetOn()) SECS.splice(pkAt, 0, ['pink', 'Pink']);   // whoever can change a Pink, owns one or may start one (35c)
+  if (!WIDGET_ON) SECS = SECS.filter(function (x) { return x[0] !== 'widget'; });   // v27.32: after the kit and Pink have used Widget as their place marker
   if (hhOwnerMe()) SECS.unshift(['admin', 'Admin']);   // phase 35b: the household's owners get Admin first
   var SEC_DESC = { general: 'You, how the app looks, your bar and your PIN.', home: 'What shows on your Home screen.', calendar: 'Schools, calendars from a link and one-off calendar jobs. Bank holidays are in Admin.',
     food: 'Meal planning, preferences and pantry.', notes: 'How tick boxes behave in your notes.', fitness: (hhProg() ? (hhSuper() ? 'Marathon date, plan start dates and training plans.' : 'Race date, plan start dates and units.') : 'Plan start dates and units.'),
