@@ -3260,7 +3260,7 @@ function ribbonsSync(el) {   // puts the underline under the chosen tab (call af
   var on = r.querySelector('[aria-selected="true"]'), bar = r.querySelector('.rb-bar'); if (!on || !bar) return;
   bar.style.transform = 'translateX(' + Math.round(on.offsetLeft + (on.offsetWidth - 22) / 2) + 'px)';
 }
-var VERSION = 'House Crest v27.28 · Update your Home Screen icon';
+var VERSION = 'House Crest v27.29 · Everything from housecrest.app';
 var SCH = null, SCH_HID = [];   // phase 23: the schools list and the hidden school dates (from getSettings), for Settings and the event sheet
 var PW = '';
 var PROFILE = '';
@@ -6045,7 +6045,7 @@ function mealPlain(rows) {   // a meal's plan as plain words for the Tonight car
 /* ---------- 35s step 4 (v26.75): Trains, school and work runs only. The server (getTrains, saveTrain, deleteTrain, getTrainLive) keeps the journeys and asks National Rail; the phone works out which
  * journeys run today and which run (out, then back) matters now, from its own clock. Planned times look normal; live times (status, platform, arrival) come only from the Live times button
  * or the one automatic fetch when the card opens, and each journey rests 60 seconds after a fetch (kept in localStorage so reopening does not reset it). No timer asks the server. ---------- */
-var STATIONS_URL = window.__STATIONS_URL || 'https://cantcode4toffee.github.io/tyler-app/library/stations-v1.json';
+var STATIONS_URL = window.__STATIONS_URL || 'https://housecrest.app/library/stations-v1.json';
 var TR = { data: null, at: 0, busy: false, live: {}, liveBusy: false, err: '', tick: 0, loaded: false, who: '' };
 var TR_REST = 60000, TR_BEFORE = 60, TR_AHEAD = 120, TR_KEEP = 90;
 var TR_DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -8167,7 +8167,7 @@ function skyVerdict(cloud, sun, moon, nowMs) {
    The sky is worked out on this phone (the sky maths below, with astronomy-engine and satellite.js loaded from our own site the first time
    Space or Sky today is drawn). The server sends only the rounded home position, cloud by hour, the AuroraWatch UK level and NASA's picture
    of the day (getSpace). The Space Station's orbit comes once a day from CelesTrak (wheretheiss.at if CelesTrak is down). */
-var SKY_LIB_URL = window.__SKY_LIB_URL || 'https://cantcode4toffee.github.io/tyler-app/lib/';
+var SKY_LIB_URL = window.__SKY_LIB_URL || 'https://housecrest.app/lib/';
 var SKY_TLE_URLS = window.__SKY_TLE_URLS || ['https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=TLE', 'https://api.wheretheiss.at/v1/satellites/25544/tles?format=text'];
 var SP = { d: null, libs: 0, where: 'home', near: null, nearBusy: false, tleBusy: false, model: null, modelKey: '' };   // libs: 0 not asked, 1 loading, 2 ready, 3 failed
 var SKY_LIB_P = null;
@@ -12574,7 +12574,7 @@ function openWorkoutBuilder(p, w, done) {
    35k part 2: shared workouts, our routines, plans for every goal
    ===================================================================== */
 // Where the shared workouts and plan templates live: the public site (pwa/site/library/workouts-v1.json, published by pwa/publish.ps1). The preview sets window.__SHARED_WORKOUTS_URL to a local copy.
-var SHARED_WORKOUTS_URL = window.__SHARED_WORKOUTS_URL || 'https://cantcode4toffee.github.io/tyler-app/library/workouts-v1.json';
+var SHARED_WORKOUTS_URL = window.__SHARED_WORKOUTS_URL || 'https://housecrest.app/library/workouts-v1.json';
 var SW = null, SW_P = null, SW_KEY = 'tylerSharedWk1', SW_TTL = 86400000, SW_BY = {};
 var KIND_TYPE = { home: 'home', gym: 'gym', run: 'run', stretch: 'mobility', yoga: 'mobility' };
 function swOn() { return !HH || HH.sharedWorkouts !== false; }
@@ -14206,7 +14206,7 @@ LOADERS.food = loadFood;
 
 /* ---------- phase 35h: meals (breakfast and lunch, per person when wanted) and the shared library of ideas ---------- */
 // Where the shared ideas live: the public site (pwa/site/library/meals-v1.json, published by pwa/publish.ps1). The preview sets window.__SHARED_LIB_URL to a local copy.
-var SHARED_LIB_URL = window.__SHARED_LIB_URL || 'https://cantcode4toffee.github.io/tyler-app/library/meals-v1.json';
+var SHARED_LIB_URL = window.__SHARED_LIB_URL || 'https://housecrest.app/library/meals-v1.json';
 var MEAL_ORDER = ['breakfast', 'lunch', 'dinner'], MEAL_LABEL = { breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner' };
 function mealsOn() { var m = HH && HH.meals; if (!m || !m.length) return ['dinner']; return MEAL_ORDER.filter(function (k) { return m.indexOf(k) >= 0; }); }
 function mealsMulti() { var m = mealsOn(); return !(m.length === 1 && m[0] === 'dinner'); }   // false = dinner only: every screen reads exactly as before
@@ -18965,7 +18965,7 @@ function pwAdminLine(A) {   // 35w-6: the line under Show power cuts: the postco
    An owner's phone asks for a one-time code (createInvite: 10 minutes, used once) and shows it as a QR. The QR holds a link to this house's site:
    <site>#api=<this backend's web address>&inv=<code>. The new phone's camera opens it; the loader takes the link out of the address bar, swaps
    the code for the phone's own sign-in (redeemInvite) and the screen asks "Who is this?". The QR is drawn by lib/crest-qr-1.0.0.js from the site. */
-var CREST_HOME_SITE = 'https://cantcode4toffee.github.io/tyler-app/';
+var CREST_HOME_SITE = 'https://housecrest.app/';
 var QR_LIB_P = null;
 function qrLibUrl() { return window.__SKY_LIB_URL || (typeof window.__crestSite === 'string' && /^https:\/\//.test(window.__crestSite) ? window.__crestSite.replace(/[^\/]*$/, '') + 'lib/' : CREST_HOME_SITE + 'lib/'); }
 function qrLib() {
@@ -19373,7 +19373,7 @@ function openClearCalendars() {
 
 var SET_SEC_FOR = { pink: 'pink', home: 'home', calendar: 'calendar', food: 'food', fitness: 'fitness', selfemp: 'se', house: 'general', notes: 'notes' };
 /* ---------- phase 25: home-screen widget (Scriptable on iPhone). The script text is pwa/widget/tyler-widget.js; Settings > Widget fills in the server URL (API_URL), a token of its own and the profile ---------- */
-var WIDGET_LOADER_URL = 'https://cantcode4toffee.github.io/tyler-app/';
+var WIDGET_LOADER_URL = 'https://housecrest.app/';
 var WIDGET_SCRIPT = String.raw`// Tyler App home-screen widget for the Scriptable app (iPhone).
 // Settings > Widget in the app fills in the values below for you. This copy keeps the placeholders, for reference.
 // The widget has its own sign-in (listed under Signed-in phones as "Widget (name)"). Treat the token like a password.
