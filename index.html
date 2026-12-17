@@ -28,6 +28,10 @@ window.__crestLoader = (function () {
   try { t = localStorage.getItem(p + 'tylerTheme') || 'dark'; } catch (e) {}
   if (t === 'auto') { try { t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; } catch (e) { t = 'dark'; } }
   document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+  if (t === 'gta') {   // v27.34: the GTA look (Dark underneath, night navy and pink on top); its status bar colour once the meta tag below is read
+    document.documentElement.setAttribute('data-look', 'gta');
+    document.addEventListener('DOMContentLoaded', function () { try { document.querySelector('meta[name="theme-color"]').setAttribute('content', '#14172b'); } catch (e) {} });
+  }
   try { if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f6f3ee'); } catch (e) {}
 })();
 </script>
@@ -43,6 +47,10 @@ window.__crestLoader = (function () {
 <style>
 :root{color-scheme:dark;--bg:#0b0f17;--text:#f3f4f6;--muted:#9ca3af;--gold:#ffd277;--on-gold:#0b0f17;--field:#141a26;--fbd:#2a3344;--line:rgba(255,255,255,.06);--err:#ff8a80}
 html[data-theme=light]{color-scheme:light;--bg:#f6f3ee;--text:#1b1f2a;--muted:#6b7280;--gold:#f2c14e;--on-gold:#241a00;--field:#fbfaf7;--fbd:#d9d2c5;--line:rgba(20,16,8,.08);--err:#d93a52}
+html[data-look=gta]{--bg:#14172b;--text:#ffffff;--muted:#c3c7e0;--gold:#ff4fa3;--on-gold:#14172b;--field:#1d2140;--fbd:#363c6c;--line:rgba(255,255,255,.10);--err:#ff6b6b}
+html[data-look=gta] body{background-image:linear-gradient(90deg,#7b4dff,#ff4fa3,#ff9a4a);background-size:100% 4px;background-repeat:no-repeat}
+html[data-look=gta] button{border-radius:0;background:linear-gradient(90deg,#ff4fa3,#ff9a4a)}html[data-look=gta] button.alt{background:transparent}
+html[data-look=gta] input{border-radius:0}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 body{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);box-sizing:border-box}
 .m{width:72px;height:72px;display:block}

@@ -34,7 +34,7 @@ var SEEAS = null;
   try { raw = sessionStorage.getItem('hoSeeAs'); } catch (e) { /* frame without sessionStorage */ }
   try { var d = raw ? JSON.parse(raw) : null; if (d && typeof d.as === 'string' && d.as && typeof d.pw === 'string' && /^dt_[0-9a-f]{40}$/.test(d.pw)) SEEAS = d; } catch (e) { SEEAS = null; }
   if (!SEEAS || (window.google && google.script && google.script.run && !window.__previewSeeAs)) { SEEAS = null; try { sessionStorage.removeItem('hoSeeAs'); } catch (e) { /* ignore */ } return; }   // the Apps Script page itself never sees as a kid
-  MEM = { tylerTheme: SEEAS.theme === 'dark' || SEEAS.theme === 'auto' ? SEEAS.theme : 'light', tylerPw: SEEAS.pw, tylerProfile: SEEAS.as };
+  MEM = { tylerTheme: SEEAS.theme === 'dark' || SEEAS.theme === 'auto' || SEEAS.theme === 'gta' ? SEEAS.theme : 'light', tylerPw: SEEAS.pw, tylerProfile: SEEAS.as };
   if (typeof SEEAS.hh === 'string' && SEEAS.hh.length < 200000) MEM.tylerHH = SEEAS.hh;
   try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return MEMS; } }); } catch (e) { /* the helpers below still use MEMS */ }
 })();
@@ -68,10 +68,15 @@ function store() { return DEMO || SEEAS ? MEMS : CREST_PFX ? PFXS : rawLs(); }
   try { t = store().getItem('tylerTheme') || 'light'; } catch (e) {}
   if (t === 'auto') { try { t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; } catch (e) { t = 'dark'; } }
   document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+  if (t === 'gta') document.documentElement.setAttribute('data-look', 'gta');   // v27.34: the GTA look rides on Dark
   try { if (store().getItem('tylerFinBlur') === '1') document.documentElement.classList.add('fin-blur'); } catch (e) {}
   // 35v: the family's colour before the first paint (from the cached household; no household yet = Oxblood, a cached one with no colour = Iron)
   var cc = 'oxblood';
-  try { var hc = JSON.parse(store().getItem('tylerHH') || 'null'); if (hc) cc = hc.crest && /^(oxblood|iron|forest|navy|plum)$/.test(hc.crest.colour) ? hc.crest.colour : 'iron'; } catch (e) {}
+  try {
+    var hc = JSON.parse(store().getItem('tylerHH') || 'null'), re = /^(oxblood|iron|forest|navy|plum|gta)$/, pf = String(store().getItem('tylerProfile') || '').toLowerCase();
+    if (hc) cc = hc.crest && re.test(hc.crest.colour) ? hc.crest.colour : 'iron';
+    if (hc && pf && Array.isArray(hc.members)) hc.members.forEach(function (m) { if (m && String(m.name).toLowerCase() === pf && m.crest && re.test(m.crest.colour)) cc = m.crest.colour; });   // v27.34: this person's own crest
+  } catch (e) {}
   document.documentElement.setAttribute('data-crest', cc);
   try { if (navigator.deviceMemory && navigator.deviceMemory < 2) document.documentElement.classList.add('lite'); } catch (e) {}   // phones with under 2 GB: a flat ground (no paper grain)
 })();
@@ -179,13 +184,15 @@ html[data-theme=light][data-crest=iron]{--accent:#7B2027;--accent-soft:#F3E3E0;-
 html[data-theme=light][data-crest=forest]{--accent:#24573F;--accent-soft:#E1ECE4;--crest-field:#1E4436;--crest-lit:#2C5E4B}
 html[data-theme=light][data-crest=navy]{--accent:#26407A;--accent-soft:#E2E7F1;--crest-field:#1B2A4A;--crest-lit:#2A3E68}
 html[data-theme=light][data-crest=plum]{--accent:#5E3364;--accent-soft:#EEE2EE;--crest-field:#3E2540;--crest-lit:#573459}
+html[data-theme=light][data-crest=gta]{--accent:#A3125F;--accent-soft:#F7E1EC;--crest-field:#A3125F;--crest-lit:#C8247A}   /* v27.34: the GTA crest, hot pink (7.0:1 on the card) */
 html[data-theme=dark],html[data-theme=dark][data-crest=oxblood]{--accent:#E58A8F;--accent-soft:#3A2124;--on-accent:#111317;--crest-field:#6E1C22;--crest-lit:#8E2A31}
 html[data-theme=dark][data-crest=iron]{--accent:#DDBA68;--accent-soft:#2E2A20;--crest-field:#181B21;--crest-lit:#2C313A}   /* IRON-DARK: gold tap colour (the approved design); Oxblood-dark fallback = #E58A8F / #3A2124 */
 html[data-theme=dark][data-crest=forest]{--accent:#86C9A6;--accent-soft:#1C2E26;--crest-field:#1E4436;--crest-lit:#2C5E4B}
 html[data-theme=dark][data-crest=navy]{--accent:#9DB4E6;--accent-soft:#1E2738;--crest-field:#1B2A4A;--crest-lit:#2A3E68}
 html[data-theme=dark][data-crest=plum]{--accent:#D3A6D1;--accent-soft:#2E2230;--crest-field:#3E2540;--crest-lit:#573459}
+html[data-theme=dark][data-crest=gta]{--accent:#FF7AB8;--accent-soft:#3A1F2E;--crest-field:#A3125F;--crest-lit:#C8247A}
 .lv-oxblood{--crest-field:#6E1C22;--crest-lit:#8E2A31}.lv-iron{--crest-field:#2B2F36;--crest-lit:#3A414D}.lv-forest{--crest-field:#1E4436;--crest-lit:#2C5E4B}
-.lv-navy{--crest-field:#1B2A4A;--crest-lit:#2A3E68}.lv-plum{--crest-field:#3E2540;--crest-lit:#573459}html[data-theme=dark] .lv-iron{--crest-field:#181B21;--crest-lit:#2C313A}
+.lv-navy{--crest-field:#1B2A4A;--crest-lit:#2A3E68}.lv-plum{--crest-field:#3E2540;--crest-lit:#573459}.lv-gta{--crest-field:#A3125F;--crest-lit:#C8247A}html[data-theme=dark] .lv-iron{--crest-field:#181B21;--crest-lit:#2C313A}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
 body{background-color:var(--ground);background-image:var(--grain),radial-gradient(130% 70% at 50% 0,var(--ground-top) 0,var(--ground) 55%,var(--ground-edge) 100%);background-size:160px 160px,100% 100%;background-attachment:scroll;   /* paper grain on the page only, never on cards */
@@ -234,7 +241,7 @@ html.slim{--hdr:calc(52px + var(--sat))}html.slim main{margin-top:12px}
 .yc-livery{height:64px;border-radius:14px;background:var(--sunk);display:flex;align-items:center;justify-content:space-around;margin:12px 0 4px;padding:0 10px}
 .yc-livery .yl{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--muted)}.yc-livery .yl.on{color:var(--accent);font-weight:600}.yc-livery .dm{width:5px;height:5px;background:var(--accent);transform:rotate(45deg)}
 .yc-livery .tk{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--accent);display:flex;align-items:center;justify-content:center;color:var(--accent)}
-.yc-sws{display:flex;gap:8px;justify-content:space-between;margin:8px 0 6px}
+.yc-sws{display:flex;gap:8px;justify-content:space-between;margin:8px 0 6px}.yc-sws.six{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px;justify-items:center}   /* v27.34: six colours (with GTA) sit in two rows of three */
 .yc-sw{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;color:var(--ink);font-size:13px;min-width:0}
 .yc-sw .fr{width:66px;height:77px;border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px var(--line)}.yc-sw.on .fr{box-shadow:inset 0 0 0 2px var(--accent)}
 .yc-sw .dm{width:5px;height:5px;background:var(--accent);transform:rotate(45deg);visibility:hidden}.yc-sw.on .dm{visibility:visible}
@@ -2469,6 +2476,91 @@ html[data-theme=light] .sky-card{background:radial-gradient(220px 120px at 100% 
 .sky-l{font-weight:500;font-size:12px;line-height:1.25;text-align:center;margin-top:6px;color:var(--ink-soft)}
 .sky-ld{height:72px;width:100%;border-radius:12px;background:var(--card2);opacity:.6}
 /* ===== 35w-7 SPACE styles (end) ===== */
+.mc-fam{border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);padding:8px 12px;margin-top:4px}.mc-fam.on{box-shadow:inset 0 0 0 2px var(--accent)}.mc-fam .dm{width:5px;height:5px;background:var(--accent);transform:rotate(45deg);visibility:hidden;flex:none}.mc-fam.on .dm{visibility:visible}   /* v27.34 My crest */
+html[data-look=gta] .mc-fam{border-radius:0}
+/* v27.34 the GTA look (BUILD_SPEC_gta_look.md): a fourth Look, built from the Side Quests screen's own style. It sits on top of Dark
+   (html[data-theme=dark] stays, so every dark-mode fix still applies) and html[data-look=gta] swaps the palette and the shapes:
+   night navy ground, hot pink taps, a pink-to-orange gradient for the main button, square corners, Playfair capitals for headings.
+   The family's crest colour still colours its shield; the tap colour is always the look's pink. */
+html[data-look=gta][data-theme=dark],html[data-look=gta][data-theme=dark][data-crest]{
+  --ground:#14172b;--ground-top:#1a1d3a;--ground-edge:#0f1124;--sunk:#0f1124;--raised:#1d2140;--roundel:#1d2140;--perf:#3a3f6b;
+  --ink:#ffffff;--ink-soft:#dfe2f2;--muted:#c3c7e0;--faint:#a3a8cc;--icon-off:#a3a8cc;--cb-ring:#8a8fbd;
+  --gold-text:#ffd166;--gold-fill:#ffd166;--gold-hi:#ffe08a;--gold-lo:#f0b43c;--gold-soft:#3a3322;--gilt-top:#ffd166;--gilt-bot:#f0b43c;
+  --ok:#5fe0b0;--ok-soft:#183a3a;--warn:#ff9a4a;--warn-soft:#3d2a26;--danger:#ff6b6b;--danger-soft:#3f1f30;--rain:#7fb0f0;
+  --card:#1d2140;--card2:#232850;--hair:rgba(255,255,255,.08);--line:#363c6c;--hi:rgba(255,255,255,.05);
+  --card-bd:rgba(255,255,255,.06);--card-sh:0 10px 24px -16px rgba(0,0,0,.8);
+  --hero-ring:rgba(255,79,163,.40);--el2:0 12px 32px rgba(0,0,0,.6);--rule-soft:rgba(255,79,163,.45);
+  --grain:none;--daysep:rgba(255,79,163,.45);
+  --r-card:0px;--r-ctl:0px;--r:0px;--r-sm:0px;--r-sheet:0;
+  --hdr-bg:rgba(20,23,43,.97);--nav-bg:rgba(20,23,43,.97);--sheet:#14172b;--handle:#4a5088;--scrim:rgba(8,9,20,.66);
+  --toast:#1d2140;--toast-tx:#ffffff;--tg-off:#3a3f6b;--sk1:#1a1e3a;--sk2:#232850;--press:#232850;
+  --gold-dim:rgba(255,209,102,.14);--gold-faint:rgba(255,79,163,.07);--hero-a:#262b52;--pic-a:#232850;--sel-bg:rgba(255,255,255,.08);--ref-bg:rgba(29,33,64,.85);
+  --accent:#ff5fae;--accent-soft:#3d2050;--on-accent:#14172b;--pill:#3d2050;
+  --pink:#ff8fc4;--pink-ink:#ff8fc4;--pink-soft:#3a2042;--on-pink:#14172b;
+  --gta-p:#ff4fa3;--gta-o:#ff9a4a;--gta-u:#7b4dff;--gta-g:#ffd166;--gta-lb:#ff8fc4;
+  --gta-sun:linear-gradient(90deg,var(--gta-u),var(--gta-p),var(--gta-o));--gta-go:linear-gradient(90deg,var(--gta-p),var(--gta-o));
+}
+html[data-look=gta] body{background-color:var(--ground);background-image:radial-gradient(120% 50% at 50% 115%,rgba(255,79,163,.16),transparent 60%),linear-gradient(180deg,#14172b 0,#161834 55%,#1b1440 100%);background-size:100% 100%,100% 100%;background-attachment:fixed}
+html[data-look=gta] .tp-pic.fr::after,html[data-look=gta] .tp-pic.home::after{border-color:var(--gta-p);border-radius:0}
+html[data-look=gta] h1,html[data-look=gta] h2,html[data-look=gta] h3{font-weight:700;letter-spacing:.03em}
+/* the frame: a sunset stripe on top of the header (as on the Side Quests screen), capitals for the family name, a pink edge on the bar */
+html[data-look=gta] header.top:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--gta-sun);z-index:1}
+html[data-look=gta] .top-in .title{text-transform:uppercase;letter-spacing:.04em}
+html[data-look=gta] .gdiv:before{height:2px;top:2.5px;background:var(--gta-sun)}
+html[data-look=gta] .gdiv i{background:var(--gta-p)}
+html[data-look=gta] nav.tabs{box-shadow:0 -2px 0 rgba(255,79,163,.55)}
+html[data-look=gta] .tabs-in button.on:before{background:var(--gta-p)}
+html[data-look=gta] .tabs-in button.on{color:var(--gta-p)}
+html[data-look=gta] .bedit .dn{background:var(--gta-go);color:#14172b;border-radius:0}
+html[data-look=gta] .pchip .pd{box-shadow:0 0 0 2px var(--ground),0 0 0 3px rgba(255,79,163,.55)}
+/* section heads: the Side Quests label, Playfair capitals in soft pink */
+html[data-look=gta] .sech{font-family:var(--serif);font-size:12px;letter-spacing:.14em;color:var(--gta-lb)}
+/* cards: square, flat navy, a pink top edge (the quest card) */
+html[data-look=gta] .card{border-radius:0;border:0;border-top:3px solid var(--gta-p)}
+html[data-look=gta] .card h3{font-family:var(--serif);text-transform:uppercase;letter-spacing:.05em}
+html[data-look=gta] .card.hero{background:linear-gradient(180deg,#262b52,#1d2140);border-top:0;box-shadow:inset 0 0 0 1px rgba(255,79,163,.30),var(--card-sh)}
+html[data-look=gta] .card.hero::before{left:0;right:0;top:0;height:4px;border-radius:0;background:var(--gta-sun)}
+/* buttons: square; the main one is the pink-to-orange gradient with navy capitals (the Side Quests GO button) */
+html[data-look=gta] .btn{border-radius:0;border-color:transparent;background:rgba(255,255,255,.10);color:#fff;font-family:var(--serif);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:14px}
+html[data-look=gta] .btn.primary,html[data-look=gta] .btn.gold{background:var(--gta-go);border:0;color:#14172b;box-shadow:none}
+html[data-look=gta] .btn.primary:active,html[data-look=gta] .btn.gold:active{box-shadow:inset 0 2px 6px rgba(0,0,0,.35)}
+html[data-look=gta] .btn.good{background:var(--ok);color:#14172b}
+html[data-look=gta] .btn.danger{background:transparent;color:var(--danger);box-shadow:inset 0 0 0 1px rgba(255,107,107,.5)}
+html[data-look=gta] .btn.ghost{background:transparent;color:var(--gta-p)}
+html[data-look=gta] .btn.pk-pri{border-radius:0}
+/* choices: the FOR ME / I SET switch: square, see-through white, pink when chosen */
+html[data-look=gta] .seg button{border-radius:0;border-color:transparent;background:rgba(255,255,255,.10);color:var(--muted);font-family:var(--serif);font-weight:700;letter-spacing:.06em}
+html[data-look=gta] .seg button.on{background:var(--gta-p);color:#14172b}
+html[data-look=gta] .chipb{border-radius:10px;border:1.5px solid transparent;background:rgba(255,255,255,.08);color:#dfe2f2}
+html[data-look=gta] .chipb.on{background:rgba(255,79,163,.16);border-color:var(--gta-p);color:#fff}
+html[data-look=gta] .pill{border-radius:0;font-family:var(--serif);letter-spacing:.08em}
+/* fields: square, a pink line when typing */
+html[data-look=gta] input:not([type=checkbox]):not([type=radio]):not([type=range]),html[data-look=gta] select,html[data-look=gta] textarea{border-radius:0;background:#1d2140;border-color:#363c6c}
+html[data-look=gta] input:focus,html[data-look=gta] select:focus,html[data-look=gta] textarea:focus{border-color:var(--gta-p);box-shadow:0 0 0 3px rgba(255,79,163,.25)}
+html[data-look=gta] input[type=range]{accent-color:var(--gta-p)}
+html[data-look=gta] .sw input:checked+.tg{background:var(--gta-p)}
+/* sheets: square, night navy, a pink top edge, capital titles (the quest place card) */
+html[data-look=gta] .sheet{border-radius:0;border-top:4px solid var(--gta-p)}
+html[data-look=gta] .sheet-h h2{text-transform:uppercase;letter-spacing:.04em}
+html[data-look=gta] .sheet-h:before{border-radius:0}
+html[data-look=gta] #toast{border-left-color:var(--gta-p);border-radius:0}
+html[data-look=gta] .iconbtn{border-radius:0}
+/* Home: the morning band in sunset colours instead of gold */
+html[data-look=gta] .hello,html[data-look=gta] .hello.eve{background:radial-gradient(300px 200px at 88% -20%,rgba(255,154,74,.20),transparent 70%),linear-gradient(180deg,rgba(123,77,255,.22) 0,rgba(255,79,163,.08) 70%,transparent)}
+html[data-look=gta] .hello .hb-wm path{stroke:rgba(255,79,163,.14)}
+html[data-look=gta] .hello h1.greet i{color:var(--gta-p)}
+html[data-look=gta] .medal{box-shadow:0 0 0 1px rgba(255,79,163,.6),inset 0 0 0 3px var(--card),inset 0 0 0 4px rgba(255,79,163,.28)}
+html[data-look=gta] .hb-roundel{box-shadow:inset 0 0 0 1px rgba(255,79,163,.45),inset 0 0 0 3.5px var(--roundel),inset 0 0 0 4.5px rgba(255,79,163,.18)}
+html[data-look=gta] .ml-imp{box-shadow:inset 0 0 0 1px rgba(255,79,163,.45),inset 0 0 0 3px var(--card),inset 0 0 0 4px rgba(255,79,163,.2)}
+html[data-look=gta] .tn-t{color:#ffd166;background:linear-gradient(135deg,#4a2a8a,#2a1240);box-shadow:inset 0 0 0 1px rgba(255,79,163,.3)}
+html[data-look=gta] .yc-plate{background-image:radial-gradient(70% 60% at 50% 38%,rgba(255,79,163,.20),transparent 70%)}
+/* screen titles in capitals with the sunset rule; the add button in pink; square crest tiles */
+html[data-look=gta] .hb-chapter h1{text-transform:uppercase;letter-spacing:.04em}
+html[data-look=gta] .hb-crule i,html[data-look=gta] .hb-crule:before,html[data-look=gta] .hb-crule:after{background:var(--gta-p)}
+html[data-look=gta] .fab .hb-seal stop:first-child{stop-color:#ff7ab8!important}html[data-look=gta] .fab .hb-seal stop:last-child{stop-color:#d81b78!important}
+html[data-look=gta] .fab .hb-seal path[stroke]{stroke:#14172b}
+html[data-look=gta] .yc-plate,html[data-look=gta] .yc-sw .fr,html[data-look=gta] .yc-shp,html[data-look=gta] .yc-livery,html[data-look=gta] .adm-namecard,html[data-look=gta] .yc-ex span{border-radius:0}
+@media (prefers-reduced-motion:no-preference){html[data-look=gta] .sheet{transition-timing-function:cubic-bezier(.2,.9,.25,1)}}
 </style>
 </head>
 <body>
@@ -2929,7 +3021,7 @@ function crestLine(w, h, shield) {
  *   crestIconPng(size, { shield, colour, text, maskable }) -> Promise of a PNG data URL
  *   any purpose (iOS 180, Android 192 / 512): a rounded #111317 tile with the shield at 56/60 of the tile height, full bleed
  *   maskable (512): a full #111317 square with the 100 x 120 box placed by that style's `maskable` numbers (every outline point inside the 80% safe circle) */
-var CREST_LIVERY = { oxblood: '#6E1C22', iron: '#2B2F36', forest: '#1E4436', navy: '#1B2A4A', plum: '#3E2540' };   // light field colours (the same as the livery rules)
+var CREST_LIVERY = { oxblood: '#6E1C22', iron: '#2B2F36', forest: '#1E4436', navy: '#1B2A4A', plum: '#3E2540', gta: '#A3125F' };   // light field colours (the same as the livery rules)
 function crestIconDraw(ctx, st, o, x, y, w, h) {   // the small tier, drawn into the box x, y, w, h
   var s = w / 100, T = crestTier(st, 'small'), k = T.key, g = T.gold, d = T.dark, sid = st.id, P = new Path2D(st.path);
   var field = CREST_LIVERY[o.colour] || CREST_LIVERY.iron, lay = CrestText.layout(SHIELDS, sid, 'small', o.text == null ? '' : o.text);
@@ -2987,7 +3079,7 @@ function crestIconPng(size, o) {
   var ready = (typeof document !== 'undefined' && document.fonts && document.fonts.load) ? document.fonts.load('700 40px "Playfair Display"') : Promise.resolve();
   return Promise.resolve(ready).then(function () {
     var cv = document.createElement('canvas'), ctx; cv.width = cv.height = size; ctx = cv.getContext('2d');
-    ctx.fillStyle = '#111317';
+    ctx.fillStyle = o.colour === 'gta' ? '#14172B' : '#111317';   // v27.34: the GTA crest sits on the GTA look's night navy
     if (o.maskable) {
       ctx.fillRect(0, 0, size, size);
       var m = st.maskable, k = size / 512;
@@ -3259,7 +3351,7 @@ function ribbonsSync(el) {   // puts the underline under the chosen tab (call af
   var on = r.querySelector('[aria-selected="true"]'), bar = r.querySelector('.rb-bar'); if (!on || !bar) return;
   bar.style.transform = 'translateX(' + Math.round(on.offsetLeft + (on.offsetWidth - 22) / 2) + 'px)';
 }
-var VERSION = 'House Crest v27.33 · Alerts show your house name';
+var VERSION = 'House Crest v27.34 · GTA look';
 var SCH = null, SCH_HID = [];   // phase 23: the schools list and the hidden school dates (from getSettings), for Settings and the event sheet
 var PW = '';
 var PROFILE = '';
@@ -3568,7 +3660,8 @@ function hhDisplayName(rec) {
   return sur ? 'House ' + sur : 'House Crest';
 }
 function appName() { return !hhSurname() ? 'House Crest' : hhDisplayName(HH); }   // 35f: every household, the superhost's too; 35m: the new rule
-var CREST_COLS = [['oxblood', 'Oxblood'], ['forest', 'Forest'], ['navy', 'Navy'], ['plum', 'Plum'], ['iron', 'Iron']];   // 35v: the shield colours a family can pick (the picker's order); the hex values live only in the CSS (html[data-crest])
+var GTA_NAME = 'GTA';   // v27.34: the one place the GTA look's and the GTA crest's name is written (rename here)
+var CREST_COLS = [['oxblood', 'Oxblood'], ['forest', 'Forest'], ['navy', 'Navy'], ['plum', 'Plum'], ['iron', 'Iron'], ['gta', GTA_NAME]];   // 35v: the shield colours a family can pick (the picker's order); the hex values live only in the CSS (html[data-crest])
 /* 35v step 1: no longer used (every family gets the Playfair letter). Kept, not deleted, for the brush letters (design/crest-review/brush). */
 var CREST_T = "M23.05 7.76L22.11 8.02L21.34 8.12L21.34 8.18L22.37 8.02L23.05 7.81ZM25.95 6.21L25.48 6.78L24.65 7.30L23.62 7.76L22.32 8.18L21.65 8.23L21.34 8.33L21.03 8.33L20.77 8.23L20.25 8.38L19.94 8.38L19.01 8.59L18.28 8.64L17.97 8.75L17.61 8.75L15.95 9.06L15.64 9.06L14.86 9.26L14.50 9.26L14.08 9.42L13.77 9.42L12.94 9.68L12.68 9.68L10.87 10.25L10.72 10.35L10.46 10.35L8.64 11.18L8.33 11.44L8.02 11.54L7.35 12.01L6.88 12.48L7.19 12.32L7.30 12.37L6.00 13.56L6.05 13.62L6.36 13.36L6.98 13.05L7.19 13.15L6.88 13.56L7.09 13.51L7.19 13.56L6.98 13.93L7.50 13.56L7.92 13.46L8.18 13.25L8.28 13.31L7.66 13.88L8.12 13.67L8.28 13.77L8.23 13.82L8.28 13.88L8.49 13.72L8.64 13.72L9.06 13.51L9.47 13.20L9.58 13.20L10.25 12.79L11.03 12.48L10.97 12.37L11.03 12.32L11.28 12.37L11.80 12.17L11.80 12.06L11.96 11.96L12.22 12.01L12.68 11.85L12.74 11.70L13.15 11.54L13.46 11.60L13.62 11.44L13.93 11.44L14.29 11.28L15.79 10.97L15.84 11.03L15.48 12.06L15.22 12.53L14.91 13.41L14.70 13.77L14.70 13.93L14.34 14.65L13.93 15.84L13.51 17.92L13.62 17.97L13.46 19.06L13.51 19.16L13.46 20.25L13.62 21.65L13.67 21.65L13.67 21.44L13.77 21.39L13.77 20.61L13.82 20.56L14.03 22.37L14.29 23.51L14.45 23.56L14.34 23.62L14.39 23.82L14.50 23.82L14.60 23.98L14.76 24.55L14.91 24.76L15.33 25.74L15.38 25.69L15.17 25.27L14.70 23.67L14.50 22.17L14.55 22.06L14.50 21.49L14.55 21.44L14.60 21.49L14.76 23.20L14.81 23.20L14.81 22.63L14.76 22.58L14.81 21.75L14.76 21.65L14.91 20.61L14.86 20.51L14.91 20.15L14.96 20.09L15.02 20.15L15.02 20.66L14.96 20.72L14.96 21.49L15.02 21.49L15.02 20.97L15.17 19.94L15.79 17.19L16.00 17.04L16.41 15.69L16.52 15.59L16.98 14.29L17.04 13.88L17.40 12.74L17.45 12.27L17.71 11.54L17.71 11.23L17.40 10.72L20.92 10.04L22.37 9.63L23.56 9.16L23.51 9.11L22.53 9.47L20.82 9.89L20.56 9.83L23.15 9.11L23.98 8.69L24.13 8.49L24.24 8.59L24.65 8.38L24.76 8.18L25.02 7.97L25.17 7.97L25.17 7.87L25.43 7.61L25.38 7.55L25.02 7.81L24.91 7.76L25.53 7.14L25.90 6.47ZM13.67 20.56L13.72 20.61L13.72 21.23L13.67 21.28L13.62 21.23L13.62 20.61ZM25.12 7.19L24.91 7.40L24.65 7.50L24.65 7.55L24.76 7.50L24.86 7.55L24.60 7.81L24.08 8.07L23.98 8.02L24.39 7.71L23.72 8.02L22.74 8.33L22.53 8.28L24.39 7.50L25.02 7.14Z";   // the brushed T (a shape, from the loader icon): the first household's crest letter until the brush letters arrive (phase 36)
 var CREST_SHIELDS = ['classic', 'kite', 'square', 'cross', 'tower', 'border'];   // 35v: Dragonward, Ravenspire, Stormbanner, Crossblade, Highkeep, Ironclad (names and blurbs: SHIELDS.styles)
@@ -3584,12 +3677,27 @@ function hhCrestText(rec) {   // the 1 to 3 characters on the shield: the family
   return hhNameOf(rec) ? (CrestText.auto(hhDisplayName(rec)) || 'H') : 'H';
 }
 function hhCrestHtml(rec, tier, w, h) { return crestSvg({ shield: hhShield(rec), tier: tier, text: hhCrestText(rec), w: w, h: h }); }
+/* v27.34 My crest: a person may have their own crest colour and shield (members[].crest = {colour, shield}; none = the family crest). It is
+   what THEY see: the header mark, the tap colour, the Home greeting's watermark and their phone's Home Screen icon. Anything about the family
+   as a whole (Admin, its crest picker, the house name, the password and join screens, alerts) keeps the family crest. The letter is always
+   the family's. Offered only by a backend that saves it (saveMyCrest, backend 2) once Admin has saved the family. */
+function hhMemberOf(rec, name) { var f = null, n = String(name || '').toLowerCase(); ((rec && rec.members) || []).forEach(function (m) { if (m && String(m.name).toLowerCase() === n) f = m; }); return f; }
+function crestOwnOf(rec, name) {   // that person's own crest, or null for the family crest
+  var m = name ? hhMemberOf(rec, name) : null, c = m && m.crest;
+  if (!c || CREST_SHIELDS.indexOf(c.shield) < 0 || !CREST_COLS.some(function (k) { return k[0] === c.colour; })) return null;
+  return { colour: c.colour, shield: c.shield };
+}
+function myCrest() { return typeof PROFILE === 'string' && PROFILE ? crestOwnOf(HH, PROFILE) : null; }
+function seenColour() { var c = myCrest(); return c ? c.colour : hhCrestColour(HH); }   // the crest colour this person sees
+function seenShield() { var c = myCrest(); return c ? c.shield : hhShield(HH); }
+function seenCrestHtml(tier, w, h) { return crestSvg({ shield: seenShield(), tier: tier, text: hhCrestText(HH), w: w, h: h }); }
+function myCrestOn() { return !!(HH && HH.saved && !DEMO && !SEEAS && typeof BK !== 'undefined' && BK.fns && hasFn('saveMyCrest')); }
 /* v27.27: the phone icon is the family's own crest (HOUSEHOLD_PLAN: "the phone icon is the family's shield with its letters"; phase 36 wires it).
    Once signed in, the page's Home Screen icon (apple-touch-icon for an iPhone, the manifest's icons for Android) is drawn from this household's
    crest by crestIconPng, so Add to Home Screen offers the family's shield and letters under the family's name ("House Smith", set in hhTitle).
    Drawn on the phone once per crest; nothing is sent anywhere. Not checked on a real phone yet: see SETUP 104. */
 var CREST_ICON = { key: '', busy: false };
-function crestIconKey() { return HH ? [hhShield(HH), hhCrestColour(HH), hhCrestText(HH), appName()].join('|') : ''; }   // what the icon shows: shield, colour, letters and its name
+function crestIconKey() { return HH ? [seenShield(), seenColour(), hhCrestText(HH), appName()].join('|') : ''; }   // v27.34: the crest this person sees   // what the icon shows: shield, colour, letters and its name
 /* v27.28 (16 Dec): a phone keeps the icon picture it was added with. So an icon notes the crest it was first opened with (hcIconCrest, in
    that icon's own storage; never carried by a move), and once the household's crest or name has changed since, Settings > You offers
    "Update the icon on this phone": the release 5 move to this same address (a new icon, a pasted link, delete the old one). Only on an icon. */
@@ -3603,7 +3711,7 @@ function iconUpdHtml() {
 function crestIconWire() {
   iconNoteCrest();
   if (DEMO || !HH || typeof crestIconPng !== 'function' || !document.head) return;
-  var o = { shield: hhShield(HH), colour: hhCrestColour(HH), text: hhCrestText(HH) }, n = appName();
+  var o = { shield: seenShield(), colour: seenColour(), text: hhCrestText(HH) }, n = appName();   // v27.34: a person's own crest on their phone
   var key = crestIconKey();
   if (CREST_ICON.key === key || CREST_ICON.busy) return;
   CREST_ICON.busy = true;
@@ -3630,8 +3738,8 @@ function hhTitle() {   // 35f: size by length, then step down until the name fit
     try { var am = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (am) am.setAttribute('content', n); } catch (eM) { /* old browser */ }   // 35m: Add to Home Screen offers "House Smith"
     try { crestIconWire(); } catch (eI) { /* the plain House Crest icon stays */ }   // v27.27: and the family's crest as its icon
     if (!t) return;
-    if (HH) crestApply(hhCrestColour(HH));
-    var cr = document.getElementById('crest'); if (cr) cr.innerHTML = hhCrestHtml(HH, 'small', 40, 48);
+    if (HH) crestApply(seenColour());
+    var cr = document.getElementById('crest'); if (cr) cr.innerHTML = seenCrestHtml('small', 40, 48);   // v27.34: the header shows the crest this person sees
     t.textContent = n; t.classList.remove('two'); t.style.fontSize = ''; if (!tryNoLogo) t.parentNode.parentNode.classList.remove('nologo');
     var len = n.length, i;
     var s1 = [24, 22, 20, 18], s2 = [18, 16];   // 35v: one line at 24, 22, 20, 18; then two lines at 18, 16; never below 16
@@ -3668,7 +3776,7 @@ function can(f) { return f === 'pink' ? pinkOk() : (canLevel(f) !== 'none' && (f
 function hhApply(h) {
   if (!h || !h.members) return;
   var was = JSON.stringify(HH);
-  HH = h; ls('tylerHH', JSON.stringify(h)); crestApply(hhCrestColour(h));   // 35v: the family's colour
+  HH = h; ls('tylerHH', JSON.stringify(h)); crestApply(seenColour());   // 35v: the family's colour; v27.34: or this person's own
   if (!h.superhost) kitForget();   // only the Superhost's phone keeps the kit
   PROFILES = hhMembers().filter(function (m) { return m.kind === 'adult' && m.profile !== false; }).map(function (m) { return m.name; });
   setKids(hhMembers().filter(function (m) { return m.kind === 'kid' && m.profile !== false; }).map(function (m) { return m.name; }));
@@ -3728,13 +3836,17 @@ function cachePrune() {   // at boot: caches saved more than 7 days ago go
 }
 function cacheStrip(key, v) { return key === 'image_data' ? undefined : v; }   // a dinner photo's base64 stays out of the caches
 cachePrune();
-/* ---------- theme: light (default) | dark | auto, per phone ---------- */
-function themeMode() { var t = ls('tylerTheme'); return t === 'dark' || t === 'auto' ? t : 'light'; }   // 35n: light for a phone that never chose
+/* ---------- theme: light (default) | dark | auto | gta, per phone ---------- */
+/* v27.34: the GTA look (BUILD_SPEC_gta_look.md) is a fourth Look, stored as tylerTheme 'gta'. It paints as Dark (data-theme=dark) with
+   data-look=gta on top. Its name on screen is GTA_NAME only, so a rename is one line. */
+var THEMES = [['light', 'Light'], ['dark', 'Dark'], ['auto', 'Auto'], ['gta', GTA_NAME]];
+function themeMode() { var t = ls('tylerTheme'); return t === 'dark' || t === 'auto' || t === 'gta' ? t : 'light'; }   // 35n: light for a phone that never chose
 function applyTheme() {
-  var m = themeMode(), eff = m;
+  var m = themeMode(), eff = m === 'gta' ? 'dark' : m;
   if (m === 'auto') { try { eff = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; } catch (e) { eff = 'dark'; } }
   document.documentElement.setAttribute('data-theme', eff === 'light' ? 'light' : 'dark');
-  var mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute('content', eff === 'light' ? '#F2ECE0' : '#0E1014');
+  if (m === 'gta') document.documentElement.setAttribute('data-look', 'gta'); else document.documentElement.removeAttribute('data-look');
+  var mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute('content', m === 'gta' ? '#14172B' : eff === 'light' ? '#F2ECE0' : '#0E1014');
 }
 (function () {
   applyTheme();
@@ -3746,8 +3858,8 @@ function applyTheme() {
 })();
 function themeCardHtml() {
   var m = themeMode();
-  return '<div class="sech">Appearance</div><div class="card"><div class="seg" style="margin:0">' + [['dark', 'Dark'], ['light', 'Light'], ['auto', 'Auto']].map(function (o) {
-    return '<button class="' + (m === o[0] ? 'on' : '') + '" data-act="theme" data-v="' + o[0] + '">' + o[1] + '</button>';
+  return '<div class="sech">Appearance</div><div class="card"><div class="seg" style="margin:0">' + [THEMES[1], THEMES[0], THEMES[2], THEMES[3]].map(function (o) {
+    return '<button class="' + (m === o[0] ? 'on' : '') + '" data-act="theme" data-v="' + o[0] + '">' + esc(o[1]) + '</button>';
   }).join('') + '</div></div>';
 }
 function themePick(el) {
@@ -5440,8 +5552,8 @@ async function openProfileSheet(first, onBound) {
   if (!PROFILES.length && !KIDS.length) h += '<div class="muted sm">Could not load the people in this household. Check the connection and try again.</div>';
   h += '</div>';
   if (!first) h += '<div class="pf-list pf-more"><button class="pf-row" data-act="opensettings"><span class="nm">Settings</span><span class="muted">' + ico('chev', 18) + '</span></button>' +
-    '<div class="pf-row pf-look"><span class="nm">Look</span><div class="seg" role="group" aria-label="Look">' + [['light', 'Light'], ['dark', 'Dark'], ['auto', 'Auto']].map(function (o) {
-      return '<button class="' + (themeMode() === o[0] ? 'on' : '') + '" data-act="theme" data-v="' + o[0] + '">' + o[1] + '</button>';
+    '<div class="pf-row pf-look"><span class="nm">Look</span><div class="seg" role="group" aria-label="Look">' + THEMES.map(function (o) {
+      return '<button class="' + (themeMode() === o[0] ? 'on' : '') + '" data-act="theme" data-v="' + o[0] + '">' + esc(o[1]) + '</button>';
     }).join('') + '</div></div></div>';
   var s = openSheet(first ? 'Who are you?' : 'Who\u2019s using this?', h, { noClose: !!first });
   var picking = false;
@@ -5450,7 +5562,7 @@ async function openProfileSheet(first, onBound) {
     [].forEach.call(s.body.querySelectorAll('[data-act=pick]'), function (b) { var p = b.getAttribute('data-p'); b.outerHTML = profBtn(p, KIDS.indexOf(p) >= 0); });
   });
   bindActs(s.body, {
-    theme: themePick,
+    theme: themePick, mycrest: function () { openMyCrest(); },
     opensettings: function () { s.close(); openSettings(); },
     pick: async function (el) {
       if (picking) return;
@@ -6625,7 +6737,7 @@ function weatherBadge(d, tod, kid) {   // the one weather on Home: a 56px medal;
 function heraldHtml(d, tod, kid, lay) {
   var greet = (kid ? ['Morning', 'Afternoon', 'Evening'] : ['Good morning', 'Good afternoon', 'Good evening'])[tod === 'm' ? 0 : (tod === 'd' ? 1 : 2)];
   var name = PROFILE ? ', <i' + (kid ? ' style="color:' + pcol(PROFILE) + '"' : '') + '>' + esc(PROFILE) + '</i>' : '';
-  var wOn = lay.some(function (c) { return c.id === 'weather' && c.on; }), path = crestStyle(hhShield(HH)).path;
+  var wOn = lay.some(function (c) { return c.id === 'weather' && c.on; }), path = crestStyle(seenShield()).path;
   var wm = '<svg class="hb-wm" viewBox="0 0 100 120" aria-hidden="true"><path d="' + path + '" stroke-width="2.5" stroke-linejoin="round"></path><path d="' + path + '" transform="translate(10 12) scale(.8)" stroke-width="1.9" stroke-linejoin="round"></path></svg>';
   return '<section class="herald hello tod-' + tod + (tod === 'e' ? ' eve' : '') + '">' + wm + '<div class="hd-top"><div class="hd-id"><div class="hb-eyebrow today">' + esc(fmtDayLong(d.today)) + '</div><h1 class="greet hb-h1">' + greet + name + '</h1></div>' +
     (wOn ? weatherBadge(d, tod, kid) : '') + '</div>' + briefHtml(d) + '</section>';
@@ -18685,7 +18797,7 @@ function mvCss() {
 }
 var MV_SHARE = '<svg class="mv-shr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Share"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
 function mvSteps(list) { return '<div class="mv-steps">' + list.map(function (t, i) { return '<div class="mv-st"><span class="mv-n">' + (i + 1) + '</span><span>' + t + '</span></div>'; }).join('') + '</div>'; }
-function mvCrest() { return '<span class="lv-' + hhCrestColour(HH) + '">' + crestSvg({ shield: hhShield(HH), tier: 'hero', text: hhLetter(), w: 92, h: 110 }) + '</span>'; }
+function mvCrest() { return '<span class="lv-' + seenColour() + '">' + crestSvg({ shield: seenShield(), tier: 'hero', text: hhLetter(), w: 92, h: 110 }) + '</span>'; }   // v27.34: the icon's crest
 function mvClose() { clearTimeout(MV.t); var d = $('mvd'); if (d) d.remove(); }
 // fix (16 Dec): the new icon's only way in is a copied link that nothing else uses (an iPhone gives the icon a plain address and none of Safari's storage).
 // Copied straight from the tap (iPhones refuse a copy made later); if the phone still refuses, the link is shown to copy by hand.
@@ -18921,6 +19033,9 @@ function askPwd(title, label) {   // a one-field password sheet; resolves '' whe
     setTimeout(function () { var i = p.body.querySelector('input'); if (i) i.focus(); }, 320);
   });
 }
+/* v27.34: the GTA crest needs a backend that keeps the colour (backend 2: 'gta' in HH_CRESTS_); an older family backend would turn it back
+   into Iron on save, so its picker leaves the swatch out. A family that already has it always sees it. */
+function crestColOffered(k, cur) { return k !== 'gta' || cur === 'gta' || BK.v >= 2; }
 function crestColNameOf(k) { var r = k; CREST_COLS.forEach(function (c) { if (c[0] === k) r = c[1]; }); return r; }
 function openYourCrest(A, nameFn, done) {   // 35v step 2: a sheet over Admin; edits A.crest in memory, Admin's Save stores it
   A.crest = A.crest || {};
@@ -18933,7 +19048,8 @@ function openYourCrest(A, nameFn, done) {   // 35v step 2: a sheet over Admin; e
     var col = hhCrestColour(A), shp = hhShield(A), lt = letters(), h = '';
     h += '<div class="yc-plate" role="img" aria-label="Your crest"><span class="lv-' + col + '">' + crestSvg({ shield: shp, tier: 'hero', text: lt, w: 120, h: 144 }) + '</span><div class="yc-name">' + (nm() ? esc(hhDisplayName({ surname: A.surname, nameStyle: A.nameStyle, names: A.names })) : '<span class="muted">Your house</span>') + '</div></div>';
     h += '<div class="yc-livery" aria-hidden="true"><span class="yl"><span class="tk">' + '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>' + '</span></span><span class="yl on">' + glyphSvg('house', 22) + '<span class="dm"></span></span><span class="yl">' + glyphSvg('calendar', 22) + '</span><span>' + sealSvg(44, 'plus') + '</span></div>';
-    h += '<div class="sech">Colour</div><div class="yc-sws" role="radiogroup" aria-label="Crest colour">' + CREST_COLS.map(function (k) {
+    var cols = CREST_COLS.filter(function (k) { return crestColOffered(k[0], col); });
+    h += '<div class="sech">Colour</div><div class="yc-sws' + (cols.length > 5 ? ' six' : '') + '" role="radiogroup" aria-label="Crest colour">' + cols.map(function (k) {
       return '<button type="button" class="yc-sw' + (col === k[0] ? ' on' : '') + '" role="radio" aria-checked="' + (col === k[0]) + '" data-act="ycol" data-v="' + k[0] + '"><span class="fr lv-' + k[0] + '">' + crestSvg({ shield: shp, tier: 'small', text: lt, w: 56, h: 67 }) + '</span><span>' + k[1] + '</span><span class="dm"></span></button>';
     }).join('') + '</div><div class="xs muted">Gold stays the same for every house. Only the shield and the tabs change.</div>';
     h += '<div class="sech">Shield</div><div class="yc-grid" role="radiogroup" aria-label="Shield">' + CREST_SHIELDS.map(function (id) {
@@ -18965,6 +19081,55 @@ function openYourCrest(A, nameFn, done) {   // 35v step 2: a sheet over Admin; e
   });
   document.documentElement.classList.add('yc-open');
   s.onClose = function () { document.documentElement.classList.remove('yc-open'); if (done) done(); };
+  draw();
+  return s;
+}
+/* ---------- v27.34: My crest (Settings > You). Family crest (the default, follows Admin) or this person's own colour and shield. ---------- */
+function crestShieldName(id) { try { return crestStyle(id).name || id; } catch (e) { return id; } }
+function myCrestLine() { var c = myCrest(); return c ? crestColNameOf(c.colour) + ' \u00b7 ' + crestShieldName(c.shield) : 'Family crest \u00b7 follows Admin'; }
+function myCrestRowHtml() {
+  return '<button type="button" class="adm-crestrow" data-act="mycrest" id="my-crest-row"><span class="lv-' + seenColour() + '">' + seenCrestHtml('small', 40, 48) + '</span>' +
+    '<span class="grow"><b>' + (myCrest() ? 'My own crest' : 'Family crest') + '</b><span class="xs">' + esc(myCrestLine()) + '</span></span><span class="chev" aria-hidden="true">\u203a</span></button>';
+}
+function myCrestCardHtml() {
+  if (!myCrestOn()) return '';
+  return '<div class="sech">My crest</div><div class="card">' + myCrestRowHtml() +
+    '<div class="xs muted" style="margin-top:6px">Your own colour and shield, on your screens and your Home Screen icon. The family\u2019s letter stays.</div></div>';
+}
+function myCrestSet(c) {   // shown at once on this phone; saved in the background (only this person can save their own)
+  var m = hhMemberOf(HH, PROFILE); if (!m) return Promise.resolve(false);
+  var was = m.crest ? { colour: m.crest.colour, shield: m.crest.shield } : null;
+  if (c) m.crest = { colour: c.colour, shield: c.shield }; else delete m.crest;
+  ls('tylerHH', JSON.stringify(HH)); hhTitle();
+  var row = document.getElementById('my-crest-row'); if (row) row.outerHTML = myCrestRowHtml();
+  return call('saveMyCrest', c, PROFILE).then(function (r) { return !!(r && r.ok); }, function (e) {
+    var m2 = hhMemberOf(HH, PROFILE); if (m2) { if (was) m2.crest = was; else delete m2.crest; ls('tylerHH', JSON.stringify(HH)); hhTitle(); }
+    if (!(e && e.quiet)) toast('Your crest did not save. Try again.', 'err');
+    return false;
+  });
+}
+function openMyCrest() {
+  if (!myCrestOn()) return null;
+  var s = openSheet('My crest', '');
+  function draw() {
+    var own = myCrest(), lt = hhCrestText(HH), fam = hhCrestColour(HH), famSh = hhShield(HH), col = own ? own.colour : '', shp = own ? own.shield : '', h = '';
+    h += '<button type="button" class="adm-crestrow mc-fam' + (own ? '' : ' on') + '" role="radio" aria-checked="' + !own + '" data-act="mcfam"><span class="lv-' + fam + '">' + crestSvg({ shield: famSh, tier: 'small', text: lt, w: 40, h: 48 }) + '</span>' +
+      '<span class="grow"><b>Family crest</b><span class="xs">Follows Admin: ' + esc(crestColNameOf(fam) + ' \u00b7 ' + crestShieldName(famSh)) + '</span></span><span class="dm"></span></button>';
+    var cols = CREST_COLS.filter(function (k) { return crestColOffered(k[0], col); });
+    h += '<div class="sech">My colour</div><div class="yc-sws' + (cols.length > 5 ? ' six' : '') + '" role="radiogroup" aria-label="My crest colour">' + cols.map(function (k) {
+      return '<button type="button" class="yc-sw' + (col === k[0] ? ' on' : '') + '" role="radio" aria-checked="' + (col === k[0]) + '" data-act="mccol" data-v="' + k[0] + '"><span class="fr lv-' + k[0] + '">' + crestSvg({ shield: shp || famSh, tier: 'small', text: lt, w: 56, h: 67 }) + '</span><span>' + esc(k[1]) + '</span><span class="dm"></span></button>';
+    }).join('') + '</div>';
+    h += '<div class="sech">My shield</div><div class="yc-grid" role="radiogroup" aria-label="My shield">' + CREST_SHIELDS.map(function (id) {
+      return '<button type="button" class="yc-shp' + (shp === id ? ' on' : '') + '" role="radio" aria-checked="' + (shp === id) + '" data-act="mcshp" data-v="' + id + '"><span class="lv-' + (col || fam) + '">' + crestSvg({ shield: id, tier: 'hero', text: lt, w: 58, h: 70 }) + '</span><b>' + esc(crestShieldName(id)) + '</b><span class="dm"></span></button>';
+    }).join('') + '</div><div class="xs muted" style="margin-top:8px">Only you see your own crest. Admin and the family name keep the family crest.</div>';
+    s.body.innerHTML = h;
+  }
+  function pick(c) { var y = s.body.scrollTop; myCrestSet(c); draw(); s.body.scrollTop = y; }
+  bindActs(s.body, {
+    mcfam: function () { pick(null); },
+    mccol: function (el) { var o = myCrest(); pick({ colour: el.getAttribute('data-v'), shield: o ? o.shield : hhShield(HH) }); },
+    mcshp: function (el) { var o = myCrest(); pick({ colour: o ? o.colour : hhCrestColour(HH), shield: el.getAttribute('data-v') }); }
+  });
   draw();
   return s;
 }
@@ -19047,7 +19212,7 @@ async function openAdmin() {
   var s = openSheet('Admin', '');
   s.body.classList.add('adm-wrap');
   s.body.innerHTML = '<div id="adm-main"></div><div id="adm-phones">' + admPhonesHtml() + '</div><div class="sheet-f"><button class="btn gold" data-act="save">Save</button></div>';   // v27.16: the phones part is drawn once, the rest by draw()
-  s.onClose = function () { crestApply(hhCrestColour(HH)); };   // 35v: closing without saving puts the colour back
+  s.onClose = function () { crestApply(seenColour()); };   // 35v: closing without saving puts the colour back (v27.34: the one this person sees)
   function names() { return A.members.map(function (m) { return m.name; }); }
   function mem(n) { var f = null; A.members.forEach(function (m) { if (m.name === n) f = m; }); return f; }
   function adultsP() { return A.members.filter(function (m) { return m.kind === 'adult' && m.profile !== false; }).map(function (m) { return m.name; }); }
@@ -19147,6 +19312,7 @@ async function openAdmin() {
           return '<button class="' + (m.kind === k[0] ? 'on' : '') + '" data-act="pkind" data-i="' + i + '" data-v="' + k[0] + '"' + (me ? ' disabled' : '') + '>' + k[1] + '</button>';
         }).join('') + '</div><label class="sw" style="margin:0 0 0 12px"><input type="checkbox" data-chg="pprof" data-i="' + i + '"' + (m.profile !== false ? ' checked' : '') + (me ? ' disabled' : '') + '><span class="tg"></span><span>Uses the app</span></label></div>' +
         (m.kind === 'adult' && m.profile !== false ? '<label class="sw" style="margin:8px 0 0"><input type="checkbox" data-chg="own" data-n="' + esc(m.name) + '"' + (inList(A.owners, m.name) ? ' checked' : '') + '><span class="tg"></span><span class="sm">Can open Admin</span></label>' : '') +
+        (!me && crestOwnOf(A, m.name) ? '<div class="row adm-own" style="margin-top:10px;gap:10px"><span class="lv-' + crestOwnOf(A, m.name).colour + '">' + crestSvg({ shield: crestOwnOf(A, m.name).shield, tier: 'mark', text: hhCrestText(HH), w: 22, h: 26 }) + '</span><span class="xs muted grow">Own crest: ' + esc(crestColNameOf(crestOwnOf(A, m.name).colour) + ' \u00b7 ' + crestShieldName(crestOwnOf(A, m.name).shield)) + '</span><button class="btn sm" type="button" data-act="pcrest" data-n="' + esc(m.name) + '">Use family crest</button></div>' : '') +   // v27.34
         (m.kind === 'kid' && m.profile !== false && seeAsKid(m.name) ? '<div class="row" style="margin-top:10px;gap:10px"><button class="btn sm" type="button" data-act="seeas" data-n="' + esc(m.name) + '">\uD83D\uDC41 See as ' + esc(m.name) + '</button><span class="xs muted grow">See the app exactly as ' + esc(m.name) + ' does. Nothing can be changed.</span></div>' : '') + '</div>';   // 36k
     }).join('') +
       '<div class="row" style="margin-top:12px"><input name="adm_new" type="text" maxlength="20" placeholder="Add a person, e.g. Jo" autocomplete="off" autocapitalize="words" data-enter="padd" style="flex:1;min-width:0"><button class="btn gold" data-act="padd">Add</button></div>' +
@@ -19254,6 +19420,11 @@ async function openAdmin() {
       if (!ADM_NAME_RE.test(n) || n.toLowerCase() === 'family') { toast('Use a first name: letters, spaces, hyphens or apostrophes, up to 20', 'err'); return; }
       if (names().some(function (x) { return x.toLowerCase() === n.toLowerCase(); })) { toast(n + ' is already in the household', 'err'); return; }
       A.members.push({ name: n, kind: 'adult', profile: true }); draw();
+    },
+    pcrest: async function (el) {   // v27.34: an owner puts someone back to the family crest (saved at once; their own choice is theirs otherwise)
+      var n = el.getAttribute('data-n'), m = hhMemberOf(A, n); if (!m || !m.crest) return;
+      try { var r = await call('saveMyCrest', null, n); if (r && r.ok) { delete m.crest; var hm = hhMemberOf(HH, n); if (hm) { delete hm.crest; ls('tylerHH', JSON.stringify(HH)); } toast(n + ' now has the family crest'); draw(); } }
+      catch (e) { if (!(e && e.quiet)) toast('That did not save. Try again.', 'err'); }
     },
     pdel: async function (el) {
       var m = A.members[+el.getAttribute('data-i')]; if (!m || m.name === PROFILE) return;
@@ -19636,7 +19807,7 @@ function garminTag(l) {
 
 async function openSettings(want) {
   if (isKid()) {
-    var ks = openSheet('Settings', '<div class="card"><p class="sm muted sp-b">You are <b>' + esc(PROFILE) + '</b>.</p><button class="btn gold block" data-act="swprof">Switch profile</button></div>' + iconUpdHtml() + themeCardHtml() +
+    var ks = openSheet('Settings', '<div class="card"><p class="sm muted sp-b">You are <b>' + esc(PROFILE) + '</b>.</p><button class="btn gold block" data-act="swprof">Switch profile</button></div>' + iconUpdHtml() + themeCardHtml() + myCrestCardHtml() +
       (H && H.trains ? '<div class="sech">Trains</div><div class="card"><button class="btn block" data-act="trnopen">My trains</button></div>' : '') +
       (pinkSetOn() ? '<div id="pk-kset">' + pinkSetHtml(true) + '</div>' : '') +
       '<div class="sech">PIN</div><div class="card" id="kpin-card"></div>' +
@@ -19647,7 +19818,7 @@ async function openSettings(want) {
         '<div class="row wrap"><button class="btn grow" data-act="pinset">' + (has ? 'Change PIN' : 'Set PIN') + '</button>' + (has ? '<button class="btn danger grow" data-act="pinclear">Remove PIN</button>' : '') + '</div>';
     }
     if (PINFLAGS && PROFILE in PINFLAGS) kpin(); else devCall('deviceState').then(function (st) { if (st && st.ok) { PINFLAGS = PINFLAGS || {}; (st.people || []).forEach(function (x) { PINFLAGS[x.name] = !!x.pin; }); } kpin(); }, function () { kpin(); });
-    bindActs(ks.body, { theme: themePick, trnopen: function () { openTrainsSheet(); }, swprof: function () { ks.close(); openProfileSheet(false); }, iconupd: function () { ks.close(); mvShow(true, 'icon'); },
+    bindActs(ks.body, { theme: themePick, mycrest: function () { openMyCrest(); }, trnopen: function () { openTrainsSheet(); }, swprof: function () { ks.close(); openProfileSheet(false); }, iconupd: function () { ks.close(); mvShow(true, 'icon'); },
       pinset: function () { pinSetFlow(kpin); }, pinclear: function () { pinRemoveFlow(kpin); } });
     pinkSetBind(ks);
     widgetInit(ks.body);
@@ -19692,7 +19863,7 @@ async function openSettings(want) {
   function ssave(act, label) { return '<button class="btn gold block" data-act="' + act + '">' + esc(label) + '</button>'; }
   var P = {};
   P.general = '<div class="sech" style="margin-top:0">You</div><div class="card"><div class="row"><div class="grow"><b>' + esc(PROFILE) + '</b><div class="xs muted">Signed in on this phone</div></div><button class="btn" data-act="swprof">Switch profile</button></div></div>' +
-    iconUpdHtml() + themeCardHtml() +
+    iconUpdHtml() + themeCardHtml() + myCrestCardHtml() +
     '<div class="sech">Your bar</div><div class="card st-card"><div id="yt-host"></div></div>' +
     '<div class="sech">' + (HH && HH.saved ? 'Your PIN' : 'Profiles and PINs') + '</div><div class="card"><div class="sp-b"><b>My PIN</b><div class="xs muted">' + (hasPin ? 'A PIN is set. Other phones ask for it when switching to ' + esc(PROFILE) + '.' : (isKid() ? 'No PIN. Set one so nobody else can choose ' + esc(PROFILE) + ' on another phone.' : 'No PIN yet. Set one so only you can choose ' + esc(PROFILE) + ' on another phone.')) + '</div></div>' +
     '<div class="row wrap"><button class="btn grow" data-act="pinset">' + (hasPin ? 'Change PIN' : 'Set PIN') + '</button>' + (hasPin && isKid() ? '<button class="btn danger grow" data-act="pinclear">Remove PIN</button>' : '') + '</div>' +
@@ -19951,7 +20122,7 @@ async function openSettings(want) {
     });
   }
   bindActs(s.body, {
-    theme: themePick,
+    theme: themePick, mycrest: function () { openMyCrest(); },
     ntickbottom: async function (el) {   // phase 35j: Move ticked to the bottom, saved at once, per person
       var on = el.checked, v = on ? '1' : '0', k = 'notes_tick_bottom_' + PROFILE;
       try {
