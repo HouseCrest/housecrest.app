@@ -574,6 +574,11 @@ button.item:disabled{opacity:.4}
 .pa-gh{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .pa-gh svg{flex:none}
 .pa-none{margin:6px 2px 0}
+.pa-it{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:6px 0;background:none;border:0;color:var(--text);font:inherit;font-size:14px;text-align:left;cursor:pointer}   /* v27.38: which things alert you, from that tab's own switches */
+.pa-it .grow{min-width:0;overflow-wrap:anywhere}
+.pa-it .muted{flex:none;display:flex}
+.pa-it0{padding:8px 0 4px;font-size:13px}
+.pa-grp .pa-sw+.pa-it,.pa-grp .pa-it+.pa-sw{border-top:1px solid var(--hair)}
 .pa-last{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:var(--muted)}
 .pa-last.bad{color:var(--soft-red)}
 .prefrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--hair)}
@@ -3355,7 +3360,7 @@ function ribbonsSync(el) {   // puts the underline under the chosen tab (call af
   var on = r.querySelector('[aria-selected="true"]'), bar = r.querySelector('.rb-bar'); if (!on || !bar) return;
   bar.style.transform = 'translateX(' + Math.round(on.offsetLeft + (on.offsetWidth - 22) / 2) + 'px)';
 }
-var VERSION = 'House Crest v27.37 · Quick quests and alerts';
+var VERSION = 'House Crest v27.38 · One rule for alerts';
 var SCH = null, SCH_HID = [];   // phase 23: the schools list and the hidden school dates (from getSettings), for Settings and the event sheet
 var PW = '';
 var PROFILE = '';
@@ -3418,7 +3423,7 @@ function paLoad() {   // this person's alerts, with whether this very phone is o
   var who = PROFILE;
   return paDev.current().then(function (sub) { return call('getPhoneAlerts', sub ? sub.endpoint : ''); }).then(function (r) {
     if (who !== PROFILE) throw new Error('Changed person');
-    PA = { who: who, key: String(r.key || ''), phones: +r.phones || 0, here: !!r.here, prefs: r.prefs || {}, last: r.last || null, ready: r.ready !== false, kinds: Array.isArray(r.kinds) ? r.kinds : null };   // v27.37: kinds = every alert this person can get, by tab (an older server sends none)
+    PA = { who: who, key: String(r.key || ''), phones: +r.phones || 0, here: !!r.here, prefs: r.prefs || {}, last: r.last || null, ready: r.ready !== false, kinds: Array.isArray(r.kinds) ? r.kinds : null, items: Array.isArray(r.items) ? r.items : null };   // v27.37: kinds = every alert this person can get, by tab (an older server sends none)
     return PA;
   });
 }
@@ -3436,14 +3441,13 @@ function paSheet(kind) {   // "Also message someone" on events and reminders, "A
     }).join('');
   }
   return {
-    top: function () { return rem ? '<div class="fld hide ad-bell" id="al-box"><label class="sw"><input type="checkbox" name="alerton"><span class="tg"></span><span class="grow">Alert my phone<span class="xs muted" style="display:block">Sends this one to your phone when it starts or is due. Just for you.</span></span></label></div>' : ''; },
+    top: function () { return '<div class="fld hide ad-bell" id="al-box"><label class="sw"><input type="checkbox" name="alerton"><span class="tg"></span><span class="grow">Alert my phone<span class="xs muted" style="display:block">' + (rem ? 'Sends this one to your phone when it starts or is due. Just for you.' : 'Sends this one to your phone an hour before it starts (8am for an all-day one). Just for you.') + '</span></span></label></div>'; },
     html: function () {
       return (paOthers().length ? '<div class="fld" id="nf-box"><label class="sw"><input type="checkbox" name="nfon" data-chg="nfon"><span class="tg"></span><span class="grow">Also message someone<span class="xs muted" style="display:block">Sends an alert to the people you tick when you save, if they have alerts on.</span></span></label>' +
         '<div class="whochips hide" id="nf-who" style="margin-top:8px"></div></div>' : '');
     },
     mount: function (r, base) {
-      root = r; on0 = base ? base.alert_on : ''; isNew = !(base && base.id); touched = false; draw();
-      if (!rem) return;
+      root = r; on0 = base ? base.alert_on : ''; isNew = !(base && base.id); touched = false; draw();   // v27.38: events have the switch too
       var box0 = r.querySelector('#al-box');
       if (box0) box0.querySelector('input').addEventListener('click', function () { touched = true; });   // click comes before the input event the sheet listens to
       var show = function (p) {
@@ -3452,10 +3456,10 @@ function paSheet(kind) {   // "Also message someone" on events and reminders, "A
       };
       if (PA && PA.who === PROFILE) show(PA); else paLoad().then(show, function () { /* no switch */ });
     },
-    timed: function (t) {   // the sheet says whether the reminder has a time; a new one's untouched switch follows it
+    timed: function (t) {   // the sheet says whether the reminder or event has a time; a new one's untouched switch follows it
       dflt = !!t;
       var box = root && root.querySelector('#al-box');
-      if (rem && isNew && !touched && box && !box.classList.contains('hide')) box.querySelector('input').checked = dflt;
+      if (isNew && !touched && box && !box.classList.contains('hide')) box.querySelector('input').checked = dflt;
     },
     acts: {
       nfon: function (el) { nf.on = !!el.checked; draw(); },
@@ -3463,7 +3467,7 @@ function paSheet(kind) {   // "Also message someone" on events and reminders, "A
     },
     check: function (vis) { return nf.on && (rem || vis !== 'private') && !nf.to.length ? 'Pick who to tell, or switch it off' : ''; },
     apply: function (o) {
-      var box = root && root.querySelector('#al-box'); if (!rem || !box || box.classList.contains('hide')) return;
+      var box = root && root.querySelector('#al-box'); if (!box || box.classList.contains('hide')) return;
       var list = remList(on0).filter(function (p) { return p !== PROFILE; });
       if (box.querySelector('input').checked) list.push(PROFILE);
       o.alert_on = list.join(',');
@@ -3503,7 +3507,7 @@ function paSection(s) {   // Settings > Notifications for every family (v27.30: 
     if (!st) { b.innerHTML = skel(3); return; }
     if (st.err) { b.innerHTML = errBox(st.err); return; }
     var pr = st.prefs, any = st.phones > 0;
-    b.innerHTML = '<div class="card"><p class="sm muted" style="margin:0">Get your reminders as alerts on your phone. Only you get yours.</p></div>' +
+    b.innerHTML = '<div class="card"><p class="sm muted" style="margin:0">Get alerts on your phone for the things you add and the things that happen. Only you get yours.</p></div>' +
       '<div class="sech" style="margin-top:6px">This phone</div>' + phoneCard() +
       '<div class="sech">Choose what you get</div>' + kindCards(any) +
       '<div class="card"' + (any ? '' : ' style="opacity:.55"') + '><div class="sp-b"><b>Quiet hours</b><div class="xs muted">Anything in this window waits and is sent when it ends.</div></div>' +
@@ -3520,23 +3524,35 @@ function paSection(s) {   // Settings > Notifications for every family (v27.30: 
     return o;
   }
   function sectionOf(id) { var f = null; SECTIONS.forEach(function (x) { if (x[0] === id) f = x; }); return f; }
+  var ITEM_TABS = ['house', 'calendar', 'trains'];   // v27.38: things you add with a date or time carry their own switch; this card lists which ones alert you
+  var ITEM_HINT = { house: 'Alert my phone on a reminder', calendar: 'Alert my phone on an event', trains: 'Alert me if it’s late or cancelled on a train' };
+  function itemsLine(t) {
+    if (!Array.isArray(st.items)) return '';
+    var it = st.items.filter(function (x) { return x && x.tab === t; })[0], n = it ? +it.count || 0 : 0;
+    if (!n) return '<div class="xs muted pa-it0">None yet: switch on ' + esc(ITEM_HINT[t]) + '</div>';
+    var nm = (it.names || []).map(function (x) { return String(x); }).filter(Boolean), more = n - nm.length;
+    return '<button class="pa-it" data-act="paopen" data-t="' + esc(t) + '"><span class="grow">' + (n === 1 && nm.length === 1 ? esc(nm[0]) + ' alerts you' : n + ' alert you' + (nm.length ? ': ' + esc(nm.join(', ')) : '') + (more > 0 && nm.length ? ' and ' + more + ' more' : '')) + '</span><span class="muted">' + ico('chev', 18) + '</span></button>';
+  }
+  function cardTabs() {   // the tabs that get a card, in the bar's order
+    var by = {}, tabs = [], ord = tabOrder();
+    (st.kinds && st.kinds.length ? st.kinds : [{ tab: 'house' }]).forEach(function (k) { if (!by[k.tab]) { by[k.tab] = 1; tabs.push(k.tab); } });
+    if (Array.isArray(st.items)) ITEM_TABS.forEach(function (t) { if (!by[t] && TABS.indexOf(t) >= 0 && tabCan(t)) { by[t] = 1; tabs.push(t); } });
+    tabs.sort(function (a, c) { var x = ord.indexOf(a), y = ord.indexOf(c); return (x < 0 ? 999 : x) - (y < 0 ? 999 : y); });
+    return tabs;
+  }
   function kindCards(any) {
     var list = st.kinds;
     if (!list || !list.length) list = [{ id: 'sent', tab: 'house', label: 'Someone sent you a message', help: 'When someone ticks Also message someone on an event or reminder and picks you', on: st.prefs.sent !== false }];   // an older server: today's one switch
-    var tabs = [], by = {}, ord = tabOrder();
-    list.forEach(function (k) { if (!by[k.tab]) { by[k.tab] = []; tabs.push(k.tab); } by[k.tab].push(k); });
-    tabs.sort(function (a, c) { var x = ord.indexOf(a), y = ord.indexOf(c); return (x < 0 ? 999 : x) - (y < 0 ? 999 : y); });
-    return tabs.map(function (t) {
-      var sec = sectionOf(t), nm = sec ? sec[1] : t;
+    return cardTabs().map(function (t) {
+      var sec = sectionOf(t), nm = sec ? sec[1] : t, rows = list.filter(function (k) { return k.tab === t; });
       return '<div class="card pa-grp" data-tab="' + esc(t) + '"' + (any ? '' : ' style="opacity:.55"') + '><div class="pa-gh">' + (sec ? ico(sec[2], 18) : '') + '<b>' + esc(nm) + '</b></div>' +
-        by[t].map(function (k) { return kindRow(k, any); }).join('') +
-        (t === 'house' ? '<div class="xs muted" style="margin-top:8px">Each reminder has its own Alert my phone switch, off until you switch it on.</div>' : '') + '</div>';
+        (ITEM_TABS.indexOf(t) >= 0 ? itemsLine(t) : '') + rows.map(function (k) { return kindRow(k, any); }).join('') + '</div>';
     }).join('');
   }
   function noAlertsLine() {
-    var has = {}; (st.kinds || [{ tab: 'house' }]).forEach(function (k) { has[k.tab] = 1; });
+    var has = {}; cardTabs().forEach(function (t) { has[t] = 1; });
     var names = tabOrder().filter(function (t) { return t !== 'home' && !has[t] && TABS.indexOf(t) >= 0 && tabCan(t); }).map(function (t) { var sec = sectionOf(t); return sec ? sec[1] : ''; }).filter(Boolean);
-    return names.length ? '<div class="xs muted pa-none">No alerts yet from: ' + esc(names.join(', ')) + '</div>' : '';
+    return names.length ? '<div class="xs muted pa-none">No alerts from: ' + esc(names.join(', ')) + '</div>' : '';
   }
   function load() {
     var my = ++seq; st = null; draw();
@@ -3585,6 +3601,7 @@ function paSection(s) {   // Settings > Notifications for every family (v27.30: 
       });
     },
     pasw: function (el) { saveKind(el.getAttribute('data-k'), !!el.checked); },
+    paopen: function (el) { var t = el.getAttribute('data-t'); s.close(); go(t); },   // v27.38: a tab's own items
     paq: function () {
       var a = String(val(s.body, 'pa_from') || ''), b = String(val(s.body, 'pa_to') || '');
       if (!/^\d{2}:\d{2}$/.test(a) || !/^\d{2}:\d{2}$/.test(b)) { toast('Pick both times', 'err'); draw(); return; }
@@ -6436,13 +6453,13 @@ function trDefShare(person) { return isKidPerson(person) ? PROFILES.filter(funct
 function trOthers(person) { var o = []; PROFILES.concat(KIDS).forEach(function (p) { if (p !== person && o.indexOf(p) < 0) o.push(p); }); return o; }
 function trNewForm() {
   var p = PROFILE;
-  return { id: '', person: p, kind: isKid() ? 'School' : 'Work', otherText: '', from: null, to: null, via: null, days: '12345', out: '', outc: '', back: '', backc: '', share: trDefShare(p), shareTouched: false, n: '', both: '1' };
+  return { id: '', person: p, kind: isKid() ? 'School' : 'Work', otherText: '', from: null, to: null, via: null, days: '12345', out: '', outc: '', back: '', backc: '', share: trDefShare(p), shareTouched: false, n: '', both: '1', alert: true };   // v27.38: a new set-time train starts with its alert on
 }
 function trFormOf(j) {
   var k = j.label === 'School' || j.label === 'Work' ? j.label : 'Other';
   var st = function (c, n) { return c ? { crs: c, name: n || c } : null; };
   return { id: j.id, person: j.person, kind: k, otherText: k === 'Other' ? j.label : '', from: st(j.from_crs, j.from_name), to: st(j.to_crs, j.to_name), via: st(j.via_crs, j.via_name), days: String(j.days || '12345'),
-    out: j.out_time || '', outc: j.out_change || '', back: j.back_time || '', backc: j.back_change || '', n: trAnyN(j) ? String(j.next_n) : '', both: trAnyN(j) ? (String(j.both) === '1' ? '1' : '') : '1', share: String(j.share || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean), shareTouched: true };
+    out: j.out_time || '', outc: j.out_change || '', back: j.back_time || '', backc: j.back_change || '', n: trAnyN(j) ? String(j.next_n) : '', both: trAnyN(j) ? (String(j.both) === '1' ? '1' : '') : '1', share: String(j.share || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean), shareTouched: true, alert: j.alert === true };
 }
 function trFormSync() {
   if (!TRF || !TRS || TRS.closed) return;
@@ -6475,6 +6492,7 @@ function trFormHtml() {
   if (!any) h += '<div class="fld"><label class="f">Coming back, train leaves at (optional)</label><input name="trn_back" type="time" value="' + esc(F.back) + '"></div>';
   if (F.via && !any) h += '<div class="fld"><label class="f">Change train leaves at, going (optional)</label><input name="trn_outc" type="time" value="' + esc(F.outc) + '"></div>' +
     '<div class="fld"><label class="f">Change train leaves at, coming back (optional)</label><input name="trn_backc" type="time" value="' + esc(F.backc) + '"><div class="help">Leave these empty and the app learns them.</div></div>';
+  if (!any && paOn()) h += '<div class="fld" id="trn-al"><label class="sw"><input type="checkbox" name="trn_alert" data-chg="trnalert"' + (F.alert ? ' checked' : '') + '><span class="tg"></span><span class="grow">Alert me if it’s late or cancelled<span class="xs muted" style="display:block">From an hour before it leaves</span></span></label></div>';   // v27.38
   var oth = trOthers(F.person);
   if (oth.length) h += '<div class="fld"><label class="f">Who else can see it</label><div class="chips" style="flex-wrap:wrap;overflow:visible">' + oth.map(function (p) { return trChip(F.share.indexOf(p) >= 0, 'trnshare', 'data-v="' + esc(p) + '"', p); }).join('') + '</div></div>';
   h += '<div class="sheet-f"><button class="btn" data-act="trnback">Back</button><button class="btn gold" data-act="trnsave">Save</button></div>';
@@ -6542,6 +6560,7 @@ function openTrainsSheet(start) {   // start (v26.84, from the Trains tab): 'new
       trSheetPaint();
     },
     trnnn: function (el) { trFormSync(); TRF.n = el.getAttribute('data-v'); trSheetPaint(); },
+    trnalert: function (el) { TRF.alert = !!el.checked; },
     trnboth: function () { trFormSync(); TRF.both = TRF.both === '1' ? '' : '1'; trSheetPaint(); },
     trnday: function (el) { trFormSync(); var d = el.getAttribute('data-v'), on = TRF.days.indexOf(d) >= 0; TRF.days = '1234567'.split('').filter(function (x) { return x === d ? !on : TRF.days.indexOf(x) >= 0; }).join(''); trSheetPaint(); },
     trnshare: function (el) { trFormSync(); var p = el.getAttribute('data-v'), i = TRF.share.indexOf(p); if (i >= 0) TRF.share.splice(i, 1); else TRF.share.push(p); TRF.shareTouched = true; trSheetPaint(); },
@@ -6562,6 +6581,7 @@ function openTrainsSheet(start) {   // start (v26.84, from the Trains tab): 'new
         out_time: '', out_change: '', back_time: '', back_change: '', next_n: F.n, both: F.both === '1' ? '1' : '', share: F.share.join(',') } : { person: F.person, label: lab.slice(0, 24), from_crs: F.from.crs, from_name: F.from.name, to_crs: F.to.crs, to_name: F.to.name, via_crs: F.via ? F.via.crs : '', via_name: F.via ? F.via.name : '', days: F.days,
         out_time: F.out, out_change: F.via && trIsTime(F.outc) ? F.outc : '', back_time: trIsTime(F.back) ? F.back : '', back_change: F.via && trIsTime(F.back) && trIsTime(F.backc) ? F.backc : '', next_n: '', both: '', share: F.share.join(',') };
       if (F.id) rec.id = F.id;
+      if (!F.n && paOn()) rec.alert = !!F.alert;   // v27.38: only a set-time train alerts
       busy(btn, async function () {
         try { var r = await call('saveTrain', PROFILE, rec); trAfterSave(r); toast('Saved', 'ok'); } catch (e) { toast(e.message, 'err'); }
       });
@@ -13848,10 +13868,11 @@ function evPatchLocal(e, ev, scope) {
   objs.forEach(function (x) {
     snaps.push({ x: x, old: JSON.parse(JSON.stringify(x)) });
     x.title = ev.title; x.desc = ev.notes; x.people = ev.people.slice(); x.vis = ev.vis;
+    if (ev.alert_on !== undefined) x.alert_on = remList(ev.alert_on);   // v27.38: Alert my phone
     if (x.id === e.id || scope !== 'all') { x.date = ev.date; x.start = ev.start; x.end = ev.end; x.allDay = ev.allDay; x.endDate = ev.endDate || ''; }
   });
   evLists().forEach(function (L) { L.list.sort(evSort); });
-  return function () { snaps.forEach(function (sn) { Object.keys(sn.old).forEach(function (k) { sn.x[k] = sn.old[k]; }); }); evLists().forEach(function (L) { L.list.sort(evSort); }); };
+  return function () { snaps.forEach(function (sn) { if (sn.old.alert_on === undefined) delete sn.x.alert_on; Object.keys(sn.old).forEach(function (k) { sn.x[k] = sn.old[k]; }); }); evLists().forEach(function (L) { L.list.sort(evSort); }); };
 }
 function calRefreshQuiet() {
   var k = calKey(calRange());
@@ -14155,7 +14176,7 @@ function openAddSheet(kind0, item, opts) {   // kind0: 'event' or 'rem'. item: t
     var k = kitFor(kind), box = $s('ad-kit'), isEv = kind === 'event';
     $s('ad-top').innerHTML = k.top ? k.top() : '';
     box.innerHTML = k.html();
-    k.mount(s.body, isEv ? undefined : base);
+    k.mount(s.body, isEv ? e : base);
     kitKeys.forEach(function (n) { delete acts[n]; });
     kitKeys = Object.keys(k.acts || {}); kitKeys.forEach(function (n) { acts[n] = k.acts[n]; });
     if (isEv) k.vis(A.vis);
@@ -14179,7 +14200,7 @@ function openAddSheet(kind0, item, opts) {   // kind0: 'event' or 'rem'. item: t
       txt = adDayWord(A.day) + ', ' + st + ' · ' + w + rp + ' · on the calendar';
     } else txt = w + ' · ' + remWords(draft()) + ' · goes in Reminders';
     $s('ad-sum').textContent = txt;
-    var kx = kits[kind]; if (kx && kx.timed) kx.timed(kind === 'rem' && A.type !== 'due' && A.tm !== 'any');   // v27.30: Alert my phone's starting value follows the time
+    var kx = kits[kind]; if (kx && kx.timed) kx.timed(kind === 'event' ? A.tm !== 'any' : A.type !== 'due' && A.tm !== 'any');   // v27.30: Alert my phone's starting value follows the time
   }
   function drawKind() {
     var box = $s('ad-kind'); if (!box) return;
@@ -14363,6 +14384,7 @@ function openAddSheet(kind0, item, opts) {   // kind0: 'event' or 'rem'. item: t
     var ev = { title: title, date: date, start: start, end: end, allDay: allDay, people: isKid() ? [PROFILE] : calPeople().filter(function (p) { return who.indexOf(p) >= 0; }), vis: vis, owner: ed ? (e.owner || PROFILE) : PROFILE, by: PROFILE, notes: val(s.body, 'notes').trim() };
     var xe = xs.check(vis); if (xe) { toast(xe, 'err'); return; }
     var xx = xs.extra(vis); if (xx) Object.assign(ev, xx);
+    xs.apply(ev);   // v27.38: Alert my phone (alert_on) when the switch is shown
     if (ed && e.endDate && e.endDate >= date) ev.endDate = e.endDate;
     else if (!ed && pre && pre.endDate && pre.endDate > date) ev.endDate = pre.endDate;   // a school break keeps its last day
     if (!ed && A.rep !== 'none') {
@@ -14397,6 +14419,7 @@ function openAddSheet(kind0, item, opts) {   // kind0: 'event' or 'rem'. item: t
       evRedraw();   // the Saving marker needs the queued change, which exists only now
     } else {
       var tmp = { id: tmpId(), calendar: '', title: title, desc: ev.notes, allDay: allDay, date: date, endDate: ev.endDate || '', start: start, end: end, people: ev.people.slice(), vis: vis, owner: ev.owner, by: PROFILE, recurring: !!ev.repeat, seriesId: '', source: 'tyler' };
+      if (ev.alert_on !== undefined) tmp.alert_on = remList(ev.alert_on);   // v27.38
       var landed = evInsertLocal(tmp), tid = tmp.id;
       evPersist(tmp);
       if (!landed && cur === 'calendar') loadCalendar(false); else evRedraw();
@@ -19999,7 +20022,7 @@ async function openSettings(want) {
     se: 'Your businesses and jobs: names, types, rates and order.', widget: hhSuper() ? 'Today on your iPhone home screen.' : 'iPhone only: today on your home screen, with the free Scriptable app.',   // v27.16: Android phones see this too
     pink: 'Your cycle tracker, and who can see it.', advanced: hhSuper() ? 'Hide money amounts, diagnostics and app version.' : 'Hide money amounts, updates and the app version.', admin: 'Who is in the family, what each person can open, and where you live.' };
   KX.settings.forEach(function (x) { SEC_DESC[x.id] = x.desc; });
-  if (!SEC_DESC.notify) SEC_DESC.notify = 'Reminders as alerts on this phone, just for you.';   // 36n
+  if (!SEC_DESC.notify) SEC_DESC.notify = 'Alerts on this phone, just for you.';   // 36n
   var sec = ls('tylerSetSec') || 'general';
   if (!want) want = SET_SEC_FOR[cur] || '';   // the section that goes with the tab you are on; an explicit want from a caller wins
   if (want) sec = want;
