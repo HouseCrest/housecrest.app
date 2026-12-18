@@ -2367,6 +2367,63 @@ html.qs-on,html.qs-on body{overflow:hidden}
 .qh-sc small{font:500 11px var(--sans);color:#c3c7e0}
 .qh-rw{position:relative;display:block;margin-top:9px;width:100%;text-align:left;background:rgba(255,209,102,.12);border:1px solid rgba(255,209,102,.55);color:#ffd166;padding:8px 10px;font:700 13px 'Playfair Display',Georgia,serif;letter-spacing:.08em;border-radius:0}
 .rm-row.qsr .qsr-t{color:#ff4fa3;background:rgba(255,79,163,.14)}
+/* v27.39 more side quests: co-op, a time, streak flames, trophies, stamps, the night map, palm trees */
+.qs-tags{margin-top:6px;display:flex;gap:5px;flex-wrap:wrap}
+.qs-tags .qs-tag{margin-top:0}
+.qs-card.co{border-top-color:#7b4dff}
+.qs-card.co.yc{border-top-color:#7b4dff}
+.qs-card .qs-tag.co,.qh-tg.co{background:#7b4dff;color:#fff}
+.qs-co{display:flex!important;align-items:center;gap:12px;width:100%;box-sizing:border-box;margin:10px 0 4px;padding:10px 12px!important;background:rgba(123,77,255,.14)!important;border:1.5px solid rgba(123,77,255,.5)!important;text-align:left;color:#fff!important}
+.qs-co.on{background:rgba(123,77,255,.32)!important;border-color:#a98bff!important}
+.qs-co .tx{flex:1;font:700 14px 'Playfair Display',Georgia,serif;letter-spacing:.1em}
+.qs-co .tx small{display:block;font:500 12px var(--sans);letter-spacing:0;color:var(--qs);margin-top:2px}
+.qs-co .sw{width:44px;height:25px;border-radius:13px;background:rgba(255,255,255,.2);position:relative;flex:none;transition:background .15s}
+.qs-co .sw:after{content:"";position:absolute;left:3px;top:3px;width:19px;height:19px;border-radius:50%;background:#fff;transition:left .15s}
+.qs-co.on .sw{background:#7b4dff}
+.qs-co.on .sw:after{left:22px}
+.qs-dt{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
+.qs-page input[type=time],.qsh input[type=time]{width:auto;margin-top:10px;font:500 16px var(--sans);text-transform:none;color-scheme:dark;box-sizing:border-box;background:transparent;border:0;border-bottom:2px solid rgba(255,255,255,.25);border-radius:0;color:#fff;padding:4px 0 8px;outline:none}
+.qsh .qs-dt input[type=date]{margin-top:10px}
+.qs-sc button{position:relative}
+.qs-sc .fl{position:absolute;top:-9px;right:-5px;z-index:1;display:block;padding:0 5px;line-height:1.55;border-radius:10px;background:#14172b;border:1px solid rgba(255,179,71,.65);font:700 11px var(--sans);color:#ffb347;white-space:nowrap}
+.qs-sc .fl.f5{font-size:13px;text-shadow:0 0 8px rgba(255,150,60,.7)}
+.qs-sc .fl.f10{font-size:15px;text-shadow:0 0 10px rgba(255,120,40,.9)}
+.qs-sc .fl.f25{font-size:18px;text-shadow:0 0 12px #ff5a2a,0 0 24px #ff5a2a}
+.qh-sc .fl{font-size:12px;margin-left:3px}.qh-sc .fl.f5{font-size:14px}.qh-sc .fl.f10{font-size:16px}.qh-sc .fl.f25{font-size:19px}
+.sbp .cn{flex-wrap:wrap}
+.sbp .cn.st{margin-top:4px}
+.sbp .cn .fl{font-size:14px;margin-right:2px}
+.trs{display:flex;flex-wrap:wrap;gap:8px}
+.tr{text-align:left;flex:1 1 42%;min-width:130px;box-sizing:border-box;padding:9px 10px;border:1.5px solid var(--qp);background:rgba(255,79,163,.1);box-shadow:0 0 14px rgba(255,79,163,.45),inset 0 0 10px rgba(255,79,163,.15)}
+.tr b{display:block;font:700 13.5px/1.2 'Playfair Display',Georgia,serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;text-shadow:0 0 8px rgba(255,79,163,.8)}
+.tr small{display:block;margin-top:3px;color:#ffd0e6;font-size:11px}
+.tr.dim{border-color:rgba(255,255,255,.18);background:none;box-shadow:none}
+.tr.dim b{color:rgba(255,255,255,.4);text-shadow:none}
+.tr.dim small{color:rgba(255,255,255,.4)}
+.qs-stamp{position:absolute;right:12px;bottom:12px;transform:rotate(-9deg);border:2.5px solid var(--qp);color:var(--qp);font:700 13px 'Playfair Display',Georgia,serif;letter-spacing:.14em;padding:2px 8px;background:rgba(20,23,43,.6);pointer-events:none;text-shadow:0 0 8px currentColor}
+.qs-stamp.s-c{color:var(--qo);border-color:var(--qo)}
+.qs-stamp.s-d{color:#5be3a1;border-color:#5be3a1}
+.qs-stamp.shake{animation:qsstamp .7s ease-out}
+@keyframes qsstamp{0%{transform:rotate(-9deg) scale(2.4);opacity:0}40%{transform:rotate(-9deg) scale(.92);opacity:1}55%{transform:rotate(-13deg) scale(1)}70%{transform:rotate(-5deg)}85%{transform:rotate(-11deg)}100%{transform:rotate(-9deg)}}
+@media (prefers-reduced-motion:reduce){.qs-stamp.shake{animation:none}}
+#scr-quests.night .qs-pin{box-shadow:0 0 0 2px var(--qn),0 0 16px 4px rgba(255,122,192,.8)}
+#scr-quests.night .qs-pin.sel{box-shadow:0 0 0 3px var(--qn),0 0 0 9px rgba(255,122,192,.45),0 0 28px 12px rgba(255,122,192,.55)}
+#scr-quests.night .qs-me{box-shadow:0 0 0 6px rgba(47,123,255,.35),0 0 18px 6px rgba(47,123,255,.6)}
+#scr-quests.night .maplibregl-ctrl-attrib.maplibregl-compact{background:rgba(20,23,43,.7)}
+.palm{position:absolute;bottom:0;height:150%;width:auto;fill:currentColor;pointer-events:none}
+.palm.l{left:-14px}
+.palm.r{right:-14px;transform:scaleX(-1)}
+.qs-mom .band{overflow:hidden}
+.qs-mom .band .palm{color:rgba(255,79,163,.4);height:170px;bottom:-60px}
+.qs-mom .band .palm.l{left:-46px}.qs-mom .band .palm.r{right:-46px}
+.qs-mom.bad .band .palm{color:rgba(255,70,70,.3)}
+.qs-mom .rk{position:relative;overflow:hidden}
+.qs-mom .rk .palm{color:rgba(10,11,24,.55);height:95px;bottom:-12px;z-index:0}
+.qs-mom .rk>div{position:relative;z-index:1}
+.qs-load .palm{color:#0d0f20;height:46%;bottom:-6px;opacity:.95}
+.qs-load .palm.l{left:-18px}.qs-load .palm.r{right:-18px}
+.qs-load .big,.qs-load .tip{position:relative;z-index:1}
+.qh-row.co{border-top-color:rgba(123,77,255,.6)}
 /* ===== 35w-9 SIDE QUESTS styles (end) ===== */
 /* ===== 35w-7 SPACE styles (begin): the Space tab, its sheets and the Sky today card on Home; sky colours from the book's own palette ===== */
 :root{--sky:#0C0E12;--sky-line:rgba(216,180,96,.16);--sky-star:rgba(233,198,111,.75);--moon-lit:#F1E3B8;--moon-dark:#2A2E35;--moon-rim:rgba(233,198,111,.35);--roof:#22262D;--cloud:#5C626C;--meteor:#F1E3B8}
@@ -3360,7 +3417,7 @@ function ribbonsSync(el) {   // puts the underline under the chosen tab (call af
   var on = r.querySelector('[aria-selected="true"]'), bar = r.querySelector('.rb-bar'); if (!on || !bar) return;
   bar.style.transform = 'translateX(' + Math.round(on.offsetLeft + (on.offsetWidth - 22) / 2) + 'px)';
 }
-var VERSION = 'House Crest v27.38 · One rule for alerts';
+var VERSION = 'House Crest v27.39 · More Side Quests';
 var SCH = null, SCH_HID = [];   // phase 23: the schools list and the hidden school dates (from getSettings), for Settings and the event sheet
 var PW = '';
 var PROFILE = '';
@@ -8907,9 +8964,13 @@ function qsMiles(a, b) { var R = 3958.8, r = Math.PI / 180, dLat = (b[1] - a[1])
 function qsMi(m) { return m < 0.05 ? 'right here' : (m < 10 ? m.toFixed(1) : String(Math.round(m))) + ' mi'; }
 function qsHearts(n) { var s = ''; for (var i = 0; i < n; i++) s += '♥'; return s; }
 function qsPosOf(q) { var p = q.place || {}; if (p.home) return QS.d && QS.d.home ? [QS.d.home.lng, QS.d.home.lat] : null; return typeof p.lat === 'number' && typeof p.lng === 'number' ? [p.lng, p.lat] : null; }
+function qsClockWord(t) { var m = /^(\d{1,2}):(\d{2})/.exec(t || ''); if (!m) return ''; var h = +m[1], ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12; return h + (m[2] === '00' ? '' : ':' + m[2]) + ap; }   // 19:00 -> 7pm, 19:30 -> 7:30pm
+function qsDayShort(at) { var d = new Date(String(at).slice(0, 10) + 'T12:00:00'); return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()]; }
+function qsByTime(at) { return 'by ' + qsDayShort(at) + ' ' + qsClockWord(String(at).slice(11, 16)); }   // v27.39: "by Sat 7pm"
 function qsDueText(q) {
   if (q.due_kind === 'none' || !q.due_at) return 'No rush';
   if (q.timesup) return "Time's up";
+  if (q.due_kind === 'time') return qsByTime(q.due_at);
   if (q.due_kind === 'tonight') return 'Tonight'; if (q.due_kind === 'tomorrow') return 'Tomorrow';
   var d = new Date(q.due_at.slice(0, 10) + 'T12:00:00'); return 'By ' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()];
 }
@@ -8934,8 +8995,30 @@ function qsLibs() {
   }).then(function () { QS.libs = 2; }, function () { QS.libs = 3; QS_LIB_P = null; QS.mapFail = true; });
   return QS_LIB_P;
 }
-function qsStyle() {
-  var C = { land: '#c9d1e6', block: '#9eaad6', bld: '#8794c8', road: '#ffffff', casing: '#8a96c4', park: '#86cf8e', water: '#2f9fe0', label: '#14172b' };
+/* v27.39: palm-tree silhouettes, inline SVG (no image files), on the big banners: QUEST COMPLETE, QUEST FAILED, RANK UP and the loading card */
+function qsPalm(cls) {
+  return '<svg class="palm ' + cls + '" viewBox="0 0 120 200" aria-hidden="true" focusable="false"><path d="M56 200 C58 150 54 108 66 64 L72 66 C62 108 68 152 66 200Z"/>' +
+    '<path d="M69 62 C52 30 22 30 4 50 C26 42 48 46 69 62Z"/><path d="M69 62 C56 24 30 8 8 14 C32 20 50 36 69 62Z"/><path d="M69 62 C74 26 96 8 118 14 C98 22 82 38 69 62Z"/><path d="M69 62 C86 32 112 32 120 54 C100 44 84 48 69 62Z"/><path d="M69 62 C48 52 28 66 22 92 C38 72 54 66 69 62Z"/><path d="M69 62 C90 54 108 68 112 94 C98 74 84 66 69 62Z"/></svg>';
+}
+function qsPalms() { return qsPalm('l') + qsPalm('r'); }
+/* v27.39: sunset and sunrise at a place, worked out on the phone (the small sunrise equation; the sky maths in the Space tab needs a 300 KB library this tab does not load) */
+function qsSunTimes(lat, lng, ms) {   // { rise, set } (ms) for the solar day that contains ms at that place, or { polar: 'night' | 'day' }
+  var rad = Math.PI / 180, d = new Date(ms + lng / 360 * 864e5), dayN = Math.floor(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) / 864e5) - 10957;   // days since 2000-01-01, by the local solar date
+  var n = dayN - lng / 360, M = (357.5291 + 0.98560028 * n) % 360, C = 1.9148 * Math.sin(M * rad) + 0.02 * Math.sin(2 * M * rad) + 0.0003 * Math.sin(3 * M * rad);
+  var L = (M + C + 180 + 102.9372) % 360, tr = 2451545 + n + 0.0053 * Math.sin(M * rad) - 0.0069 * Math.sin(2 * L * rad), dec = Math.asin(Math.sin(L * rad) * Math.sin(23.4397 * rad));
+  var cw = (Math.sin(-0.833 * rad) - Math.sin(lat * rad) * Math.sin(dec)) / (Math.cos(lat * rad) * Math.cos(dec));
+  if (cw > 1) return { polar: 'night' }; if (cw < -1) return { polar: 'day' };
+  var w = Math.acos(cw) / rad, jd = function (x) { return (x - 2440587.5) * 864e5; };
+  return { rise: jd(tr - w / 360), set: jd(tr + w / 360) };
+}
+function qsIsNight(lat, lng, ms) {   // true from sunset to sunrise at that place
+  var t = qsSunTimes(lat, lng, ms); if (t.polar) return t.polar === 'night';
+  return ms < t.rise || ms >= t.set;
+}
+function qsNowMs() { return typeof window.__qsNow === 'number' ? window.__qsNow : Date.now(); }   // test hook: fake the clock
+function qsStyle(night) {
+  var C = night ? { land: '#141a38', block: '#1b2147', bld: '#232a58', road: '#ff7ac0', casing: '#2b3166', park: '#16382e', water: '#0b2a52', label: '#e6e9ff', halo: '#141a38', poi: '#ffb3dc', poiHalo: '#141a38' }
+    : { land: '#c9d1e6', block: '#9eaad6', bld: '#8794c8', road: '#ffffff', casing: '#8a96c4', park: '#86cf8e', water: '#2f9fe0', label: '#14172b', halo: '#fff', poi: '#4a3f8f', poiHalo: '#fff' };   // v27.39: night = dark navy, glowing roads
   var roads = ['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'minor', 'service'];
   var poi = ['restaurant', 'cafe', 'fast_food', 'bar', 'pub', 'shop', 'grocery', 'clothing_store', 'bakery', 'butcher', 'convenience', 'department_store', 'attraction', 'museum', 'monument', 'castle', 'art_gallery', 'zoo', 'theatre', 'cinema', 'ice_cream', 'library', 'garden', 'harbor'];
   var pf = ['all', ['has', 'name'], ['match', ['get', 'class'], poi, true, false]];
@@ -8946,18 +9029,19 @@ function qsStyle() {
     { id: 'park', type: 'fill', source: 'omt', 'source-layer': 'park', paint: { 'fill-color': C.park } },
     { id: 'water', type: 'fill', source: 'omt', 'source-layer': 'water', paint: { 'fill-color': C.water } },
     { id: 'road-casing', type: 'line', source: 'omt', 'source-layer': 'transportation', filter: ['match', ['get', 'class'], roads, true, false], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.casing, 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 10, 1.5, 14, 6, 17, 22] } },
+    { id: 'road-glow', type: 'line', source: 'omt', 'source-layer': 'transportation', filter: ['match', ['get', 'class'], roads, true, false], layout: { 'line-cap': 'round', 'line-join': 'round', visibility: night ? 'visible' : 'none' }, paint: { 'line-color': '#ff7ac0', 'line-opacity': 0.35, 'line-blur': 6, 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 10, 2, 14, 9, 17, 30] } },
     { id: 'road', type: 'line', source: 'omt', 'source-layer': 'transportation', filter: ['match', ['get', 'class'], roads, true, false], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.road, 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 10, 0.8, 14, 4, 17, 18] } },
     { id: 'bld3d', type: 'fill-extrusion', source: 'omt', 'source-layer': 'building', minzoom: 14, paint: { 'fill-extrusion-color': C.bld, 'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 8], 'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0], 'fill-extrusion-opacity': 0.85 } },
-    { id: 'poi', type: 'symbol', source: 'omt', 'source-layer': 'poi', minzoom: 16, filter: pf, layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Bold'], 'text-size': 11, 'text-offset': [0, 0.9], 'text-anchor': 'top' }, paint: { 'text-color': '#4a3f8f', 'text-halo-color': '#fff', 'text-halo-width': 1.5 } },
-    { id: 'poi-dot', type: 'circle', source: 'omt', 'source-layer': 'poi', minzoom: 16, filter: pf, paint: { 'circle-radius': 3.5, 'circle-color': '#ff4fa3', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5 } },
-    { id: 'places', type: 'symbol', source: 'omt', 'source-layer': 'place', filter: ['match', ['get', 'class'], ['suburb', 'neighbourhood', 'town', 'city', 'village'], true, false], layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Bold'], 'text-size': 12 }, paint: { 'text-color': C.label, 'text-halo-color': '#fff', 'text-halo-width': 1.5 } }
+    { id: 'poi', type: 'symbol', source: 'omt', 'source-layer': 'poi', minzoom: 16, filter: pf, layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Bold'], 'text-size': 11, 'text-offset': [0, 0.9], 'text-anchor': 'top' }, paint: { 'text-color': C.poi, 'text-halo-color': C.poiHalo, 'text-halo-width': 1.5 } },
+    { id: 'poi-dot', type: 'circle', source: 'omt', 'source-layer': 'poi', minzoom: 16, filter: pf, paint: { 'circle-radius': 3.5, 'circle-color': '#ff4fa3', 'circle-stroke-color': night ? '#ffd0e6' : '#fff', 'circle-stroke-width': 1.5 } },
+    { id: 'places', type: 'symbol', source: 'omt', 'source-layer': 'place', filter: ['match', ['get', 'class'], ['suburb', 'neighbourhood', 'town', 'city', 'village'], true, false], layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Bold'], 'text-size': 12 }, paint: { 'text-color': C.label, 'text-halo-color': C.halo, 'text-halo-width': 1.5 } }
   ] };
 }
 /* ---- what is on the map, worked out from the server's answer ---- */
 function qsDist(q) { var p = qsPosOf(q); return p && QS.pos ? qsMiles(QS.pos, p) : 1e9; }
 function qsIsNew(q) { return QS.mode === 'me' && q.to === QS.d.me && q.status === 'open' && !q.seen_new; }
 function qsDerive() {
-  var d = QS.d, me = d.me, list = d.quests.filter(function (q) { return qsLive(q) && (QS.mode === 'me' ? q.to === me : q.from === me); });
+  var d = QS.d, me = d.me, list = d.quests.filter(function (q) { return qsLive(q) && (QS.mode === 'me' ? (q.to === me || !!q.coop) : q.from === me); });   // v27.39: a co-op mission is for both, so it shows under FOR ME for either
   list = list.map(function (q, i) { return { q: q, i: i }; });
   list.sort(function (a, b) {   // new first, then soonest due, then nearest
     var na = qsIsNew(a.q) ? 0 : 1, nb = qsIsNew(b.q) ? 0 : 1; if (na !== nb) return na - nb;
@@ -8988,7 +9072,7 @@ function qsBuild() {
   if (QS.built) return; QS.built = true;
   $('quests-body').innerHTML = '<div id="qs-map"></div><div id="qs-edges"></div><div class="qs-hud" id="qs-hud"></div><button class="qs-all" id="qs-all" data-act="qsall">ALL</button>' +
     '<div class="qs-hint" id="qs-hint"><b>Tap a place</b> or hold anywhere to drop a pin</div><button class="qs-loc" data-act="qsloc" aria-label="Where I am">&#10148;</button>' +
-    '<div class="qs-list" id="qs-list"></div><div class="qs-strip" id="qs-strip"></div><div class="qs-place" id="qs-place"></div><div class="qs-load" id="qs-load"><div class="big">LOADING THE CITY…</div><div class="tip" id="qs-tip">' + esc(QS_TIPS[Math.floor(Math.random() * QS_TIPS.length)]) + '</div></div><div class="qs-page" id="qs-new"></div>';
+    '<div class="qs-list" id="qs-list"></div><div class="qs-strip" id="qs-strip"></div><div class="qs-place" id="qs-place"></div><div class="qs-load" id="qs-load">' + qsPalms() + '<div class="big">LOADING THE CITY…</div><div class="tip" id="qs-tip">' + esc(QS_TIPS[Math.floor(Math.random() * QS_TIPS.length)]) + '</div></div><div class="qs-page" id="qs-new"></div>';
   var st = $('qs-strip'), x0 = null;
   st.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
   st.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 45 && e.target.closest('.qs-card')) qsStep(dx < 0 ? 1 : -1); }, { passive: true });
@@ -9017,6 +9101,7 @@ function qsListHtml() {
 }
 function qsRender() {
   if (!QS.built || !QS.d) return;
+  if (!QS.map) { var hm = QS.d.home; QS.night = qsNightAt(hm ? hm.lat : 51.508, hm ? hm.lng : -0.128); qsNightClass(); }
   qsDerive(); qsHud(); qsStrip();
   var nomap = QS.mapFail || QS.libs === 3;
   $('scr-quests').classList.toggle('nomap', nomap);
@@ -9075,22 +9160,35 @@ function qsLocate(btn) {
     if (QS.d) { qsRender(); if (QS.ready && (btn || QS.sel < 0)) { if (btn) QS.map.easeTo({ center: QS.pos, zoom: Math.max(QS.map.getZoom(), 15) }); else qsFit(false); } }
   }, function () { if (btn) toast('Allow location to see distances', 'err'); }, { enableHighAccuracy: false, timeout: 9000, maximumAge: 60000 });
 }
+function qsNightAt(lat, lng) { return qsIsNight(lat, lng, qsNowMs()); }
+function qsNightClass() { var e = $('scr-quests'); if (e) e.classList.toggle('night', !!QS.night); var m = $('qs-map'); if (m) m.style.background = QS.night ? '#141a38' : ''; }
 function qsMapInit() {
   if (QS.map || !window.maplibregl || !$('qs-map')) return;
   var h = QS.d && QS.d.home ? [QS.d.home.lng, QS.d.home.lat] : [-0.1281, 51.508];
   try {
-    QS.map = new maplibregl.Map({ container: 'qs-map', style: qsStyle(), center: h, zoom: 13, attributionControl: false });
+    QS.night = qsNightAt(h[1], h[0]); qsNightClass();
+    QS.map = new maplibregl.Map({ container: 'qs-map', style: qsStyle(QS.night), center: h, zoom: 13, attributionControl: false });
     QS.map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
   } catch (e) { QS.map = null; QS.mapFail = true; qsRender(); return; }
-  QS.map.on('load', function () {
-    QS.ready = true; clearTimeout(QS_MAP_T);
+  function addRoute() {
     QS.map.addSource('qsroute', { type: 'geojson', data: { type: 'Feature', geometry: { type: 'LineString', coordinates: [] } } });
     QS.map.addLayer({ id: 'qsroute-glow', type: 'line', source: 'qsroute', paint: { 'line-color': '#ff4fa3', 'line-width': 12, 'line-opacity': 0.25, 'line-blur': 4 } });
     QS.map.addLayer({ id: 'qsroute', type: 'line', source: 'qsroute', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#ff4fa3', 'line-width': 5, 'line-dasharray': [1.5, 1.5] } });
+  }
+  QS.nightFn = function () {   // v27.39: day and night follow the sun at the map's centre; the style swaps by itself, no setting
+    if (!QS.map || !QS.ready) return;
+    var c = QS.map.getCenter(), nt = qsNightAt(c.lat, c.lng); if (nt === QS.night) return;
+    QS.night = nt; qsNightClass(); QS.map.once('style.load', function () { addRoute(); qsRoute(); }); QS.map.setStyle(qsStyle(nt));
+  };
+  QS.map.on('load', function () {
+    QS.ready = true; clearTimeout(QS_MAP_T);
+    addRoute();
     qsRender();
     QS.map.once('idle', function () { var a = document.querySelector('#scr-quests .maplibregl-ctrl-attrib'); if (a) a.classList.remove('maplibregl-compact-show'); });
   });
   QS.map.on('move', qsEdges);
+  QS.map.on('moveend', function () { QS.nightFn(); });
+  setInterval(function () { if (cur === 'quests') QS.nightFn(); }, 120000);
   QS.map.on('zoomend', function () { if (QS.ready && QS.d) qsMarkers(); });
   QS.map.on('click', qsMapClick);
   QS.map.on('error', function (e) { if (!QS.ready && e && e.sourceId === 'omt') { QS.mapFail = true; qsRender(); } });
@@ -9152,7 +9250,7 @@ function qsPlaceClose() {
 }
 /* ---- doing something to a quest (simple for now: the answer is the new state) ---- */
 /* ---- New Quest ---- */
-function qnBlank() { return { title: '', emoji: '', group: '', hearts: 1, reward: '', note: '', place: { name: 'Home', addr: '', lat: null, lng: null, home: true }, due: 'none', day: '', ideas: '', ig: 0, results: null, busy: false }; }
+function qnBlank() { return { title: '', emoji: '', group: '', hearts: 1, reward: '', note: '', place: { name: 'Home', addr: '', lat: null, lng: null, home: true }, due: 'none', day: '', time: '', coop: false, ideas: '', ig: 0, results: null, busy: false }; }
 function qsNewOpen(place) {
   if (!QS.d) return;
   var fresh = !QN; if (fresh) QN = qnBlank();   // a new form: never read the old one's inputs back
@@ -9163,7 +9261,7 @@ function qsNewOpen(place) {
 }
 function qnRead() {
   var r = $('qs-new'); if (!r || !QN) return;
-  ['title', 'reward', 'note', 'day'].forEach(function (k) { var el = r.querySelector('[name="' + k + '"]'); if (el) QN[k] = el.value; });
+  ['title', 'reward', 'note', 'day', 'time'].forEach(function (k) { var el = r.querySelector('[name="' + k + '"]'); if (el) QN[k] = el.value; });
 }
 function qnPanel(kind) {
   var ideas = (QS.d.ideas && (kind === 'q' ? QS.d.ideas.quests : QS.d.ideas.rewards)) || [];
@@ -9181,30 +9279,36 @@ function qnRender(fresh) {   // fresh: the form's values were just set from QN (
   var chips = '<button class="qs-chip' + (pl.home ? ' on' : '') + '" data-act="qnplace" data-i="home">🏠 Home</button>', seen = false;
   (d.places || []).slice(0, 8).forEach(function (p, i) { var on = !pl.home && pl.name === p.name && pl.lat === p.lat && pl.lng === p.lng; if (on) seen = true; chips += '<button class="qs-chip' + (on ? ' on' : '') + '" data-act="qnplace" data-i="' + i + '">' + esc(p.name) + '</button>'; });
   if (!pl.home && !seen) chips += '<button class="qs-chip on" data-act="qnplace" data-i="cur">' + esc(pl.name) + '</button>';
-  var due = [['none', 'No rush'], ['tonight', 'Tonight'], ['tomorrow', 'Tomorrow'], ['day', 'Pick a day']].map(function (x) { return '<button class="qs-chip' + (QN.due === x[0] ? ' on' : '') + '" data-act="qndue" data-k="' + x[0] + '">' + x[1] + '</button>'; }).join('');
+  var due = [['none', 'No rush'], ['tonight', 'Tonight'], ['tomorrow', 'Tomorrow'], ['day', 'Pick a day'], ['time', 'Pick a time']].map(function (x) { return '<button class="qs-chip' + (QN.due === x[0] ? ' on' : '') + '" data-act="qndue" data-k="' + x[0] + '">' + x[1] + '</button>'; }).join('');
   var hts = [1, 2, 3].map(function (n) { return '<button class="' + (n <= QN.hearts ? 'on' : '') + '" data-act="qnh" data-n="' + n + '" aria-label="' + n + ' heart' + (n > 1 ? 's' : '') + '">♥</button>'; }).join('');
   var res = QN.results ? '<div class="qs-res">' + (QN.results.length ? QN.results.map(function (x, i) { return '<button data-act="qnpick" data-i="' + i + '">' + esc(x.name) + '<small>' + esc(x.addr || '') + '</small></button>'; }).join('') : '<small style="color:#c3c7e0">Nothing found. Try the postcode.</small>') + '</div>' : '';
-  r.innerHTML = '<div class="sun"></div><div class="pad"><button class="x" data-act="qnclose">CLOSE</button><h1>NEW SIDE QUEST</h1><div class="sub">A cheeky request for <b>' + pt + '</b>. ' + esc(qsCap(sj)) + ' does it, ' + esc(sj) + ' earns the hearts.</div>' +
-    '<div class="only">♥ Side quests are only ever for your partner</div>' +
+  var co = !!QN.coop;
+  r.innerHTML = '<div class="sun"></div><div class="pad"><button class="x" data-act="qnclose">CLOSE</button>' +
+    '<button class="qs-co' + (co ? ' on' : '') + '" data-act="qnco" role="switch" aria-checked="' + (co ? 'true' : 'false') + '"><span class="tx">CO-OP MISSION<small>for you both</small></span><span class="sw"></span></button>' +
+    '<h1>' + (co ? 'A mission for you both' : 'NEW SIDE QUEST') + '</h1><div class="sub">' + (co ? 'Something for you and <b>' + pt + '</b> to do together. Either of you can tick it, the other confirms.' : 'A cheeky request for <b>' + pt + '</b>. ' + esc(qsCap(sj)) + ' does it, ' + esc(sj) + ' earns the hearts.') + '</div>' +
+    '<div class="only">♥ ' + (co ? 'You both earn the hearts' : 'Side quests are only ever for your partner') + '</div>' +
     '<div class="lb">WHAT DO YOU WANT?</div><input type="text" name="title" maxlength="60" placeholder="What do you want?" autocomplete="off" value="' + esc(QN.title) + '">' +
     (hasQ ? '<button class="qs-ideas" data-act="qnideas" data-k="q">💡 IDEAS ' + (QN.ideas === 'q' ? '⌄' : '›') + '</button>' + (QN.ideas === 'q' ? qnPanel('q') : '') : '') +
     '<div class="lb">HEARTS</div><div class="qs-hts">' + hts + '</div>' +
-    '<div class="lb">BONUS REWARD (OPTIONAL)</div><input type="text" name="reward" maxlength="60" placeholder="Something extra for doing it" autocomplete="off" value="' + esc(QN.reward) + '">' +
-    (hasR ? '<button class="qs-ideas" data-act="qnideas" data-k="r">💡 REWARD IDEAS ' + (QN.ideas === 'r' ? '⌄' : '›') + '</button>' + (QN.ideas === 'r' ? qnPanel('r') : '') : '') +
+    (co ? '' : '<div class="lb">BONUS REWARD (OPTIONAL)</div><input type="text" name="reward" maxlength="60" placeholder="Something extra for doing it" autocomplete="off" value="' + esc(QN.reward) + '">' +
+    (hasR ? '<button class="qs-ideas" data-act="qnideas" data-k="r">💡 REWARD IDEAS ' + (QN.ideas === 'r' ? '⌄' : '›') + '</button>' + (QN.ideas === 'r' ? qnPanel('r') : '') : '')) +
     '<div class="lb">WHERE</div><div class="qs-chips">' + chips + '</div>' +
     '<div class="qs-srch"><input class="pl" type="search" name="q" placeholder="Search a place or postcode" autocomplete="off" data-enter="qnsearch"><button data-act="qnsearch">SEARCH</button></div>' + res +
     '<button class="qs-mapbtn" data-act="qnmap">📍 PICK ON THE MAP ›</button>' +
-    '<div class="lb">BY WHEN</div><div class="qs-chips">' + due + '</div>' + (QN.due === 'day' ? '<input type="date" name="day" min="' + esc(today) + '" value="' + esc(QN.day) + '">' : '') +
+    '<div class="lb">BY WHEN</div><div class="qs-chips">' + due + '</div>' + (QN.due === 'day' || QN.due === 'time' ? '<div class="qs-dt"><input type="date" name="day" min="' + esc(today) + '" value="' + esc(QN.day) + '">' + (QN.due === 'time' ? '<input type="time" name="time" value="' + esc(QN.time) + '">' : '') + '</div>' : '') +
     '<div class="lb">CHEEKY NOTE</div><input class="note" type="text" name="note" maxlength="200" placeholder="Optional" value="' + esc(QN.note) + '">' +
     '<button class="qs-send" data-act="qnsend"' + (QN.busy ? ' disabled' : '') + '>SEND QUEST</button></div>';
 }
 function qnSend() {
   qnRead();
   var t = String(QN.title || '').trim(); if (!t) { toast('What do you want ' + QS.d.partner + ' to do?', 'err'); return; }
-  if (QN.due === 'day' && !QN.day) { toast('Pick a day', 'err'); return; }
-  var pl = QN.place, q = { title: t, note: QN.note, emoji: QN.emoji || qsEmoji(t), idea_group: QN.group, hearts: QN.hearts, reward: QN.reward, place: pl.home ? { name: 'Home', addr: '', lat: null, lng: null, home: true } : { name: pl.name, addr: pl.addr, lat: pl.lat, lng: pl.lng, home: false }, due_kind: QN.due, day: QN.due === 'day' ? QN.day : '' };
+  if ((QN.due === 'day' || QN.due === 'time') && !QN.day) { toast('Pick a day', 'err'); return; }
+  if (QN.due === 'time') { if (!QN.time) { toast('Pick a time', 'err'); return; } if (qsTimeGone(QN.day, QN.time)) { toast('Pick a time that has not gone', 'err'); return; } }
+  var co = !!QN.coop, pl = QN.place, q = { title: t, note: QN.note, emoji: QN.emoji || qsEmoji(t), idea_group: QN.group, hearts: QN.hearts, reward: co ? '' : QN.reward, place: pl.home ? { name: 'Home', addr: '', lat: null, lng: null, home: true } : { name: pl.name, addr: pl.addr, lat: pl.lat, lng: pl.lng, home: false }, due_kind: QN.due, day: QN.due === 'day' || QN.due === 'time' ? QN.day : '' };
+  if (QN.due === 'time') q.time = QN.time;
+  if (co) q.coop = true;
   // v27.37: the quest is on the phone at once (a temporary id), then goes out through the outbox; the server's answer swaps in the real one
-  var who = QS.d.partner, nq = qsNewLocal({ title: t, note: String(q.note || '').slice(0, 200), emoji: String(q.emoji || '').slice(0, 8) || '💗', group: String(q.idea_group || '').slice(0, 30), hearts: Math.max(1, Math.min(3, parseInt(q.hearts, 10) || 1)), reward: String(q.reward || '').slice(0, 60), has_reward: !!String(q.reward || '').trim(), place: q.place, due_kind: q.due_kind, due_at: qsDueAtOf(q.due_kind, q.day) });
+  var who = QS.d.partner, nq = qsNewLocal({ title: t, note: String(q.note || '').slice(0, 200), emoji: String(q.emoji || '').slice(0, 8) || '💗', group: String(q.idea_group || '').slice(0, 30), hearts: Math.max(1, Math.min(3, parseInt(q.hearts, 10) || 1)), reward: String(q.reward || '').slice(0, 60), has_reward: !!String(q.reward || '').trim(), place: q.place, due_kind: q.due_kind, due_at: qsDueAtOf(q.due_kind, q.day, q.time), coop: co, coop_by: '' });
   QS.d.quests.unshift(nq);
   if (!q.place.home) {
     var pls = QS.d.places = QS.d.places || [], hit = pls.filter(function (p) { return p.name === q.place.name && Math.abs(p.lat - q.place.lat) < 0.0001 && Math.abs(p.lng - q.place.lng) < 0.0001; })[0];
@@ -9212,7 +9316,7 @@ function qnSend() {
     pls.sort(function (a, b) { return (b.uses || 0) - (a.uses || 0); });
   }
   qsSave();
-  QN = null; $('qs-new').classList.remove('on'); $('qs-new').innerHTML = ''; QS.mode = 'set'; QS.sel = -1; QS.fitted = false; qsRender(); toast('Quest sent to ' + who);
+  QN = null; $('qs-new').classList.remove('on'); $('qs-new').innerHTML = ''; QS.mode = 'set'; QS.sel = -1; QS.fitted = false; qsRender(); toast(co ? 'Mission sent to ' + who : 'Quest sent to ' + who);
   sendLater('questAdd', [q], { tmp: nq.id, handles: ['no', 'bad'], realId: function (res) { return res && res.id; }, onDone: qsAnswer, onFail: qsPutBack });
 }
 function qnSearch() {
@@ -9249,7 +9353,8 @@ var QS_ACTS = {
   qnsearch: function () { qnSearch(); },
   qnpick: function (el) { qnRead(); var x = QN.results[+el.getAttribute('data-i')]; if (x) { QN.place = { name: x.name, addr: x.addr || '', lat: x.lat, lng: x.lng, home: false }; QN.results = null; qnRender(); } },
   qnmap: function () { qnRead(); $('qs-new').classList.remove('on'); QS.picking = true; $('qs-hint').classList.add('on'); QS.sel = -1; if (QS.ready) { qsMarkers(); qsRoute(); } },
-  qndue: function (el) { qnRead(); QN.due = el.getAttribute('data-k'); qnRender(); },
+  qndue: function (el) { qnRead(); QN.due = el.getAttribute('data-k'); if (QN.due === 'time' && !QN.day) QN.day = todayStr(); qnRender(); },
+  qnco: function () { qnRead(); QN.coop = !QN.coop; if (QN.coop) { QN.reward = ''; if (QN.ideas === 'r') QN.ideas = ''; } qnRender(); },
   qnsend: function () { qnSend(); }
 };
 bindActs($('scr-quests'), QS_ACTS);
@@ -9266,7 +9371,7 @@ function qsDayWord(at) { if (!at) return ''; var d = new Date(String(at).slice(0
 function qsCounterText(q) {
   var c = q.counter; if (!c) return ''; var bits = [];
   if (c.hearts) bits.push(qsHearts(c.hearts) + ' instead of ' + qsHearts(q.hearts));
-  if (c.due_at) bits.push('by ' + qsDayWord(c.due_at));
+  if (c.due_at) bits.push(c.due_kind === 'time' ? qsByTime(c.due_at) : 'by ' + qsDayWord(c.due_at));
   if (c.reward_ask) bits.push('a better mystery reward');
   return (bits.join(', ') || 'a change') + (c.line ? ' · “' + c.line + '”' : '');
 }
@@ -9285,10 +9390,31 @@ function qsLive(q) {
   if ((q.status === 'notdone' || q.status === 'missed') && QS.d && q.from === QS.d.me) return !qsAgainDone(q) && qsLet().indexOf(q.id) < 0;
   return false;
 }
+function qsStampsKey() { return 'qsStamps_' + PROFILE; }
+function qsStampHtml(q) {   // v27.39: ACCEPTED, COUNTER-OFFER and DONE land as a tilted stamp; it shakes the first time this phone shows that card in that state
+  var st = q.status === 'accepted' ? ['ACCEPTED', 'a'] : q.status === 'countered' ? ['COUNTER-OFFER', 'c'] : q.status === 'claimed' || q.status === 'passed' ? ['DONE', 'd'] : null;
+  if (!st) return '';
+  var key = q.id + ':' + st[1], seen = []; try { seen = JSON.parse(ls(qsStampsKey()) || '[]'); if (!Array.isArray(seen)) seen = []; } catch (e) { seen = []; }
+  var first = seen.indexOf(key) < 0; if (first) { seen.push(key); lsSet(qsStampsKey(), JSON.stringify(seen.slice(-200))); }
+  var still = false; try { still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e2) { still = false; }
+  return '<div class="qs-stamp s-' + st[1] + (first && !still ? ' shake' : '') + '">' + st[0] + '</div>';
+}
+function qsCoopSeenKey() { return 'qsCoopSeen_' + PROFILE; }   // v27.39: the QUEST COMPLETE of a co-op mission is kept seen on this phone (the server's seen_result is one column)
+function qsCoopSeen(id) { try { var a = JSON.parse(ls(qsCoopSeenKey()) || '[]'); return Array.isArray(a) && a.indexOf(id) >= 0; } catch (e) { return false; } }
+function qsCoopSeenSet(id) { var a = []; try { a = JSON.parse(ls(qsCoopSeenKey()) || '[]'); if (!Array.isArray(a)) a = []; } catch (e) { a = []; } if (a.indexOf(id) < 0) a.push(id); lsSet(qsCoopSeenKey(), JSON.stringify(a.slice(-100))); }
 function qsCardHtml(q, i, n) {
   var me = QS.d.me, mine = q.to === me, p = q.place || {}, pos = qsPosOf(q), where = p.home ? 'Home' : (QS.pos && pos ? qsMi(qsMiles(QS.pos, pos)) + (p.name ? ' · ' : '') : '') + (p.name || '');
-  var tag = '', cls = 'qs-card', sub = '';
-  if (mine) {
+  var tag = '', cls = 'qs-card', sub = '', cot = '';
+  if (q.coop) {   // v27.39: a mission for both
+    var pt = QS.d.partner; cls += ' co'; cot = '<span class="qs-tag co">CO-OP</span>';
+    if (q.status === 'claimed') {
+      if (q.coop_by === me) { tag = 'DONE, WAITING TO BE CONFIRMED'; sub = 'Waiting for ' + pt + ' to confirm. It passes by itself in 24 hours.'; }
+      else { tag = 'YOUR CALL'; cls += ' yc'; sub = pt + ' says you did it.'; }
+    } else if (q.status === 'notdone' || q.status === 'missed') { cls += ' fl'; tag = 'MISSED'; sub = 'Time ran out. Send it again or let it go.'; }
+    else if (q.timesup) { tag = 'TIME’S UP'; cls += ' tu'; sub = 'Did you both get it done?'; }
+    else sub = 'You both earn the hearts';
+  }
+  else if (mine) {
     if (q.status === 'claimed') { tag = 'DONE, WAITING FOR A PASS'; sub = 'No answer in 24 hours and it passes by itself.'; }
     else if (q.timesup) { tag = 'TIME’S UP'; cls += ' tu'; sub = 'Did you get it done?'; }
     else if (q.status === 'countered') { tag = 'COUNTER-OFFER SENT'; sub = 'Waiting for ' + q.from + ': ' + qsCounterText(q); }
@@ -9301,10 +9427,15 @@ function qsCardHtml(q, i, n) {
   }
   var rw = q.reward ? '<div class="qs-rw"><span class="h">🎁 REWARD</span><span>' + esc(q.reward) + '</span></div>' : (q.has_reward ? '<div class="qs-rw"><span class="h">🎁 MYSTERY REWARD</span><span class="qs-bars"><i style="width:92%"></i><i style="width:64%"></i></span></div>' : '');
   return '<div class="' + cls + '">' + (n > 1 ? '<div class="qs-count">' + (i + 1) + ' / ' + n + '</div>' : '') + '<div class="qs-ct"><span class="qs-who">' + esc(String(q.from).charAt(0).toUpperCase()) + '</span><span class="qs-tt"><i>' + esc(q.emoji || '') + '</i><span>' + esc(q.title) + '</span></span></div>' +
-    '<div class="qs-cm"><b>' + qsHearts(q.hearts) + '</b> · ' + esc(qsDueText(q)) + (where ? ' · ' + esc(where) : '') + '</div>' + (q.note ? '<div class="qs-cn">' + esc(q.note) + '</div>' : '') + (tag ? '<div class="qs-tag">' + tag + '</div>' : '') + (sub ? '<div class="qs-st">' + esc(sub) + '</div>' : '') + rw + '</div>';
+    '<div class="qs-cm"><b>' + qsHearts(q.hearts) + '</b> · ' + esc(qsDueText(q)) + (where ? ' · ' + esc(where) : '') + '</div>' + (q.note ? '<div class="qs-cn">' + esc(q.note) + '</div>' : '') + (tag || cot ? '<div class="qs-tags">' + cot + (tag ? '<span class="qs-tag">' + tag + '</span>' : '') + '</div>' : '') + (sub ? '<div class="qs-st">' + esc(sub) + '</div>' : '') + rw + qsStampHtml(q) + '</div>';
 }
 function qsActsHtml(q) {
   var me = QS.d.me, B = function (a, t, p) { return '<button' + (p ? ' class="p"' : '') + ' data-act="qsdo" data-a="' + a + '">' + t + '</button>'; };
+  if (q.coop) {   // v27.39: open -> WE DID IT (either); ticked by me -> UNDO; ticked by the partner -> CONFIRM / NOT YET
+    if (q.status === 'claimed') return q.coop_by === me ? B('unclaim', 'UNDO') : B('pass', 'CONFIRM', 1) + B('unclaim', 'NOT YET');
+    if (q.status === 'notdone' || q.status === 'missed') return q.from === me ? B('again', 'SEND IT AGAIN', 1) + B('letgo', 'LET IT GO') : '';
+    return B('claim', 'WE DID IT', 1) + (q.to === me ? B('decline', 'DECLINE') : B('cancel', 'CANCEL QUEST'));
+  }
   if (q.to === me) {
     if (q.status === 'claimed') return B('unclaim', 'NOT YET');
     if (q.timesup) return B('claim', 'I DID IT', 1) + B('missed', 'I MISSED IT');
@@ -9318,9 +9449,13 @@ function qsActsHtml(q) {
   if (q.status === 'notdone' || q.status === 'missed') return B('again', 'SEND IT AGAIN', 1) + B('letgo', 'LET IT GO');
   return B('cancel', 'CANCEL QUEST');
 }
+function qsFlame(s, plain) {   // v27.39: a flame beside a score from a streak of 3; bigger at 5, 10 and 25
+  if (!s || !s.flame) return '';
+  return '<span class="fl f' + s.flame + '" title="' + (s.streak || 0) + ' in a row">🔥' + (plain ? '' : ' ' + (s.streak || s.flame)) + '</span>';
+}
 function qsScoreChip(name, label) {
   var s = QS.d && QS.d.scores && QS.d.scores[name], rk = s && s.rank, rn = rk ? (rk.name === 'Legend' ? 'Legend ★' + rk.stars : rk.name) : '';
-  return '<button data-act="qsscore" aria-label="' + esc(name) + ' scores"><em>' + esc(label) + '</em><b>♥ ' + (s ? s.hearts : 0) + '</b><small>' + esc(rn) + '</small></button>';
+  return '<button data-act="qsscore" aria-label="' + esc(name) + ' scores"><em>' + esc(label) + '</em><b>♥ ' + (s ? s.hearts : 0) + '</b>' + qsFlame(s) + '<small>' + esc(rn) + '</small></button>';
 }
 function qsHud() {
   var d = QS.d, me = d ? d.me : PROFILE, pt = d ? d.partner : qsPartner(), gifts = d && d.rewards ? d.rewards.mine.length + d.rewards.owe.filter(function (r) { return r.state === 'claimed'; }).length : 0;
@@ -9338,12 +9473,13 @@ function qsAfter() {
 function qsHomeLocal(id, a) {   // the Home block on this phone follows what was just done, until Home is fetched again
   var b = H && H.quests; if (!b) return;
   ['yourcall', 'timesup', 'fresh', 'due_for_me'].forEach(function (k) {
-    if ((k === 'yourcall' && (a === 'pass' || a === 'notdone' || a === 'cancel')) || (k !== 'yourcall' && (a === 'claim' || a === 'missed' || a === 'decline' || a === 'cancel' || (k === 'fresh' && (a === 'accept' || a === 'counter'))))) b[k] = (b[k] || []).filter(function (x) { return x.id !== id; });
+    if ((k === 'yourcall' && (a === 'pass' || a === 'notdone' || a === 'cancel' || a === 'unclaim')) || (k !== 'yourcall' && (a === 'claim' || a === 'missed' || a === 'decline' || a === 'cancel' || (k === 'fresh' && (a === 'accept' || a === 'counter'))))) b[k] = (b[k] || []).filter(function (x) { return x.id !== id; });
   });
 }
 /* ---- v27.37: every tap changes the phone first (the guess follows the server's rules in qAct_), then goes out through the outbox ---- */
 function qsStamp() { var d = new Date(); return ymd(d) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
-function qsDueAtOf(kind, day) { var t = todayStr(); return kind === 'tonight' ? t + ' 23:00' : kind === 'tomorrow' ? addDays(t, 1) + ' 23:00' : kind === 'day' && /^\d{4}-\d{2}-\d{2}$/.test(String(day || '')) ? day + ' 23:00' : ''; }
+function qsDueAtOf(kind, day, time) { var t = todayStr(); return kind === 'tonight' ? t + ' 23:00' : kind === 'tomorrow' ? addDays(t, 1) + ' 23:00' : kind === 'day' && /^\d{4}-\d{2}-\d{2}$/.test(String(day || '')) ? day + ' 23:00' : kind === 'time' && /^\d{4}-\d{2}-\d{2}$/.test(String(day || '')) && /^\d{2}:\d{2}$/.test(String(time || '')) ? day + ' ' + time : ''; }
+function qsTimeGone(day, time) { return !day || !time || (day + ' ' + time) <= qsStamp(); }   // v27.39: Pick a time must be later than now
 function qsRankGuess(h, old) {
   var L = QS.d.ladder || []; if (!L.length || h >= L[L.length - 1].at) return old;   // past the ladder: the server's answer sets the rank
   var n = 0; L.forEach(function (r, i) { if (h >= r.at) n = i; });
@@ -9362,17 +9498,41 @@ function qsRwMove(q, to) {   // the rewards lists follow a quest: mine (to cash 
 }
 function qsNewLocal(src) {
   var d = QS.d, t = qsStamp();
-  return Object.assign({ id: tmpId(), from: d.me, to: d.partner, title: '', note: '', emoji: '💗', group: '', hearts: 1, early: 0, reward: '', reward_state: '', has_reward: false, place: { name: 'Home', addr: '', lat: null, lng: null, home: true }, due_kind: 'none', due_at: '', status: 'open', counter: null, decline_line: '', claimed_at: '', judged_at: '', auto_pass: 0, seen_new: 0, seen_result: 0, thanks: '', again_of: '', timesup: false, rankup: null, created_at: t, updated_at: t }, src);
+  return Object.assign({ id: tmpId(), from: d.me, to: d.partner, title: '', note: '', emoji: '💗', group: '', hearts: 1, early: 0, reward: '', reward_state: '', has_reward: false, place: { name: 'Home', addr: '', lat: null, lng: null, home: true }, due_kind: 'none', due_at: '', status: 'open', counter: null, decline_line: '', claimed_at: '', judged_at: '', auto_pass: 0, seen_new: 0, seen_result: 0, thanks: '', again_of: '', timesup: false, rankup: null, coop: false, coop_by: '', created_at: t, updated_at: t }, src);
 }
 function qsGuess(id, a, data) {   // changes QS.d the way the server will; returns {id} for a new quest, true when something changed, null when it did not
   var d = QS.d, q = d && qsQuestById(id); if (!q) return null;
   var t = qsStamp(), me = d.me, st = q.status, openish = st === 'open' || st === 'accepted' || st === 'countered', done = true;
+  if (q.coop) {   // v27.39: the co-op life (see qAct_ on the server): either ticks, the other confirms
+    var by = q.coop_by || '';
+    if (a === 'claim' && (st === 'open' || st === 'accepted')) { q.status = 'claimed'; q.claimed_at = t; q.coop_by = me; }
+    else if (a === 'unclaim' && st === 'claimed') { q.status = 'open'; q.claimed_at = ''; q.coop_by = ''; }
+    else if (a === 'pass' && st === 'claimed' && by && by !== me) {
+      q.status = 'passed'; q.judged_at = t; q.auto_pass = 0;
+      q.early = q.due_at && q.due_kind !== 'none' && q.claimed_at && q.claimed_at <= q.due_at ? 1 : 0;
+      qsBump(q.from, q.hearts + q.early, 1); qsBump(q.to, q.hearts + q.early, 1);
+    }
+    else if (a === 'unpass' && st === 'passed' && by && by !== me) {
+      qsBump(q.from, -(q.hearts + (q.early ? 1 : 0)), -1); qsBump(q.to, -(q.hearts + (q.early ? 1 : 0)), -1);
+      q.status = 'claimed'; q.judged_at = ''; q.early = 0;
+    }
+    else if (a === 'decline' && q.to === me && (st === 'open' || st === 'accepted')) { q.status = 'declined'; q.decline_line = String(data.line || '').slice(0, 80); q.judged_at = t; }
+    else if (a === 'cancel' && q.from === me && ['passed', 'notdone', 'missed', 'declined', 'cancelled'].indexOf(st) < 0) { q.status = 'cancelled'; q.judged_at = t; }
+    else if (a === 'again' && q.from === me && (st === 'notdone' || st === 'missed') && !qsAgainDone(q) && qsDueAtOf(data.due_kind, data.day, data.time)) {
+      var cq = qsNewLocal({ title: q.title, note: q.note, emoji: q.emoji, group: q.group, hearts: q.hearts, reward: '', has_reward: false, place: JSON.parse(JSON.stringify(q.place || {})), due_kind: data.due_kind, due_at: qsDueAtOf(data.due_kind, data.day, data.time), again_of: q.id, coop: true, coop_by: '' });
+      d.quests.unshift(cq); qsSave(); return { id: cq.id };
+    }
+    else if (a === 'seen' && q.to === me) q.seen_new = 1;
+    else done = false;
+    if (done) { q.updated_at = t; qsSave(); }
+    return done ? true : null;
+  }
   if (q.to === me) {
     if (a === 'accept' && st === 'open') q.status = 'accepted';
     else if (a === 'counter' && (st === 'open' || st === 'accepted')) {
       var c = { hearts: null, due_kind: '', due_at: '', reward_ask: data.reward_ask === true, line: String(data.line || '').slice(0, 80) };
       if (data.hearts) c.hearts = Math.max(1, Math.min(3, parseInt(data.hearts, 10) || 1));
-      if (data.due_kind) { c.due_kind = data.due_kind; c.due_at = qsDueAtOf(data.due_kind, data.day); }
+      if (data.due_kind) { c.due_kind = data.due_kind; c.due_at = qsDueAtOf(data.due_kind, data.day, data.time); }
       q.counter = c; q.status = 'countered';
     }
     else if (a === 'decline' && openish) { q.status = 'declined'; q.decline_line = String(data.line || '').slice(0, 80); q.judged_at = t; q.counter = null; }
@@ -9403,8 +9563,8 @@ function qsGuess(id, a, data) {   // changes QS.d the way the server will; retur
     }
     else if (a === 'notdone' && st === 'claimed') { q.status = 'notdone'; q.judged_at = t; }
     else if (a === 'cancel' && ['passed', 'notdone', 'missed', 'declined', 'cancelled'].indexOf(st) < 0) { q.status = 'cancelled'; q.judged_at = t; }
-    else if (a === 'again' && (st === 'notdone' || st === 'missed') && !qsAgainDone(q) && qsDueAtOf(data.due_kind, data.day)) {
-      var nq = qsNewLocal({ title: q.title, note: q.note, emoji: q.emoji, group: q.group, hearts: q.hearts, reward: q.reward, has_reward: !!q.reward, place: JSON.parse(JSON.stringify(q.place || {})), due_kind: data.due_kind, due_at: qsDueAtOf(data.due_kind, data.day), again_of: q.id });
+    else if (a === 'again' && (st === 'notdone' || st === 'missed') && !qsAgainDone(q) && qsDueAtOf(data.due_kind, data.day, data.time)) {
+      var nq = qsNewLocal({ title: q.title, note: q.note, emoji: q.emoji, group: q.group, hearts: q.hearts, reward: q.reward, has_reward: !!q.reward, place: JSON.parse(JSON.stringify(q.place || {})), due_kind: data.due_kind, due_at: qsDueAtOf(data.due_kind, data.day, data.time), again_of: q.id });
       d.quests.unshift(nq); qsSave(); return { id: nq.id };
     }
     else if (a === 'paid' && st === 'passed' && q.reward && (q.reward_state === 'claimed' || q.reward_state === '')) { q.reward_state = 'paid'; qsRwMove(q, 'cashed'); }
@@ -9416,9 +9576,12 @@ function qsGuess(id, a, data) {   // changes QS.d the way the server will; retur
 }
 function qsHomeScores(id, a) {   // the Home card's two scores follow a pass (the quest is read from the tab's copy)
   var b = H && H.quests, q = QS.d && qsQuestById(id); if (!b || !b.scores || !q) return;
-  var tot = q.hearts + (q.early ? 1 : 0), s = q.to === QS.d.me ? b.scores.me : b.scores.partner; if (!s) return;
-  if (a === 'pass' && q.status === 'passed') s.hearts = (s.hearts || 0) + tot; else if (a === 'unpass') s.hearts = Math.max(0, (s.hearts || 0) - tot);
-  var sc = QS.d.scores && QS.d.scores[q.to]; if (sc && sc.rank) s.rank = sc.rank; s.hearts = sc ? sc.hearts : s.hearts;
+  var tot = q.hearts + (q.early ? 1 : 0);
+  (q.coop ? [q.from, q.to] : [q.to]).forEach(function (nm) {   // v27.39: a passed co-op mission scores for both
+    var s = nm === QS.d.me ? b.scores.me : b.scores.partner; if (!s) return;
+    if (a === 'pass' && q.status === 'passed') s.hearts = (s.hearts || 0) + tot; else if (a === 'unpass') s.hearts = Math.max(0, (s.hearts || 0) - tot);
+    var sc = QS.d.scores && QS.d.scores[nm]; if (sc && sc.rank) s.rank = sc.rank; s.hearts = sc ? sc.hearts : s.hearts;
+  });
 }
 function qsRefusal(e) {   // one plain line, naming the partner from the household
   var pt = (QS.d && QS.d.partner) || qsPartner() || 'your partner';
@@ -9444,7 +9607,7 @@ function qsRun(id, a, data, el, done) {
   if (g && QS.built) qsAfter();
   if (a === 'pass') {
     toastUndo('Passed', function () { qsRun(id, 'unpass', {}); }, 'Undo'); clearTimeout(toastT); toastT = setTimeout(function () { $('toast').className = ''; toastFn = null; }, 10000);   // ten seconds to change your mind
-  } else if (a === 'claim') toast('Done. Waiting for a pass');
+  } else if (a === 'claim') { var cq0 = qsQuestById(id); toast(cq0 && cq0.coop ? 'Ticked. Waiting for ' + QS.d.partner + ' to confirm' : 'Done. Waiting for a pass'); }
   if (typeof done === 'function') done(g && g.id ? { ok: true, id: g.id } : { ok: true });
   if (cur === 'house' && typeof renderReminders === 'function') renderReminders();
   if (drop) return;
@@ -9469,7 +9632,7 @@ function qsDark(s) { s.el.classList.add('qsh'); return s; }
 function qsChipsH(g, opts, cur) { return '<div class="qs-chips">' + opts.map(function (o) { return '<button class="qs-chip' + (String(cur) === String(o[0]) ? ' on' : '') + '" data-act="qsc" data-g="' + g + '" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>'; }
 function qsPick(body, g) { var e = body.querySelector('.qs-chip.on[data-g="' + g + '"]'); return e ? e.getAttribute('data-v') : ''; }
 function qsSheetActs(s, extra) {
-  var acts = { qsc: function (el) { var g = el.getAttribute('data-g'); if (g === 'm') el.classList.toggle('on'); else { [].forEach.call(s.body.querySelectorAll('.qs-chip[data-g="' + g + '"]'), function (x) { x.classList.remove('on'); }); el.classList.add('on'); } var dd = s.body.querySelector('[name="day"]'); if (dd) dd.style.display = qsPick(s.body, 'd') === 'day' ? 'block' : 'none'; } };
+  var acts = { qsc: function (el) { var g = el.getAttribute('data-g'); if (g === 'm') el.classList.toggle('on'); else { [].forEach.call(s.body.querySelectorAll('.qs-chip[data-g="' + g + '"]'), function (x) { x.classList.remove('on'); }); el.classList.add('on'); } var dd = s.body.querySelector('.qs-dt'); if (dd) { var pk = qsPick(s.body, 'd'); dd.style.display = pk === 'day' || pk === 'time' ? 'flex' : 'none'; var tt = dd.querySelector('[name="time"]'); if (tt) tt.style.display = pk === 'time' ? 'block' : 'none'; } } };
   Object.keys(extra).forEach(function (k) { acts[k] = extra[k]; });
   bindActs(s.body, acts);
 }
@@ -9477,14 +9640,18 @@ function qsCounterSheet(q) {
   var d = QS.d, today = String(d.now || '').slice(0, 10), pt = esc(q.from);
   var s = qsDark(openSheet('Counter-offer', '<p class="qs-sp">Offer ' + pt + ' something different. ' + esc(qsCap(qsSubj() === d.partner ? d.partner : qsSubj())) + ' can say deal or no deal.</p>' +
     '<div class="lb">HEARTS</div>' + qsChipsH('h', [['0', 'Keep ' + qsHearts(q.hearts)], ['1', '♥'], ['2', '♥♥'], ['3', '♥♥♥']], '0') +
-    '<div class="lb">BY WHEN</div>' + qsChipsH('d', [['', 'Keep it'], ['tonight', 'Tonight'], ['tomorrow', 'Tomorrow'], ['day', 'Pick a day']], '') + '<input type="date" name="day" min="' + esc(today) + '" style="display:none">' +
+    '<div class="lb">BY WHEN</div>' + qsChipsH('d', [['', 'Keep it'], ['tonight', 'Tonight'], ['tomorrow', 'Tomorrow'], ['day', 'Pick a day'], ['time', 'Pick a time']], '') + '<div class="qs-dt" style="display:none"><input type="date" name="day" min="' + esc(today) + '" value="' + esc(today) + '"><input type="time" name="time" style="display:none"></div>' +
     (q.has_reward ? '<div class="lb">REWARD</div><div class="qs-chips"><button class="qs-chip" data-act="qsc" data-g="m" data-v="1">🎁 Make the mystery better</button></div>' : '') +
     '<div class="lb">SAY SOMETHING</div><input type="text" name="line" maxlength="80" placeholder="A line to go with it" autocomplete="off">' +
     '<button class="qs-send" data-act="qssend">SEND COUNTER-OFFER</button>'));
   qsSheetActs(s, { qssend: function (el) {
     var h = +qsPick(s.body, 'h') || 0, dk = qsPick(s.body, 'd'), day = String(val(s.body, 'day') || ''), line = String(val(s.body, 'line') || '').trim(), ra = !!s.body.querySelector('.qs-chip.on[data-g="m"]'), data = {};
     if (h && h !== q.hearts) data.hearts = h;
-    if (dk) { if (dk === 'day' && !day) { toast('Pick a day', 'err'); return; } data.due_kind = dk; if (dk === 'day') data.day = day; }
+    if (dk) {
+      if ((dk === 'day' || dk === 'time') && !day) { toast('Pick a day', 'err'); return; }
+      if (dk === 'time') { var tm = String(val(s.body, 'time') || ''); if (!tm) { toast('Pick a time', 'err'); return; } if (qsTimeGone(day, tm)) { toast('Pick a time that has not gone', 'err'); return; } data.time = tm; }
+      data.due_kind = dk; if (dk === 'day' || dk === 'time') data.day = day;
+    }
     if (ra) data.reward_ask = true;
     if (line) data.line = line;
     if (!Object.keys(data).length) { toast('Change something or say a line first', 'err'); return; }
@@ -9500,10 +9667,12 @@ function qsDeclineSheet(q) {
 }
 function qsAgainSheet(q) {
   var today = String(QS.d.now || '').slice(0, 10);
-  var s = qsDark(openSheet('Send it again', '<p class="qs-sp">The same quest goes back to ' + esc(q.to) + ' with a new day.</p>' + qsChipsH('d', [['tonight', 'Tonight'], ['tomorrow', 'Tomorrow'], ['day', 'Pick a day']], 'tomorrow') + '<input type="date" name="day" min="' + esc(today) + '" style="display:none">' + '<button class="qs-send" data-act="qsag">SEND IT AGAIN</button>'));
+  var s = qsDark(openSheet('Send it again', '<p class="qs-sp">The same ' + (q.coop ? 'mission' : 'quest') + ' goes back to ' + esc(q.coop ? QS.d.partner : q.to) + ' with a new day.</p>' + qsChipsH('d', [['tonight', 'Tonight'], ['tomorrow', 'Tomorrow'], ['day', 'Pick a day'], ['time', 'Pick a time']], 'tomorrow') + '<div class="qs-dt" style="display:none"><input type="date" name="day" min="' + esc(today) + '" value="' + esc(today) + '"><input type="time" name="time" style="display:none"></div>' + '<button class="qs-send" data-act="qsag">SEND IT AGAIN</button>'));
   qsSheetActs(s, { qsag: function (el) {
-    var dk = qsPick(s.body, 'd') || 'tomorrow', day = String(val(s.body, 'day') || ''); if (dk === 'day' && !day) { toast('Pick a day', 'err'); return; }
-    qsRun(q.id, 'again', { due_kind: dk, day: dk === 'day' ? day : '' }, el, function (r) { s.close(); QS.mode = 'set'; QS.sel = -1; qsRender(); toast('Sent again'); if (r && r.id) { var i = QS.order.map(function (x) { return x.id; }).indexOf(r.id); if (i >= 0) qsSelect(i); } });
+    var dk = qsPick(s.body, 'd') || 'tomorrow', day = String(val(s.body, 'day') || ''), tm = String(val(s.body, 'time') || ''); if ((dk === 'day' || dk === 'time') && !day) { toast('Pick a day', 'err'); return; }
+    if (dk === 'time') { if (!tm) { toast('Pick a time', 'err'); return; } if (qsTimeGone(day, tm)) { toast('Pick a time that has not gone', 'err'); return; } }
+    var ad = { due_kind: dk, day: dk === 'day' || dk === 'time' ? day : '' }; if (dk === 'time') ad.time = tm;
+    qsRun(q.id, 'again', ad, el, function (r) { s.close(); QS.mode = 'set'; QS.sel = -1; qsRender(); toast('Sent again'); if (r && r.id) { var i = QS.order.map(function (x) { return x.id; }).indexOf(r.id); if (i >= 0) qsSelect(i); } });
   } });
 }
 function qsDealSheet(q) {
@@ -9514,17 +9683,21 @@ function qsDealSheet(q) {
 function qsMomClear() { QS_MOM_T.forEach(clearTimeout); QS_MOM_T = []; }
 function qsMomentsCheck() {
   if (QS_MOM || !QS.d || QN || cur !== 'quests' || !QS.built) return;
-  var me = QS.d.me, q = QS.d.quests.filter(function (x) { return x.to === me && !x.seen_result && !QS.shown[x.id] && (x.status === 'passed' || x.status === 'notdone' || x.status === 'missed'); })[0];
+  var me = QS.d.me, q = QS.d.quests.filter(function (x) {
+    if (QS.shown[x.id]) return false;
+    if (x.coop) return x.status === 'passed' && !qsCoopSeen(x.id);   // v27.39: both players, seen mark kept on the phone
+    return x.to === me && !x.seen_result && (x.status === 'passed' || x.status === 'notdone' || x.status === 'missed');
+  })[0];
   if (q) qsMoment(q);
 }
 function qsMoment(q) {
   QS.shown[q.id] = 1; QS_MOM = q.id; qsMomClear();
   var win = q.status === 'passed', total = q.hearts + (q.early ? 1 : 0), box = $('qs-mom'), rk = QS.d.scores[QS.d.me].rank, ru = win ? q.rankup : null;
-  var h = '<div class="band"><div class="k">' + (win ? 'QUEST COMPLETE' : 'QUEST FAILED') + '</div></div><div class="mid"><div class="nm"><i>' + esc(q.emoji || '') + '</i> ' + esc(q.title) + '</div>';
+  var h = '<div class="band">' + qsPalms() + '<div class="k">' + (win ? 'QUEST COMPLETE' : 'QUEST FAILED') + '</div></div><div class="mid"><div class="nm"><i>' + esc(q.emoji || '') + '</i> ' + esc(q.title) + '</div>';
   if (win) {
     h += '<div class="hs"><span class="cnt" id="qm-cnt">♥ 0</span><span class="early" id="qm-early">EARLY +♥</span></div>';
     if (q.reward) h += '<div class="rwb" id="qm-rw"><span class="h">🎁 MYSTERY REWARD</span><b id="qm-rwt">' + esc(q.reward) + '</b></div>';
-    if (ru) h += '<div class="rk" id="qm-rk"><div class="bg">' + (ru.stars ? '★' + ru.stars : ru.n) + '</div><div><div class="up">RANK UP</div><div class="rn">' + esc(ru.stars ? 'Legend ★' + ru.stars : ru.name) + '</div><div class="nx">' + (rk && rk.next ? 'Next: ' + esc(rk.next.name) + ' at ' + rk.next.at + ' ♥' : '') + '</div></div></div>';
+    if (ru) h += '<div class="rk" id="qm-rk">' + qsPalms() + '<div class="bg">' + (ru.stars ? '★' + ru.stars : ru.n) + '</div><div><div class="up">RANK UP</div><div class="rn">' + esc(ru.stars ? 'Legend ★' + ru.stars : ru.name) + '</div><div class="nx">' + (rk && rk.next ? 'Next: ' + esc(rk.next.name) + ' at ' + rk.next.at + ' ♥' : '') + '</div></div></div>';
   } else h += '<div class="nh">No hearts lost</div><div class="nh2">' + (q.status === 'missed' ? 'Time ran out this time.' : 'Not this time.') + '</div>';
   h += '<button class="go" id="qm-go" data-act="qsmomgo">CONTINUE</button></div>';
   box.className = 'qs-mom on ' + (win ? 'win' : 'bad'); box.innerHTML = h;
@@ -9548,6 +9721,8 @@ function qsMoment(q) {
 function qsMomGo() {
   var id = QS_MOM, box = $('qs-mom'); qsMomClear(); QS_MOM = null; box.className = 'qs-mom'; box.innerHTML = '';
   if (!id) return;
+  var cq = qsQuestById(id);
+  if (cq && cq.coop) { qsCoopSeenSet(id); qsMomentsCheck(); return; }
   call('questAct', id, 'seenresult', {}).then(function (r) { qsTake(r); if (QS.built) qsRender(); if (H) loadHome(true); qsMomentsCheck(); }, function () { qsMomentsCheck(); });
 }
 /* ---- seen: the doer opened the tab, so the new quests are no longer new ---- */
@@ -9561,16 +9736,27 @@ function qsMarkSeen() {
 /* ---- the scoreboard ---- */
 function qsRankName(rk) { return rk.name === 'Legend' || rk.stars ? 'Legend ★' + rk.stars : rk.name; }
 function qsBar(hearts, rk) { var span = rk.next ? Math.max(1, rk.next.at - rk.at) : 1, pc = rk.next ? Math.max(4, Math.min(100, Math.round((hearts - rk.at) / span * 100))) : 100; return '<div class="bar"><i style="width:' + pc + '%"></i></div><div class="to">' + (rk.next ? rk.to_next + ' ♥ to ' + esc(rk.next.stars ? 'Legend ★' + rk.next.stars : rk.next.name) : 'Top of the ladder') + '</div>'; }
+function qsTrDate(at) { var d = new Date(String(at).slice(0, 10) + 'T12:00:00'); return d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()]; }
+function qsTrophiesHtml(a, b, pt) {   // v27.39: earned ones lit with the day, the next two dim with "3 to go"
+  var tr = a.trophies || [], nx = (a.next_trophies || []).slice(0, 2), h = '<div class="lb">TROPHIES' + (tr.length ? ' · ' + tr.length : '') + '</div><div class="trs">';
+  tr.slice().reverse().forEach(function (t) { h += '<div class="tr"><b>🏆 ' + esc(t.name) + '</b><small>' + esc(qsTrDate(t.at)) + '</small></div>'; });
+  nx.forEach(function (t) { var left = Math.max(1, (t.need || 0) - (t.have || 0)); h += '<div class="tr dim"><b>' + esc(t.name) + '</b><small>' + left + ' to go</small></div>'; });
+  if (!tr.length && !nx.length) h += '<div class="none">Finish quests to win trophies.</div>';
+  h += '</div>';
+  var pt2 = (b && b.trophies) || [];
+  if (pt2.length) { h += '<div class="lb">' + esc(String(pt).toUpperCase()) + '’S TROPHIES · ' + pt2.length + '</div><div class="trs">'; pt2.slice().reverse().forEach(function (t) { h += '<div class="tr"><b>🏆 ' + esc(t.name) + '</b><small>' + esc(qsTrDate(t.at)) + '</small></div>'; }); h += '</div>'; }
+  return h;
+}
 function qsScoreHtml() {
   var d = QS.d, me = d.me, pt = d.partner, a = d.scores[me], b = d.scores[pt], mx = Math.max(a.rank.n, b.rank.n), cp = d.couple;
-  function pl(name, s, tag) { return '<div class="sbp"><div class="t"><b>' + esc(name) + '</b>' + (tag ? '<span class="tg">' + tag + '</span>' : '') + '<em>' + esc(qsRankName(s.rank)) + '</em></div><div class="hh">♥ ' + s.hearts + '</div>' + qsBar(s.hearts, s.rank) + '<div class="cn"><span>Passed <b>' + s.passed + '</b></span><span>Declined <b>' + s.declined + '</b></span><span>Failed <b>' + s.failed + '</b></span></div></div>'; }
+  function pl(name, s, tag) { return '<div class="sbp"><div class="t"><b>' + esc(name) + '</b>' + (tag ? '<span class="tg">' + tag + '</span>' : '') + '<em>' + esc(qsRankName(s.rank)) + '</em></div><div class="hh">♥ ' + s.hearts + '</div>' + qsBar(s.hearts, s.rank) + '<div class="cn"><span>Passed <b>' + s.passed + '</b></span><span>Declined <b>' + s.declined + '</b></span><span>Failed <b>' + s.failed + '</b></span></div><div class="cn st"><span>' + qsFlame(s, 1) + ' Streak <b>' + (s.streak || 0) + '</b></span><span>Best <b>' + (s.best_streak || 0) + '</b></span></div></div>'; }
   var lad = d.ladder.map(function (r) {
     var reached = r.n <= mx, far = r.n > mx + 3, who = (a.rank.n === r.n ? '<i>YOU</i>' : '') + (b.rank.n === r.n ? '<i>' + esc(String(pt).charAt(0).toUpperCase()) + '</i>' : '');
     return '<div class="lr' + (reached ? ' on' : '') + (far ? ' far' : '') + '"><span class="n">' + r.n + '</span><span class="nm">' + (far ? '???' : esc(r.name)) + '</span>' + who + (far ? '' : '<span class="at">' + r.at + ' ♥</span>') + '</div>';
   }).join('');
   return '<div class="sun"></div><div class="pad"><button class="x" data-act="qsscoreclose">CLOSE</button><h1>SCOREBOARD</h1>' + pl(me, a, 'YOU') + pl(pt, b, '') +
     '<div class="sbp cp"><div class="t"><b>COUPLE RANK</b><em>' + esc(cp.rank.stars ? cp.rank.name + ' ★' + cp.rank.stars : cp.rank.name) + '</em></div><div class="hh">♥ ' + cp.hearts + '</div>' + qsBar(cp.hearts, cp.rank) + '</div>' +
-    '<button class="qs-mapbtn" data-act="qsrewards">🎁 REWARDS ›</button><div class="lb">THE LADDER</div><div class="lad">' + lad + '</div></div>';
+    '<button class="qs-mapbtn" data-act="qsrewards">🎁 REWARDS ›</button>' + qsTrophiesHtml(a, b, pt) + '<div class="lb">THE LADDER</div><div class="lad">' + lad + '</div></div>';
 }
 function qsScoreOpen() { if (!QS.d) return; var b = $('qs-sb'); b.innerHTML = qsScoreHtml(); b.classList.add('on'); b.scrollTop = 0; }
 function qsRewardsHtml() {
@@ -9619,12 +9805,15 @@ function qsHomeHtml(b) {
   var pt = b.partner, h = '', yc = b.yourcall || [], tu = b.timesup || [], fr = b.fresh || [], nw = b.news || [], rwc = b.rewards_to_claim || 0;
   if (!yc.length && !tu.length && !fr.length && !nw.length && !rwc) return '';
   function em(x) { return '<i>' + esc(x.emoji || '') + '</i>'; }
-  yc.forEach(function (q) { h += '<div class="qh-row"><div class="t"><span class="qh-tg">YOUR CALL</span><b>' + em(q) + esc(q.title) + '</b><small>' + esc(pt) + ' says it is done · ' + qsHearts(q.hearts) + '</small></div><div class="bt"><button class="p" data-act="qhpass" data-id="' + esc(q.id) + '">PASS</button><button data-act="qhnot" data-id="' + esc(q.id) + '">NOT DONE</button></div></div>'; });
+  yc.forEach(function (q) {
+    if (q.coop) { h += '<div class="qh-row co"><div class="t"><span class="qh-tg co">CO-OP</span> <span class="qh-tg">YOUR CALL</span><b>' + em(q) + esc(q.title) + '</b><small>' + esc(pt) + ' says you did it · ' + qsHearts(q.hearts) + ' for you both</small></div><div class="bt"><button class="p" data-act="qhpass" data-id="' + esc(q.id) + '">CONFIRM</button><button data-act="qhunclaim" data-id="' + esc(q.id) + '">NOT YET</button></div></div>'; return; }
+    h += '<div class="qh-row"><div class="t"><span class="qh-tg">YOUR CALL</span><b>' + em(q) + esc(q.title) + '</b><small>' + esc(pt) + ' says it is done · ' + qsHearts(q.hearts) + '</small></div><div class="bt"><button class="p" data-act="qhpass" data-id="' + esc(q.id) + '">PASS</button><button data-act="qhnot" data-id="' + esc(q.id) + '">NOT DONE</button></div></div>';
+  });
   tu.forEach(function (q) { h += '<div class="qh-row tu"><div class="t"><span class="qh-tg">TIME’S UP</span><b>' + em(q) + esc(q.title) + '</b><small>Was due ' + esc(qsDayWord(q.due_at)) + ' · ' + qsHearts(q.hearts) + '</small></div><div class="bt"><button class="p" data-act="qhdid" data-id="' + esc(q.id) + '">I DID IT</button><button data-act="qhmiss" data-id="' + esc(q.id) + '">I MISSED IT</button></div></div>'; });
   if (fr.length) h += '<div class="qh-new"><b>' + fr.length + ' NEW QUEST' + (fr.length > 1 ? 'S' : '') + '</b> · ' + esc(pt) + ' has jobs for you<div class="ls">' + fr.slice(0, 2).map(function (q) { return '<span>' + em(q) + esc(q.title) + ' <u>' + qsHearts(q.hearts) + '</u></span>'; }).join('') + '</div></div>';
-  nw.forEach(function (n) { h += '<div class="qh-news">' + (n.kind === 'rankup' ? '⬆ ' : n.kind === 'declined' ? '✕ ' : '♥ ') + esc(n.text) + '</div>'; });
+  nw.forEach(function (n) { h += '<div class="qh-news">' + (n.kind === 'rankup' ? '⬆ ' : n.kind === 'declined' ? '✕ ' : n.kind === 'coop' ? '💜 ' : '♥ ') + esc(n.text) + '</div>'; });
   var sc = b.scores || {}, me = sc.me || { hearts: 0, rank: { name: '' } }, ot = sc.partner || { hearts: 0, rank: { name: '' } };
-  h += '<div class="qh-sc"><span><em>YOU</em> ♥ ' + me.hearts + ' <small>' + esc(qsRankName(me.rank || { name: '' })) + '</small></span><span><em>' + esc(String(pt).toUpperCase()) + '</em> ♥ ' + ot.hearts + ' <small>' + esc(qsRankName(ot.rank || { name: '' })) + '</small></span></div>';
+  h += '<div class="qh-sc"><span><em>YOU</em> ♥ ' + me.hearts + qsFlame(me, 1) + ' <small>' + esc(qsRankName(me.rank || { name: '' })) + '</small></span><span><em>' + esc(String(pt).toUpperCase()) + '</em> ♥ ' + ot.hearts + qsFlame(ot, 1) + ' <small>' + esc(qsRankName(ot.rank || { name: '' })) + '</small></span></div>';
   if (rwc) h += '<button class="qh-rw" data-act="qhrw">🎁 ' + rwc + ' reward' + (rwc > 1 ? 's' : '') + ' to claim</button>';
   return '<article class="card qh" data-act="qhopen"><div class="qh-h"><span>SIDE QUESTS</span><i>›</i></div>' + h + '</article>';
 }
@@ -9655,6 +9844,7 @@ HOME_ACTS.qhopen = function () { go('quests'); };
 HOME_ACTS.qhrw = function () { QS.wantRw = true; go('quests'); };
 HOME_ACTS.qhpass = function (el) { qhRun(el, 'pass'); };
 HOME_ACTS.qhnot = function (el) { qhRun(el, 'notdone'); };
+HOME_ACTS.qhunclaim = function (el) { qhRun(el, 'unclaim'); };
 HOME_ACTS.qhdid = function (el) { qhRun(el, 'claim'); };
 HOME_ACTS.qhmiss = function (el) { qhRun(el, 'missed'); };
 bindActs($('scr-house'), { qsremtick: function (el) { qhRun(el, 'claim'); }, qhopen: function () { go('quests'); } });
