@@ -570,6 +570,10 @@ button.item:disabled{opacity:.4}
 .pa-state svg{flex:none;color:var(--muted)}
 .pa-state.on svg{color:var(--green,#2e9d5b)}
 .pa-sw{padding:10px 0}
+.pa-grp{margin-bottom:10px}
+.pa-gh{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.pa-gh svg{flex:none}
+.pa-none{margin:6px 2px 0}
 .pa-last{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:var(--muted)}
 .pa-last.bad{color:var(--soft-red)}
 .prefrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--hair)}
@@ -3351,7 +3355,7 @@ function ribbonsSync(el) {   // puts the underline under the chosen tab (call af
   var on = r.querySelector('[aria-selected="true"]'), bar = r.querySelector('.rb-bar'); if (!on || !bar) return;
   bar.style.transform = 'translateX(' + Math.round(on.offsetLeft + (on.offsetWidth - 22) / 2) + 'px)';
 }
-var VERSION = 'House Crest v27.34 · GTA look';
+var VERSION = 'House Crest v27.37 · Quick quests and alerts';
 var SCH = null, SCH_HID = [];   // phase 23: the schools list and the hidden school dates (from getSettings), for Settings and the event sheet
 var PW = '';
 var PROFILE = '';
@@ -3414,7 +3418,7 @@ function paLoad() {   // this person's alerts, with whether this very phone is o
   var who = PROFILE;
   return paDev.current().then(function (sub) { return call('getPhoneAlerts', sub ? sub.endpoint : ''); }).then(function (r) {
     if (who !== PROFILE) throw new Error('Changed person');
-    PA = { who: who, key: String(r.key || ''), phones: +r.phones || 0, here: !!r.here, prefs: r.prefs || {}, last: r.last || null, ready: r.ready !== false };
+    PA = { who: who, key: String(r.key || ''), phones: +r.phones || 0, here: !!r.here, prefs: r.prefs || {}, last: r.last || null, ready: r.ready !== false, kinds: Array.isArray(r.kinds) ? r.kinds : null };   // v27.37: kinds = every alert this person can get, by tab (an older server sends none)
     return PA;
   });
 }
@@ -3501,13 +3505,38 @@ function paSection(s) {   // Settings > Notifications for every family (v27.30: 
     var pr = st.prefs, any = st.phones > 0;
     b.innerHTML = '<div class="card"><p class="sm muted" style="margin:0">Get your reminders as alerts on your phone. Only you get yours.</p></div>' +
       '<div class="sech" style="margin-top:6px">This phone</div>' + phoneCard() +
-      '<div class="sech">Choose what you get</div><div class="card"' + (any ? '' : ' style="opacity:.55"') + '>' +
-      '<label class="sw pa-sw"><input type="checkbox" data-chg="pasw" data-k="sent"' + (pr.sent !== false ? ' checked' : '') + (any ? '' : ' disabled') + '><span class="tg"></span><span class="grow">Someone sent you a message<span class="xs muted" style="display:block">When someone ticks Also message someone on an event or reminder and picks you</span></span></label>' +
-      '<div class="xs muted" style="margin-top:8px">Reminders: each reminder has its own Alert my phone switch, off until you switch it on.</div>' +
-      '<hr class="sep"><div class="sp-b"><b>Quiet hours</b><div class="xs muted">Anything in this window waits and is sent when it ends.</div></div>' +
+      '<div class="sech">Choose what you get</div>' + kindCards(any) +
+      '<div class="card"' + (any ? '' : ' style="opacity:.55"') + '><div class="sp-b"><b>Quiet hours</b><div class="xs muted">Anything in this window waits and is sent when it ends.</div></div>' +
       '<div class="grid2"><div class="fld" style="margin:0"><label class="f">From</label><input name="pa_from" type="time" value="' + esc(pr.quiet_from || '22:30') + '" data-chg="paq"' + (any ? '' : ' disabled') + '></div>' +
       '<div class="fld" style="margin:0"><label class="f">To</label><input name="pa_to" type="time" value="' + esc(pr.quiet_to || '07:00') + '" data-chg="paq"' + (any ? '' : ' disabled') + '></div></div>' +
-      (any ? lastLine(st.last) : '') + '</div>';
+      (any ? lastLine(st.last) : '') + '</div>' + noAlertsLine();
+  }
+  function kindRow(k, any) {
+    return '<label class="sw pa-sw"><input type="checkbox" data-chg="pasw" data-k="' + esc(k.id) + '"' + (k.on !== false ? ' checked' : '') + (any ? '' : ' disabled') + '><span class="tg"></span><span class="grow">' + esc(k.label) + (k.help ? '<span class="xs muted" style="display:block">' + esc(k.help) + '</span>' : '') + '</span></label>';
+  }
+  function tabOrder() {   // the bar's own order; a tab that is not on the bar follows in the table's order
+    var o = [].map.call(document.querySelectorAll('.tabs-in button[data-tab]'), function (x) { return x.getAttribute('data-tab'); });
+    SECTIONS.forEach(function (x) { if (o.indexOf(x[0]) < 0) o.push(x[0]); });
+    return o;
+  }
+  function sectionOf(id) { var f = null; SECTIONS.forEach(function (x) { if (x[0] === id) f = x; }); return f; }
+  function kindCards(any) {
+    var list = st.kinds;
+    if (!list || !list.length) list = [{ id: 'sent', tab: 'house', label: 'Someone sent you a message', help: 'When someone ticks Also message someone on an event or reminder and picks you', on: st.prefs.sent !== false }];   // an older server: today's one switch
+    var tabs = [], by = {}, ord = tabOrder();
+    list.forEach(function (k) { if (!by[k.tab]) { by[k.tab] = []; tabs.push(k.tab); } by[k.tab].push(k); });
+    tabs.sort(function (a, c) { var x = ord.indexOf(a), y = ord.indexOf(c); return (x < 0 ? 999 : x) - (y < 0 ? 999 : y); });
+    return tabs.map(function (t) {
+      var sec = sectionOf(t), nm = sec ? sec[1] : t;
+      return '<div class="card pa-grp" data-tab="' + esc(t) + '"' + (any ? '' : ' style="opacity:.55"') + '><div class="pa-gh">' + (sec ? ico(sec[2], 18) : '') + '<b>' + esc(nm) + '</b></div>' +
+        by[t].map(function (k) { return kindRow(k, any); }).join('') +
+        (t === 'house' ? '<div class="xs muted" style="margin-top:8px">Each reminder has its own Alert my phone switch, off until you switch it on.</div>' : '') + '</div>';
+    }).join('');
+  }
+  function noAlertsLine() {
+    var has = {}; (st.kinds || [{ tab: 'house' }]).forEach(function (k) { has[k.tab] = 1; });
+    var names = tabOrder().filter(function (t) { return t !== 'home' && !has[t] && TABS.indexOf(t) >= 0 && tabCan(t); }).map(function (t) { var sec = sectionOf(t); return sec ? sec[1] : ''; }).filter(Boolean);
+    return names.length ? '<div class="xs muted pa-none">No alerts yet from: ' + esc(names.join(', ')) + '</div>' : '';
   }
   function load() {
     var my = ++seq; st = null; draw();
@@ -3516,9 +3545,17 @@ function paSection(s) {   // Settings > Notifications for every family (v27.30: 
   }
   function savePrefs(patch) {
     if (!st || st.err) return;
-    var was = Object.assign({}, st.prefs); Object.assign(st.prefs, patch); draw();
-    call('savePhoneAlerts', patch).then(function (r) { if (st && !s.closed && r && r.prefs) { st.prefs = r.prefs; if (PA) PA.prefs = r.prefs; draw(); } },
-      function (e) { if (st) { st.prefs = was; draw(); } toast(e.message, 'err'); });
+    var was = Object.assign({}, st.prefs), wasK = st.kinds ? JSON.parse(JSON.stringify(st.kinds)) : null; Object.assign(st.prefs, patch); draw();
+    call('savePhoneAlerts', patch).then(function (r) { if (st && !s.closed && r && r.prefs) { st.prefs = r.prefs; if (Array.isArray(r.kinds)) st.kinds = r.kinds; if (PA) { PA.prefs = r.prefs; if (Array.isArray(r.kinds)) PA.kinds = r.kinds; } draw(); } },
+      function (e) { if (st) { st.prefs = was; st.kinds = wasK; draw(); } toast(e.message, 'err'); });
+  }
+  function saveKind(id, on) {   // v27.37: one alert switch; flips at once, saves in the background
+    if (!st || st.err) return;
+    if (id === 'sent' || !st.kinds) { (st.kinds || []).forEach(function (k) { if (k.id === id) k.on = on; }); savePrefs({ sent: on }); return; }
+    var wasK = JSON.parse(JSON.stringify(st.kinds)), o = {}; o[id] = on;
+    st.kinds.forEach(function (k) { if (k.id === id) k.on = on; }); draw();
+    call('savePhoneAlerts', { kinds: o }).then(function (r) { if (st && !s.closed && r) { if (r.prefs) { st.prefs = r.prefs; if (PA) PA.prefs = r.prefs; } if (Array.isArray(r.kinds)) { st.kinds = r.kinds; if (PA) PA.kinds = r.kinds; } draw(); } },
+      function (e) { if (st) { st.kinds = wasK; draw(); } toast(e.message, 'err'); });
   }
   load();
   return {
@@ -3547,7 +3584,7 @@ function paSection(s) {   // Settings > Notifications for every family (v27.30: 
         catch (e) { toast(e.message, 'err'); }
       });
     },
-    pasw: function (el) { var p = {}; p[el.getAttribute('data-k')] = !!el.checked; savePrefs(p); },
+    pasw: function (el) { saveKind(el.getAttribute('data-k'), !!el.checked); },
     paq: function () {
       var a = String(val(s.body, 'pa_from') || ''), b = String(val(s.body, 'pa_to') || '');
       if (!/^\d{2}:\d{2}$/.test(a) || !/^\d{2}:\d{2}$/.test(b)) { toast('Pick both times', 'err'); draw(); return; }
@@ -4306,6 +4343,8 @@ function opLabel(fn, a) {
     case 'logTest': return 'Log a test';
     case 'tickPackItem': return (a[1] ? 'Tick' : 'Untick') + ' an item on a packing list';
     case 'tickTripCheck': return (a[1] ? 'Tick' : 'Untick') + ' a trip check';
+    case 'questAdd': return 'Send a side quest' + (a[0] && a[0].title ? ': ' + a[0].title : '');
+    case 'questAct': return 'Side quest: ' + String(a[1] || 'change');
     case 'pinkStart': return 'Pink: period start ' + (a[0] || '');
     case 'pinkEnd': return a[1] ? 'Pink: period end ' + a[1] : 'Pink: clear a period end';
     case 'pinkDeletePeriod': return 'Pink: remove a period';
@@ -8856,7 +8895,9 @@ function qsDueText(q) {
 }
 function qsCacheKey() { return 'qsState_' + PROFILE; }   // the saved copy is kept per person (it can hold a reward the other person must not see)
 function qsSave() { if (QS.d) lsSet(qsCacheKey(), JSON.stringify(QS.d)); }
-function qsTake(r) { if (r && r.ok && r.quests) { QS.d = r; qsSave(); return true; } return false; }
+function qsQPending() { return getQueue().some(function (e) { return e.fn === 'questAct' || e.fn === 'questAdd'; }); }   // v27.37: a quest change is still on its way, so an answer that predates it is never drawn
+function qsTake(r) { if (r && r.ok && r.quests && !qsQPending()) { QS.d = r; qsSave(); return true; } return false; }
+function qsSig(d) { try { return JSON.stringify([d.quests, d.scores, d.rewards, d.places && d.places.map(function (p) { return [p.name, p.uses]; })]); } catch (e) { return ''; } }   // what the screen shows; the server's answer redraws only when it differs from the phone's own guess
 /* ---- the libraries: loaded once, the first time the tab opens ---- */
 function qsLibs() {
   if (window.maplibregl) { QS.libs = 2; return Promise.resolve(); }
@@ -9142,10 +9183,17 @@ function qnSend() {
   var t = String(QN.title || '').trim(); if (!t) { toast('What do you want ' + QS.d.partner + ' to do?', 'err'); return; }
   if (QN.due === 'day' && !QN.day) { toast('Pick a day', 'err'); return; }
   var pl = QN.place, q = { title: t, note: QN.note, emoji: QN.emoji || qsEmoji(t), idea_group: QN.group, hearts: QN.hearts, reward: QN.reward, place: pl.home ? { name: 'Home', addr: '', lat: null, lng: null, home: true } : { name: pl.name, addr: pl.addr, lat: pl.lat, lng: pl.lng, home: false }, due_kind: QN.due, day: QN.due === 'day' ? QN.day : '' };
-  QN.busy = true; qnRender();
-  call('questAdd', q).then(function (r) {
-    if (qsTake(r)) { var who = QS.d.partner; QN = null; $('qs-new').classList.remove('on'); $('qs-new').innerHTML = ''; QS.mode = 'set'; QS.sel = -1; QS.fitted = false; qsRender(); toast('Quest sent to ' + who); }
-  }, function (e) { QN.busy = false; qnRender(); toast(e.message || 'That did not send', 'err'); });
+  // v27.37: the quest is on the phone at once (a temporary id), then goes out through the outbox; the server's answer swaps in the real one
+  var who = QS.d.partner, nq = qsNewLocal({ title: t, note: String(q.note || '').slice(0, 200), emoji: String(q.emoji || '').slice(0, 8) || '💗', group: String(q.idea_group || '').slice(0, 30), hearts: Math.max(1, Math.min(3, parseInt(q.hearts, 10) || 1)), reward: String(q.reward || '').slice(0, 60), has_reward: !!String(q.reward || '').trim(), place: q.place, due_kind: q.due_kind, due_at: qsDueAtOf(q.due_kind, q.day) });
+  QS.d.quests.unshift(nq);
+  if (!q.place.home) {
+    var pls = QS.d.places = QS.d.places || [], hit = pls.filter(function (p) { return p.name === q.place.name && Math.abs(p.lat - q.place.lat) < 0.0001 && Math.abs(p.lng - q.place.lng) < 0.0001; })[0];
+    if (hit) hit.uses = (hit.uses || 0) + 1; else pls.push({ id: tmpId(), name: q.place.name, addr: q.place.addr, lat: q.place.lat, lng: q.place.lng, uses: 1 });
+    pls.sort(function (a, b) { return (b.uses || 0) - (a.uses || 0); });
+  }
+  qsSave();
+  QN = null; $('qs-new').classList.remove('on'); $('qs-new').innerHTML = ''; QS.mode = 'set'; QS.sel = -1; QS.fitted = false; qsRender(); toast('Quest sent to ' + who);
+  sendLater('questAdd', [q], { tmp: nq.id, handles: ['no', 'bad'], realId: function (res) { return res && res.id; }, onDone: qsAnswer, onFail: qsPutBack });
 }
 function qnSearch() {
   qnRead(); var el = $('qs-new').querySelector('[name="q"]'), t = el ? el.value.trim() : '';
@@ -9262,8 +9310,10 @@ function qsHud() {
 }
 /* ---- running an action ---- */
 function qsAfter() {
-  var keep = QS.sel; QS.sel = -1; qsRender();
-  if (QS.order.length && keep >= 0) { QS.sel = Math.min(keep, QS.order.length - 1); qsStrip(); if (QS.ready) { qsMarkers(); qsRoute(); } }
+  var keep = QS.sel, keepId = keep >= 0 && QS.order[keep] ? QS.order[keep].id : ''; QS.sel = -1; qsRender();
+  if (QS.order.length && keep >= 0) {
+    var at = keepId ? QS.order.map(function (x) { return x.id; }).indexOf(keepId) : -1;   // v27.37: the same quest stays selected when the list re-orders after a tap
+    QS.sel = at >= 0 ? at : Math.min(keep, QS.order.length - 1); qsStrip(); if (QS.ready) { qsMarkers(); qsRoute(); } }
 }
 function qsHomeLocal(id, a) {   // the Home block on this phone follows what was just done, until Home is fetched again
   var b = H && H.quests; if (!b) return;
@@ -9271,22 +9321,117 @@ function qsHomeLocal(id, a) {   // the Home block on this phone follows what was
     if ((k === 'yourcall' && (a === 'pass' || a === 'notdone' || a === 'cancel')) || (k !== 'yourcall' && (a === 'claim' || a === 'missed' || a === 'decline' || a === 'cancel' || (k === 'fresh' && (a === 'accept' || a === 'counter'))))) b[k] = (b[k] || []).filter(function (x) { return x.id !== id; });
   });
 }
+/* ---- v27.37: every tap changes the phone first (the guess follows the server's rules in qAct_), then goes out through the outbox ---- */
+function qsStamp() { var d = new Date(); return ymd(d) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function qsDueAtOf(kind, day) { var t = todayStr(); return kind === 'tonight' ? t + ' 23:00' : kind === 'tomorrow' ? addDays(t, 1) + ' 23:00' : kind === 'day' && /^\d{4}-\d{2}-\d{2}$/.test(String(day || '')) ? day + ' 23:00' : ''; }
+function qsRankGuess(h, old) {
+  var L = QS.d.ladder || []; if (!L.length || h >= L[L.length - 1].at) return old;   // past the ladder: the server's answer sets the rank
+  var n = 0; L.forEach(function (r, i) { if (h >= r.at) n = i; });
+  var nx = L[n + 1];
+  return { n: L[n].n, name: L[n].name, stars: 0, at: L[n].at, next: nx ? { name: nx.name, at: nx.at } : old && old.next, to_next: nx ? nx.at - h : (old && old.to_next) || 0 };
+}
+function qsBump(name, delta, passed) {
+  var d = QS.d, s = d.scores && d.scores[name]; if (!s) return;
+  s.hearts = Math.max(0, (s.hearts || 0) + delta); s.rank = qsRankGuess(s.hearts, s.rank); if (passed) s.passed = Math.max(0, (s.passed || 0) + passed);
+  if (d.couple) d.couple.hearts = Math.max(0, (d.couple.hearts || 0) + delta);
+}
+function qsRwMove(q, to) {   // the rewards lists follow a quest: mine (to cash in), owe (I owe it), cashed
+  var r = QS.d.rewards; if (!r) return;
+  ['mine', 'owe', 'cashed'].forEach(function (k) { r[k] = (r[k] || []).filter(function (x) { return x.quest_id !== q.id; }); });
+  if (to) r[to].unshift({ quest_id: q.id, title: q.title, reward: q.reward, from: q.from, to: q.to, state: q.reward_state, judged_at: q.judged_at });
+}
+function qsNewLocal(src) {
+  var d = QS.d, t = qsStamp();
+  return Object.assign({ id: tmpId(), from: d.me, to: d.partner, title: '', note: '', emoji: '💗', group: '', hearts: 1, early: 0, reward: '', reward_state: '', has_reward: false, place: { name: 'Home', addr: '', lat: null, lng: null, home: true }, due_kind: 'none', due_at: '', status: 'open', counter: null, decline_line: '', claimed_at: '', judged_at: '', auto_pass: 0, seen_new: 0, seen_result: 0, thanks: '', again_of: '', timesup: false, rankup: null, created_at: t, updated_at: t }, src);
+}
+function qsGuess(id, a, data) {   // changes QS.d the way the server will; returns {id} for a new quest, true when something changed, null when it did not
+  var d = QS.d, q = d && qsQuestById(id); if (!q) return null;
+  var t = qsStamp(), me = d.me, st = q.status, openish = st === 'open' || st === 'accepted' || st === 'countered', done = true;
+  if (q.to === me) {
+    if (a === 'accept' && st === 'open') q.status = 'accepted';
+    else if (a === 'counter' && (st === 'open' || st === 'accepted')) {
+      var c = { hearts: null, due_kind: '', due_at: '', reward_ask: data.reward_ask === true, line: String(data.line || '').slice(0, 80) };
+      if (data.hearts) c.hearts = Math.max(1, Math.min(3, parseInt(data.hearts, 10) || 1));
+      if (data.due_kind) { c.due_kind = data.due_kind; c.due_at = qsDueAtOf(data.due_kind, data.day); }
+      q.counter = c; q.status = 'countered';
+    }
+    else if (a === 'decline' && openish) { q.status = 'declined'; q.decline_line = String(data.line || '').slice(0, 80); q.judged_at = t; q.counter = null; }
+    else if (a === 'claim' && openish) { q.status = 'claimed'; q.claimed_at = t; q.counter = null; }
+    else if (a === 'unclaim' && st === 'claimed') { q.status = 'accepted'; q.claimed_at = ''; }
+    else if (a === 'missed' && openish) { q.status = 'missed'; q.judged_at = t; q.counter = null; }
+    else if (a === 'seen') q.seen_new = 1;
+    else if (a === 'seenresult') q.seen_result = 1;
+    else if (a === 'cashin' && st === 'passed' && q.reward && !q.reward_state) { q.reward_state = 'claimed'; qsRwMove(q, 'cashed'); }
+    else done = false;
+  } else if (q.from === me) {
+    if (a === 'deal' && st === 'countered' && q.counter) {
+      if (q.counter.hearts) q.hearts = q.counter.hearts;
+      if (q.counter.due_kind) { q.due_kind = q.counter.due_kind; q.due_at = q.counter.due_at; }
+      if (q.counter.reward_ask && data.reward) { q.reward = String(data.reward).slice(0, 60); q.has_reward = true; }
+      q.counter = null; q.status = 'accepted';
+    }
+    else if (a === 'nodeal' && st === 'countered') { q.counter = null; q.status = 'open'; }
+    else if (a === 'pass' && st === 'claimed') {
+      q.status = 'passed'; q.judged_at = t; q.thanks = String(data.thanks || '').slice(0, 80); q.auto_pass = 0;
+      q.early = q.due_at && q.due_kind !== 'none' && q.claimed_at && q.claimed_at <= q.due_at ? 1 : 0;
+      qsBump(q.to, q.hearts + q.early, 1);
+      if (q.reward) { q.reward_state = ''; qsRwMove(q, 'owe'); }
+    }
+    else if (a === 'unpass' && st === 'passed' && !q.reward_state) {
+      qsBump(q.to, -(q.hearts + (q.early ? 1 : 0)), -1);
+      q.status = 'claimed'; q.judged_at = ''; q.early = 0; q.thanks = ''; qsRwMove(q, null);
+    }
+    else if (a === 'notdone' && st === 'claimed') { q.status = 'notdone'; q.judged_at = t; }
+    else if (a === 'cancel' && ['passed', 'notdone', 'missed', 'declined', 'cancelled'].indexOf(st) < 0) { q.status = 'cancelled'; q.judged_at = t; }
+    else if (a === 'again' && (st === 'notdone' || st === 'missed') && !qsAgainDone(q) && qsDueAtOf(data.due_kind, data.day)) {
+      var nq = qsNewLocal({ title: q.title, note: q.note, emoji: q.emoji, group: q.group, hearts: q.hearts, reward: q.reward, has_reward: !!q.reward, place: JSON.parse(JSON.stringify(q.place || {})), due_kind: data.due_kind, due_at: qsDueAtOf(data.due_kind, data.day), again_of: q.id });
+      d.quests.unshift(nq); qsSave(); return { id: nq.id };
+    }
+    else if (a === 'paid' && st === 'passed' && q.reward && (q.reward_state === 'claimed' || q.reward_state === '')) { q.reward_state = 'paid'; qsRwMove(q, 'cashed'); }
+    else done = false;
+  } else done = false;
+  if (done) q.updated_at = t;
+  if (done) qsSave();
+  return done ? true : null;
+}
+function qsHomeScores(id, a) {   // the Home card's two scores follow a pass (the quest is read from the tab's copy)
+  var b = H && H.quests, q = QS.d && qsQuestById(id); if (!b || !b.scores || !q) return;
+  var tot = q.hearts + (q.early ? 1 : 0), s = q.to === QS.d.me ? b.scores.me : b.scores.partner; if (!s) return;
+  if (a === 'pass' && q.status === 'passed') s.hearts = (s.hearts || 0) + tot; else if (a === 'unpass') s.hearts = Math.max(0, (s.hearts || 0) - tot);
+  var sc = QS.d.scores && QS.d.scores[q.to]; if (sc && sc.rank) s.rank = sc.rank; s.hearts = sc ? sc.hearts : s.hearts;
+}
+function qsRefusal(e) {   // one plain line, naming the partner from the household
+  var pt = (QS.d && QS.d.partner) || qsPartner() || 'your partner';
+  return e && e.code === 'bad' && e.rawMsg ? e.rawMsg : 'That quest changed on ' + pt + '’s phone';
+}
+function qsPutBack(e) {   // the server said no: say so in one line, then draw the card as the server has it
+  toast(qsRefusal(e), 'err');
+  call('getQuests').then(function (r) { TF.quests = Date.now(); if (qsTake(r)) { if (QS.built) qsAfter(); if (H) loadHome(true); if (cur === 'house' && typeof renderReminders === 'function') renderReminders(); } }, function () { /* offline: it stays as it is until the next look */ });
+}
+function qsAnswer(r) {   // the server's answer replaces the phone's guess, quietly (no redraw when it agrees)
+  if (qsQPending()) return;   // another change is still on its way: its answer will carry both
+  var was = QS.d ? qsSig(QS.d) : '';
+  if (!qsTake(r)) return;
+  if (qsSig(QS.d) !== was) { if (QS.built) qsAfter(); if (cur === 'house' && typeof renderReminders === 'function') renderReminders(); }
+  if (H) loadHome(true);
+  if (cur === 'quests') qsMomentsCheck();
+}
 function qsRun(id, a, data, el, done) {
-  var go1 = function () {
-    return call('questAct', id, a, data || {}).then(function (r) {
-      if (!qsTake(r)) return;
-      qsHomeLocal(id, a);
-      if (QS.built) qsAfter();
-      if (a === 'pass') {
-        toastUndo('Passed', function () { qsRun(id, 'unpass', {}); }, 'Undo'); clearTimeout(toastT); toastT = setTimeout(function () { $('toast').className = ''; toastFn = null; }, 10000);   // ten seconds to change your mind
-      } else if (a === 'claim') toast('Done. Waiting for a pass');
-      if (typeof done === 'function') done(r);
-      if (H) loadHome(true);
-      if (cur === 'house' && typeof renderReminders === 'function') renderReminders();
-      if (cur === 'quests') qsMomentsCheck();
-    }, function (e) { toast(e && e.message ? e.message : 'That did not work', 'err'); });
-  };
-  return el ? busy(el, go1) : go1();
+  data = data || {};
+  var g = QS.d ? qsGuess(id, a, data) : null, drop = a === 'cancel' && isTmp(id) && obCancel(id);   // a quest cancelled before it ever left the phone is simply never sent
+  if (g) qsHomeScores(id, a);
+  qsHomeLocal(id, a);
+  if (g && QS.built) qsAfter();
+  if (a === 'pass') {
+    toastUndo('Passed', function () { qsRun(id, 'unpass', {}); }, 'Undo'); clearTimeout(toastT); toastT = setTimeout(function () { $('toast').className = ''; toastFn = null; }, 10000);   // ten seconds to change your mind
+  } else if (a === 'claim') toast('Done. Waiting for a pass');
+  if (typeof done === 'function') done(g && g.id ? { ok: true, id: g.id } : { ok: true });
+  if (cur === 'house' && typeof renderReminders === 'function') renderReminders();
+  if (drop) return;
+  var op = { handles: ['no', 'bad', 'gone', 'moved', 'clash'], onDone: qsAnswer, onFail: qsPutBack };
+  if (g && g.id) { op.tmp = g.id; op.realId = function (res) { return res && res.id; }; }
+  else op.idArg = 0;
+  sendLater('questAct', [id, a, data], op);
 }
 function qsQuestById(id) { return QS.d ? QS.d.quests.filter(function (x) { return x.id === id; })[0] : null; }
 function qsDo(el) {
