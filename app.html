@@ -3417,7 +3417,7 @@ function ribbonsSync(el) {   // puts the underline under the chosen tab (call af
   var on = r.querySelector('[aria-selected="true"]'), bar = r.querySelector('.rb-bar'); if (!on || !bar) return;
   bar.style.transform = 'translateX(' + Math.round(on.offsetLeft + (on.offsetWidth - 22) / 2) + 'px)';
 }
-var VERSION = 'House Crest v27.39 · More Side Quests';
+var VERSION = 'House Crest v27.40 · Today on a new day';
 var SCH = null, SCH_HID = [];   // phase 23: the schools list and the hidden school dates (from getSettings), for Settings and the event sheet
 var PW = '';
 var PROFILE = '';
@@ -5928,10 +5928,37 @@ var HE = null, HEbusy = false;
 function kidEv(list) { if (!isKid()) return list; return list.filter(function (e) { return e.source === 'bankhol' || e.source === 'pet' ? true : e.source === 'school' ? schFor(e, PROFILE) : (evPeople(e).indexOf(PROFILE) >= 0 || e.owner === PROFILE); }); }   // phase 23: a kid sees their own school's dates (plus untagged ones)
 function homeTomorrow(d) { return d.tomorrow || addDays(d.today, 1); }
 function homeEvents(d) { return kidEv(HE && HE.key === d.today + '|' + homeTomorrow(d) + '|' + PROFILE ? HE.events : (d.events || [])); }
+/* v27.40: the app opened on a new day with yesterday's Home in hand (cached, or left open past midnight). Move it on to today at once from
+   what the phone already knows (yesterday's "tomorrow" events, this week's dinners, the training plan), then fetch the real answer. */
+function homeRoll() {
+  var t = todayStr();
+  if (!H || !H.today || H.today >= t) return false;
+  var oldTom = homeTomorrow(H), n = {}, k;
+  for (k in H) if (Object.prototype.hasOwnProperty.call(H, k)) n[k] = H[k];
+  n.today = t; n.tomorrow = addDays(t, 1); n.dayName = DOWL[(fromYmd(t).getDay() + 6) % 7]; n.rolled = true;
+  n.events = t === oldTom ? (H.events || []).filter(function (e) { return (e.endDate || e.date) >= t; }) : [];
+  var dn = dcCovers(t) ? dcGet(t) : null; n.dinner = dn && dn.title ? dn : null;
+  if (H.fitness) { n.fitness = {}; Object.keys(H.fitness).forEach(function (p) {
+    var row = planRow(p, t), o = null, lg = null;
+    if (row) { o = {}; for (k in row) if (Object.prototype.hasOwnProperty.call(row, k)) o[k] = row[k];
+      ((F && F.logs) || []).forEach(function (l) { if (l.person === p && String(l.date).slice(0, 10) === t) lg = l; });
+      o.date = t; o.logged = !!lg; o.didType = lg ? String(lg.did_type || '') : null; }
+    n.fitness[p] = o;
+  }); }
+  n.school = { closed: false, label: '', schools: [] }; n.schools = [];   // yesterday's closure is not today's; the real answer brings today's
+  if (n.bankhol_next && String(n.bankhol_next.date) < t) n.bankhol_next = null;
+  H = n;
+  return true;
+}
 function ensureTodayEvents(force) {
   if (!H || !PROFILE) return;
   var from = H.today, to = homeTomorrow(H), key = from + '|' + to + '|' + PROFILE, c;
-  if (!HE || HE.key !== key) { c = cacheGet('getEvents', [from, to, PROFILE]); HE = c ? { key: key, from: from, to: to, events: calMerge(calFix(c.data.events), from, to), at: 0, raw: JSON.stringify(c.data.events || []) } : null; }
+  if (!HE || HE.key !== key) {
+    c = cacheGet('getEvents', [from, to, PROFILE]);
+    var was = HE && HE.to >= from && HE.from < from && HE.key.split('|')[2] === PROFILE ? HE : null;   // v27.40: a new day: yesterday's "tomorrow" is today, so keep those until the fetch lands
+    HE = c ? { key: key, from: from, to: to, events: calMerge(calFix(c.data.events), from, to), at: 0, raw: JSON.stringify(c.data.events || []) }
+      : was ? { key: key, from: from, to: to, events: was.events.filter(function (e) { return (e.endDate || e.date) >= from; }), at: 0, raw: '' } : null;
+  }
   if (!force && HE && Date.now() - HE.at < FRESH_MS) return;
   if (HEbusy) return;
   HEbusy = true;
@@ -6859,6 +6886,7 @@ function heraldHtml(d, tod, kid, lay) {
     (wOn ? weatherBadge(d, tod, kid) : '') + '</div>' + briefHtml(d) + '</section>';
 }
 function renderHome() {
+  if (homeRoll() && !BOOTING) setTimeout(function () { loadHome(true); }, 0);   // v27.40: a new day shows today straight away, then the real answer
   petsTabSync();   // 35w-2: the Pets tab appears once Home says the family has a pet
   var d = H, tod = homeTod(), kid = isKid(), lay = homeLayout(d);
   homeTodShown = tod;
@@ -7522,6 +7550,7 @@ function remRedrawCard() {
 function remHomeTick() {   // runs every 60 s and when the app comes back to the front
   if (document.hidden || !H || remAnim) return;
   if (cur === 'home') {
+    if (H.today && H.today < todayStr()) { renderHome(); return; }   // v27.40: past midnight: move Home on to the new day now
     if (homeTod() !== homeTodShown) { bgRender('home', renderHome); return; }   // the band, the greeting and the Tomorrow rule follow the clock
     var nx = $('home-next'), nh = homeNextHtml(H);
     if (nx && nh !== homeNextLast) { homeNextLast = nh; if (nh) nx.outerHTML = nh; else bgRender('home', renderHome); }
@@ -13510,6 +13539,14 @@ function goalCard35(p) {
 function calPeople() { return hhPeople(); }   // phase 35: the household's people, in order
 var calView = /^(month|week|agenda)$/.test(ls('tylerCalView7') || '') ? ls('tylerCalView7') : 'month';   // phase 35e: Month unless someone chose another view (Agenda is remembered too)
 var agStart = todayStr(), agEnd = addDays(agStart, 13);      // agenda range: today and the next two weeks
+var calDay = todayStr();   // v27.40: the day the agenda and Week ahead were opened on
+function calDayRoll() {   // the app left open (or restored) past midnight: an agenda or Week ahead still sitting on the old today moves on to the new one
+  var t = todayStr(), old = calDay;
+  if (old === t) return;
+  calDay = t;
+  if (agStart === old) { agStart = t; if (agEnd < addDays(t, 13)) agEnd = addDays(t, 13); agBusy = ''; }
+  if (wkFrom === old) wkFrom = t;
+}
 var agBusy = '', agPrev = null, agKeep = null;               // extending: '' | 'up' | 'down'; previous range stays on screen meanwhile
 var calAnchor = todayStr();
 var calSel = todayStr();
@@ -13626,6 +13663,7 @@ function calStore(r, res) {
   return true;
 }
 async function loadCalendar(force) {
+  calDayRoll();
   if (calView === 'week') { renderCalendar(); if (force) cal7Kick(true); return; }   // the Week ahead tab has its own fetch (getWeekFrom)
   var body = $('calendar-body'), r = calRange(), k = calKey(r), c;
   if (!CE[k] && (c = cacheGet('getEvents', [r[0], r[1], PROFILE]))) { CE[k] = calMerge(calFix(c.data.events), r[0], r[1]); CEraw[k] = JSON.stringify(c.data.events || []); }
