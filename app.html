@@ -2259,6 +2259,7 @@ html.qs-on,html.qs-on body{overflow:hidden}
 .qs-card.fl{border-top-color:#ff5a5a}
 .qs-card.yc .qs-tag{background:var(--qp)}
 .qs-card.fl .qs-tag{background:#ff5a5a;color:#fff}
+.qs-tag.wi{background:#ffd166}
 .qs-st{font-size:12px;color:#ffd0e6;margin-top:6px}
 .qs-card.tu .qs-st{color:#ffcf9f}
 .qs-gift{position:relative;margin-left:auto;font-size:19px;width:38px;height:34px;background:rgba(255,255,255,.1)!important;display:grid!important;place-items:center}
@@ -2318,6 +2319,50 @@ html.qs-on,html.qs-on body{overflow:hidden}
 .qs-mom.done .go{opacity:1;pointer-events:auto}
 /* scoreboard and rewards */
 #qs-sb,#qs-rw{z-index:7}
+/* v27.42 Wishes */
+#qs-wp{z-index:7}
+.qs-wb{margin-left:auto}.qs-wb+.qs-gift{margin-left:0}
+.qw-tabs{margin-top:14px;display:flex}.qw-tabs button{flex:1;padding:9px 6px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qw-deck{position:relative;height:340px;margin:22px 6px 8px}
+.qw-card{position:absolute;left:0;right:0;top:0;bottom:0;border-radius:18px;background:linear-gradient(160deg,#262a4a,#1b1e36);box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 1px rgba(255,79,163,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;--l:0;--r:0}
+.qw-card.nx{transform:scale(.94) translateY(14px);opacity:.55;pointer-events:none}
+.qw-card.top.back{transition:transform .25s ease}
+.qw-card.top.out-r{transition:transform .22s ease-in,opacity .22s;transform:translateX(130%) rotate(18deg);opacity:0}
+.qw-card.top.out-l{transition:transform .22s ease-in,opacity .22s;transform:translateX(-130%) rotate(-18deg);opacity:0}
+.qw-card .em{font-size:64px;line-height:1.1}
+.qw-card .tt{font:700 25px/1.15 'Playfair Display',Georgia,serif;color:#fff;margin-top:14px;letter-spacing:.01em}
+.qw-card .gp{color:var(--qs);font-size:13px;margin-top:10px}.qw-card .gp u,.qw-row u{text-decoration:none;color:var(--qp);letter-spacing:1px}
+.qw-card .stamp{position:absolute;top:20px;font:700 15px 'Playfair Display',Georgia,serif;letter-spacing:.12em;padding:4px 9px;border:2.5px solid;border-radius:6px;pointer-events:none}
+.qw-card .stamp.l{right:18px;color:#ff6b6b;transform:rotate(12deg);opacity:var(--l)}
+.qw-card .stamp.r{left:18px;color:#6bf0a8;transform:rotate(-12deg);opacity:var(--r)}
+.qw-left{text-align:center;color:var(--qs);font-size:12.5px;margin-top:16px}
+.qw-btns{display:flex;justify-content:center;gap:34px;margin-top:14px}
+.qw-btns button{width:96px;height:96px;border-radius:50%!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;font-size:30px;line-height:1;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.qw-btns small{font:700 9px 'Playfair Display',Georgia,serif;letter-spacing:.04em;margin-top:6px;white-space:nowrap}
+.qw-no{background:rgba(255,255,255,.1)!important;color:#ff8f8f!important}
+.qw-yes{background:linear-gradient(135deg,var(--qp),var(--qo))!important;color:var(--qn)!important}
+.qw-empty{text-align:center;padding:40px 10px 10px;color:var(--qs);font-size:14px}.qw-empty .e{font-size:44px}.qw-empty b{display:block;color:#fff;font:700 20px 'Playfair Display',Georgia,serif;margin:10px 0 6px}.qw-empty .qs-chip{margin-top:12px}
+.qw-add{display:flex;gap:8px;align-items:flex-end}.qw-add input.em{width:44px!important;text-align:center;font-size:20px}.qw-add .qs-chip{flex:none}
+.qw-tip{color:var(--qs);font-size:12.5px;margin:-2px 0 8px}
+.qw-row{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.qw-row .t{display:flex;gap:10px;align-items:flex-start}.qw-row .t>i{font-style:normal;font-size:24px;line-height:1.2;width:30px;text-align:center;flex:none}
+.qw-row b{display:block;color:#fff;font:700 16px/1.25 'Playfair Display',Georgia,serif;letter-spacing:.01em}
+.qw-row small{display:block;color:var(--qs);font-size:12.5px;margin-top:3px}
+.qw-row .bt{display:flex;gap:8px;margin:9px 0 0 40px}
+.qw-row .bt button{flex:1;text-align:center;padding:9px 4px;font:700 12px 'Playfair Display',Georgia,serif;letter-spacing:.08em;background:rgba(255,255,255,.1);color:#fff}
+.qw-row .bt button.p{background:linear-gradient(90deg,var(--qp),var(--qo));color:var(--qn)}
+.qw-row .bt button.rm{flex:none;padding:7px 10px;font-size:10.5px;color:var(--qs);background:transparent;border:1px solid rgba(255,255,255,.15)}
+.qw-row .bt button.ln{flex:none;padding:9px 6px;font:600 12px 'Outfit',sans-serif;letter-spacing:0;color:var(--qs);background:transparent;text-decoration:underline}
+.qw-row .bt button.p.big{padding:12px 4px;font-size:14px}
+.qw-row.yc small{color:#ffd0e6}.qw-row.mt b{color:#ffd166}
+.qw-match{position:fixed;left:0;right:0;top:0;bottom:0;z-index:9;background:rgba(10,12,26,.88);display:flex;align-items:center;justify-content:center;padding:24px;animation:qwIn .3s ease}
+.qw-match .in{position:relative;width:100%;max-width:340px;text-align:center;background:#14172b;border-top:5px solid var(--qp);padding:24px 20px 18px;box-shadow:0 0 0 1px rgba(255,79,163,.35),0 20px 50px rgba(0,0,0,.5);overflow:hidden}
+.qw-match .k{position:relative;font:700 32px/1 'Playfair Display',Georgia,serif;letter-spacing:.04em;background:linear-gradient(90deg,var(--qp),var(--qo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.qw-match .em{position:relative;font-size:56px;margin-top:14px}.qw-match b{position:relative;display:block;color:#fff;font:700 20px 'Playfair Display',Georgia,serif;margin-top:6px}.qw-match p{position:relative;color:var(--qs);font-size:14px;margin:6px 0 0}
+.qw-match .qs-send{position:relative;margin-top:18px}.qw-later{position:relative;display:block;width:100%;margin-top:8px;padding:12px;color:var(--qs)!important;font:700 13px 'Playfair Display',Georgia,serif;letter-spacing:.1em}
+@keyframes qwIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.qh-tg.wi{background:#ffd166}
+.qs-mom .bonus{display:inline-block;margin-left:8px;font:700 13px 'Playfair Display',Georgia,serif;letter-spacing:.08em;color:#ffd166;opacity:0;transition:opacity .3s}.qs-mom .bonus.on{opacity:1}
 .sbp{margin-top:14px;background:var(--qn2);border-top:3px solid var(--qp);padding:12px 14px}
 .sbp.cp{border-top-color:var(--qg)}
 .sbp .t{display:flex;align-items:baseline;gap:8px;font:700 18px 'Playfair Display',Georgia,serif;letter-spacing:.05em;text-transform:uppercase}
@@ -2371,6 +2416,16 @@ html.qs-on,html.qs-on body{overflow:hidden}
 .qs-tags{margin-top:6px;display:flex;gap:5px;flex-wrap:wrap}
 .qs-tags .qs-tag{margin-top:0}
 .qs-card.co{border-top-color:#7b4dff}
+/* v27.41: the card follows a finger left and right; the next one slides in from that side */
+.qs-strip .qs-card{touch-action:pan-y}
+.qs-strip .qs-card.drag{transition:none}
+.qs-strip .qs-card.back{transition:transform .2s ease}
+.qs-strip .qs-card.in-l{animation:qsInL .26s ease-out}
+.qs-strip .qs-card.in-r{animation:qsInR .26s ease-out}
+@keyframes qsInL{from{transform:translateX(-60px);opacity:.2}to{transform:none;opacity:1}}
+@keyframes qsInR{from{transform:translateX(60px);opacity:.2}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.qs-strip .qs-card.in-l,.qs-strip .qs-card.in-r{animation:none}}
+.qs-mom .tk{font:600 13px Outfit,sans-serif;color:#ffd1e8;margin-top:6px}
 .qs-card.co.yc{border-top-color:#7b4dff}
 .qs-card .qs-tag.co,.qh-tg.co{background:#7b4dff;color:#fff}
 .qs-co{display:flex!important;align-items:center;gap:12px;width:100%;box-sizing:border-box;margin:10px 0 4px;padding:10px 12px!important;background:rgba(123,77,255,.14)!important;border:1.5px solid rgba(123,77,255,.5)!important;text-align:left;color:#fff!important}
@@ -2658,7 +2713,7 @@ html[data-look=gta] .yc-plate,html[data-look=gta] .yc-sw .fr,html[data-look=gta]
   <section class="screen" id="scr-trips"><div id="trips-body"></div></section>
   <section class="screen" id="scr-pets"><div id="pets-body"></div></section>   <!-- 35w-2 -->
   <section class="screen" id="scr-space"><div id="space-body"></div></section>   <!-- 35w-7 -->
-  <section class="screen" id="scr-quests"><div id="quests-body"></div><div class="qs-page" id="qs-sb"></div><div class="qs-page" id="qs-rw"></div><div class="qs-mom" id="qs-mom"></div></section>   <!-- 35w-9 -->
+  <section class="screen" id="scr-quests"><div id="quests-body"></div><div class="qs-page" id="qs-sb"></div><div class="qs-page" id="qs-rw"></div><div class="qs-page" id="qs-wp"></div><div class="qs-mom" id="qs-mom"></div></section>   <!-- 35w-9 -->
   <section class="screen" id="scr-pink"><div id="pink-body"></div></section>
   <section class="screen" id="scr-energy"><div id="energy-body"></div></section>   <!-- 35w-4 -->
 </main>
@@ -3417,7 +3472,7 @@ function ribbonsSync(el) {   // puts the underline under the chosen tab (call af
   var on = r.querySelector('[aria-selected="true"]'), bar = r.querySelector('.rb-bar'); if (!on || !bar) return;
   bar.style.transform = 'translateX(' + Math.round(on.offsetLeft + (on.offsetWidth - 22) / 2) + 'px)';
 }
-var VERSION = 'House Crest v27.40 · Today on a new day';
+var VERSION = 'House Crest v27.42 · Wishes';
 var SCH = null, SCH_HID = [];   // phase 23: the schools list and the hidden school dates (from getSettings), for Settings and the event sheet
 var PW = '';
 var PROFILE = '';
@@ -4419,6 +4474,9 @@ function opLabel(fn, a) {
     case 'tickTripCheck': return (a[1] ? 'Tick' : 'Untick') + ' a trip check';
     case 'questAdd': return 'Send a side quest' + (a[0] && a[0].title ? ': ' + a[0].title : '');
     case 'questAct': return 'Side quest: ' + String(a[1] || 'change');
+    case 'wishSwipe': return a[1] === 'right' ? 'A wish' : 'Not for me';
+    case 'wishAdd': return 'A wish' + (a[0] && a[0].title ? ': ' + a[0].title : '');
+    case 'wishAct': return a[1] === 'remove' ? 'Remove a wish' : a[1] === 'plan' ? 'Plan a wish' : a[1] === 'coop' ? 'Start a co-op mission' : 'A wish done';
     case 'pinkStart': return 'Pink: period start ' + (a[0] || '');
     case 'pinkEnd': return a[1] ? 'Pink: period end ' + a[1] : 'Pink: clear a period end';
     case 'pinkDeletePeriod': return 'Pink: remove a period';
@@ -5043,7 +5101,7 @@ function go(tab) {
   if (BAR.ed) barEditEnd();   // changing tab ends rearranging the bar
   if (TABS.indexOf(tab) < 0 || ((tab === 'selfemp' || tab === 'house' || tab === 'shopping' || KX.kidOut[tab]) && isKid()) || (tab !== 'home' && !tabCan(tab))) tab = 'home';
   var prevTab = cur;
-  if (tab === 'quests' && prevTab !== 'quests') QS.back = prevTab;   // 35w-9: the tab's back arrow returns here
+  if (tab === 'quests' && prevTab !== 'quests') { QS.back = prevTab; QS.autoPick = true; }   // 35w-9: the tab's back arrow returns here (v27.41: and it opens on the quest that matters most)
   if (prevTab === 'quests' && tab !== 'quests') qsLeave();
   if (tab !== 'food' && dMode) { dEndMode(); dinnersRedraw(); }   // leaving Food ends Swap days / Swap for an idea
   if (prevTab === 'pink' && tab !== 'pink') pkFlush();   // phase 34: a symptom tap still waiting for its 1.2 s is sent now
@@ -9005,7 +9063,7 @@ function qsDueText(q) {
 }
 function qsCacheKey() { return 'qsState_' + PROFILE; }   // the saved copy is kept per person (it can hold a reward the other person must not see)
 function qsSave() { if (QS.d) lsSet(qsCacheKey(), JSON.stringify(QS.d)); }
-function qsQPending() { return getQueue().some(function (e) { return e.fn === 'questAct' || e.fn === 'questAdd'; }); }   // v27.37: a quest change is still on its way, so an answer that predates it is never drawn
+function qsQPending() { return getQueue().some(function (e) { return e.fn === 'questAct' || e.fn === 'questAdd' || e.fn === 'wishSwipe' || e.fn === 'wishAdd' || e.fn === 'wishAct'; }); }   // v27.37: a quest change is still on its way, so an answer that predates it is never drawn
 function qsTake(r) { if (r && r.ok && r.quests && !qsQPending()) { QS.d = r; qsSave(); return true; } return false; }
 function qsSig(d) { try { return JSON.stringify([d.quests, d.scores, d.rewards, d.places && d.places.map(function (p) { return [p.name, p.uses]; })]); } catch (e) { return ''; } }   // what the screen shows; the server's answer redraws only when it differs from the phone's own guess
 /* ---- the libraries: loaded once, the first time the tab opens ---- */
@@ -9069,16 +9127,31 @@ function qsStyle(night) {
 /* ---- what is on the map, worked out from the server's answer ---- */
 function qsDist(q) { var p = qsPosOf(q); return p && QS.pos ? qsMiles(QS.pos, p) : 1e9; }
 function qsIsNew(q) { return QS.mode === 'me' && q.to === QS.d.me && q.status === 'open' && !q.seen_new; }
-function qsDerive() {
-  var d = QS.d, me = d.me, list = d.quests.filter(function (q) { return qsLive(q) && (QS.mode === 'me' ? (q.to === me || !!q.coop) : q.from === me); });   // v27.39: a co-op mission is for both, so it shows under FOR ME for either
-  list = list.map(function (q, i) { return { q: q, i: i }; });
-  list.sort(function (a, b) {   // new first, then soonest due, then nearest
-    var na = qsIsNew(a.q) ? 0 : 1, nb = qsIsNew(b.q) ? 0 : 1; if (na !== nb) return na - nb;
+// v27.41: the quests of one view (FOR ME or I SET) in the order the tab opens them: the ones waiting on my answer, then the soonest due, then the newest
+function qsWaits(q) {
+  var me = QS.d.me, st = q.status;
+  if (q.coop) return (st === 'claimed' && !!q.coop_by && q.coop_by !== me) || (q.to === me && st === 'open' && !q.seen_new) || (st !== 'claimed' && !!q.timesup);
+  if (q.to === me) return st === 'open' || !!q.timesup;
+  return st === 'claimed' || st === 'countered';
+}
+function qsListFor(mode) {
+  var me = QS.d.me, list = QS.d.quests.filter(function (q) { return qsLive(q) && (mode === 'me' ? (q.to === me || !!q.coop) : q.from === me); });   // v27.39: a co-op mission is for both, so it shows under FOR ME for either
+  list = list.map(function (q, i) { return { q: q, i: i, w: qsWaits(q) ? 0 : 1 }; });
+  list.sort(function (a, b) {
+    if (a.w !== b.w) return a.w - b.w;
     var da = a.q.due_at || '9999', db = b.q.due_at || '9999'; if (da !== db) return da < db ? -1 : 1;
-    var xa = qsDist(a.q), xb = qsDist(b.q); if (xa !== xb) return xa - xb;
+    var ca = a.q.created_at || '', cb = b.q.created_at || ''; if (ca !== cb) return ca < cb ? 1 : -1;
     return a.i - b.i;
   });
-  QS.order = list.map(function (x) { return x.q; });
+  return list.map(function (x) { return x.q; });
+}
+function qsAutoPick() {   // which view the tab opens in: the one with a quest waiting on me (FOR ME first), else the one that has quests
+  var a = qsListFor('me'), b = qsListFor('set');
+  QS.mode = a.length && qsWaits(a[0]) ? 'me' : b.length && qsWaits(b[0]) ? 'set' : a.length ? 'me' : b.length ? 'set' : QS.mode;
+}
+function qsDerive() {
+  var d = QS.d;
+  QS.order = qsListFor(QS.mode);
   var cls = [];   // one pin per place: quests within 25 m (and every quest at Home) share one
   QS.order.forEach(function (q, k) {
     var p = qsPosOf(q), home = !!(q.place && q.place.home), c = null; q._cl = -1;
@@ -9099,12 +9172,22 @@ function qsDerive() {
 /* ---- drawing ---- */
 function qsBuild() {
   if (QS.built) return; QS.built = true;
-  $('quests-body').innerHTML = '<div id="qs-map"></div><div id="qs-edges"></div><div class="qs-hud" id="qs-hud"></div><button class="qs-all" id="qs-all" data-act="qsall">ALL</button>' +
+  $('quests-body').innerHTML = '<div id="qs-map"></div><div id="qs-edges"></div><div class="qs-hud" id="qs-hud"></div><button class="qs-all" id="qs-all" data-act="qsall">SEE ALL</button>' +
     '<div class="qs-hint" id="qs-hint"><b>Tap a place</b> or hold anywhere to drop a pin</div><button class="qs-loc" data-act="qsloc" aria-label="Where I am">&#10148;</button>' +
     '<div class="qs-list" id="qs-list"></div><div class="qs-strip" id="qs-strip"></div><div class="qs-place" id="qs-place"></div><div class="qs-load" id="qs-load">' + qsPalms() + '<div class="big">LOADING THE CITY…</div><div class="tip" id="qs-tip">' + esc(QS_TIPS[Math.floor(Math.random() * QS_TIPS.length)]) + '</div></div><div class="qs-page" id="qs-new"></div>';
-  var st = $('qs-strip'), x0 = null;
-  st.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
-  st.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 45 && e.target.closest('.qs-card')) qsStep(dx < 0 ? 1 : -1); }, { passive: true });
+  var st = $('qs-strip'), x0 = null, y0 = 0, card = null, horiz = null;   // v27.41: the card follows the finger; past 45 px it goes to the next (left) or previous (right) quest
+  st.addEventListener('touchstart', function (e) { card = e.touches.length === 1 ? e.target.closest('.qs-card') : null; x0 = card ? e.touches[0].clientX : null; y0 = card ? e.touches[0].clientY : 0; horiz = null; if (card) card.classList.remove('back', 'in-l', 'in-r'); }, { passive: true });
+  st.addEventListener('touchmove', function (e) {
+    if (x0 === null || !card) return; var dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0;
+    if (horiz === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) horiz = Math.abs(dx) > Math.abs(dy);
+    if (horiz) { card.classList.add('drag'); card.style.transform = 'translateX(' + Math.round(dx) + 'px) rotate(' + (dx / 40).toFixed(1) + 'deg)'; }
+  }, { passive: true });
+  st.addEventListener('touchend', function (e) {
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0, c = card; x0 = null; card = null;
+    if (c) { c.classList.remove('drag'); c.classList.add('back'); c.style.transform = ''; }
+    if (horiz !== false && Math.abs(dx) > 45 && c) { QS.autoPick = false; QS.slide = dx < 0 ? 'in-r' : 'in-l'; qsStep(dx < 0 ? 1 : -1); }
+  }, { passive: true });
+  st.addEventListener('touchcancel', function () { if (card) { card.classList.remove('drag'); card.style.transform = ''; } x0 = null; card = null; }, { passive: true });
 }
 function qsStrip() {
   var d = QS.d, n = QS.order.length, h = '';
@@ -9117,10 +9200,12 @@ function qsStrip() {
     var l3 = n ? '<b style="color:#ff4fa3">♥ ' + tot + '</b> up for grabs' + (near < 1e8 ? ' · nearest ' + qsMi(near) : '') : '';
     h = '<div class="qs-card"><div class="qs-ct" style="font-size:19px">' + t + '</div><div class="qs-cm">' + l2 + '</div>' + (l3 ? '<div class="qs-cn">' + l3 + '</div>' : '') + '</div>';
   } else h = qsCardHtml(QS.order[QS.sel], QS.sel, n);
+  if (QS.slide) { h = h.replace('class="qs-card', 'class="qs-card ' + QS.slide); QS.slide = ''; }   // v27.41: the card slides in from the side it was swiped to
   var dots = ''; for (var i = 0; i < n && n > 1; i++) dots += i === QS.sel ? '<b>●</b>' : '●';
   $('qs-strip').innerHTML = '<div class="qs-nav"><button class="qs-arr" data-act="qsprev" aria-label="Previous">&#8249;</button>' + h + '<button class="qs-arr" data-act="qsnext" aria-label="Next">&#8250;</button></div>' + (dots ? '<div class="qs-dots">' + dots + '</div>' : '') +
     (QS.sel >= 0 ? '<div class="qs-go">' + qsActsHtml(QS.order[QS.sel]) + '</div>' : '');
   $('qs-all').className = 'qs-all' + (QS.sel < 0 ? ' on' : '');
+  $('qs-all').style.display = n ? '' : 'none';   // v27.41: SEE ALL only when there is something to see
 }
 function qsListHtml() {
   var n = QS.order.length, h = '<div class="off">Map needs a connection</div>';
@@ -9131,12 +9216,16 @@ function qsListHtml() {
 function qsRender() {
   if (!QS.built || !QS.d) return;
   if (!QS.map) { var hm = QS.d.home; QS.night = qsNightAt(hm ? hm.lat : 51.508, hm ? hm.lng : -0.128); qsNightClass(); }
-  qsDerive(); qsHud(); qsStrip();
+  var pick = !!QS.autoPick;   // v27.41: opening the tab: the view and the quest that matter most, its card showing
+  if (pick) qsAutoPick();
+  qsDerive();
+  if (pick) QS.sel = QS.order.length ? 0 : -1;
+  qsHud(); qsStrip();
   var nomap = QS.mapFail || QS.libs === 3;
   $('scr-quests').classList.toggle('nomap', nomap);
   $('qs-list').innerHTML = nomap ? qsListHtml() : '';
   $('qs-load').classList.toggle('on', !nomap && !QS.ready);
-  if (!nomap && QS.ready) { qsMarkers(); qsRoute(); qsEdges(); if (!QS.fitted) { QS.fitted = true; qsFit(false); } }
+  if (!nomap && QS.ready) { qsMarkers(); qsRoute(); qsEdges(); if (!QS.fitted || pick) { QS.fitted = true; if (QS.sel >= 0) qsFlySel(QS.pickFly && pick); else qsFit(false); } QS.pickFly = true; }
   if (QN) qnRender();
 }
 function qsRoute() {
@@ -9167,7 +9256,13 @@ function qsFit(anim) {
   var b = new maplibregl.LngLatBounds(pts[0], pts[0]); pts.forEach(function (p) { b.extend(p); });
   QS.map.fitBounds(b, { padding: { top: 120, bottom: 250, left: 50, right: 50 }, maxZoom: 16, duration: anim ? 900 : 0, pitch: 0, bearing: 0 });
 }
+function qsFlySel(anim) {   // v27.41: the camera on the chosen quest (no fly the first time the map shows)
+  var q = QS.order[QS.sel]; if (!q || !QS.map || q._cl < 0) { if (QS.map) qsFit(false); return; }
+  var o = { center: QS.clusters[q._cl].pos, zoom: 15.6, pitch: 50, bearing: -18, padding: { top: 100, bottom: 250, left: 0, right: 0 } };
+  if (anim) QS.map.flyTo(Object.assign(o, { duration: 1400 })); else QS.map.jumpTo(o);
+}
 function qsSelect(i) {
+  QS.autoPick = false;
   if (i < 0) { QS.sel = -1; qsStrip(); if (QS.ready) { qsMarkers(); qsRoute(); qsFit(true); } return; }
   var q = QS.order[i]; if (!q) return;
   var was = QS.sel >= 0 ? QS.order[QS.sel]._cl : -2;
@@ -9245,10 +9340,10 @@ function qsEnter() {
 function qsLeave() { document.documentElement.classList.remove('qs-on'); }
 function loadQuests(force) {
   qsEnter();
-  var after = function () { qsMarkSeen(); qsMomentsCheck(); if (QS.wantRw) { QS.wantRw = false; qsRewardsOpen(); } };
-  if (!force && QS.d && TF.quests && Date.now() - TF.quests < FRESH_MS) { setTimeout(after, 0); return Promise.resolve(); }
-  return call('getQuests').then(function (r) { TF.quests = Date.now(); if (qsTake(r)) { QS.seenSent = false; qsRender(); after(); } }, function (e) {
-    TF.quests = Date.now();
+  var after = function () { qsMarkSeen(); qsMomentsCheck(); if (QS.wantRw) { QS.wantRw = false; qsRewardsOpen(); } if (QS.wantWish) { var wt = QS.wantWish; QS.wantWish = ''; qwOpen(wt); } else qwRender(); };
+  if (!force && QS.d && TF.quests && Date.now() - TF.quests < FRESH_MS) { QS.autoPick = false; setTimeout(after, 0); return Promise.resolve(); }
+  return call('getQuests').then(function (r) { TF.quests = Date.now(); if (qsTake(r)) { QS.seenSent = false; qsRender(); after(); } QS.autoPick = false; }, function (e) {
+    TF.quests = Date.now(); QS.autoPick = false;
     if (!QS.d) { $('qs-load').classList.remove('on'); $('scr-quests').classList.add('nomap'); $('qs-list').innerHTML = '<div class="off">' + esc(e && e.message ? e.message : 'Side Quests could not load') + '</div>'; }
   });
 }
@@ -9355,9 +9450,9 @@ function qnSearch() {
 }
 var QS_ACTS = {
   qsback: function () { go(QS.back && QS.back !== 'quests' ? QS.back : 'home'); },
-  qsmode: function (el) { QS.mode = el.getAttribute('data-m'); QS.sel = -1; QS.fitted = false; qsPlaceClose(); qsRender(); },
-  qsall: function () { qsSelect(-1); },
-  qsprev: function () { qsStep(-1); }, qsnext: function () { qsStep(1); },
+  qsmode: function (el) { QS.autoPick = false; QS.mode = el.getAttribute('data-m'); qsPlaceClose(); QS.sel = -1; qsRender(); if (QS.order.length) qsSelect(0); else qsFit(true); },   // v27.41: the first quest of that view
+  qsall: function () { QS.autoPick = false; qsSelect(-1); },
+  qsprev: function () { QS.autoPick = false; qsStep(-1); }, qsnext: function () { QS.autoPick = false; qsStep(1); },
   qsloc: function () { qsLocate(true); },
   qsnew: function () { qsNewOpen(null); },
   qsedge: function (el) { var c = QS.clusters[+el.getAttribute('data-i')]; if (c) qsSelect(c.idx[0]); },
@@ -9387,9 +9482,10 @@ var QS_ACTS = {
   qnsend: function () { qnSend(); }
 };
 bindActs($('scr-quests'), QS_ACTS);
+['click', 'pointerdown'].forEach(function (t) { $('scr-quests').addEventListener(t, function () { QS.autoPick = false; }, true); });   // v27.41: once you touch the tab it stops choosing the quest for you
 /* ---- pass 2 (35w-9): every action, the game moments, the scoreboard, rewards, the Home card, Reminders ---- */
 var QS_MOM = null, QS_MOM_T = [], QS_TIPS = ['Tip: quests at Home need no address.', 'Tip: hold the map to drop a pin anywhere.', 'Tip: finish before the deadline for an early heart.', 'Tip: a quest nobody answers passes by itself after a day.'];
-QS.shown = {}; QS.wantRw = false; QS.seenSent = false;
+QS.shown = {}; QS.wantRw = false; QS.wantWish = ''; QS.seenSent = false;
 function qsSubj() { var n = QS.d ? QS.d.partner : qsPartner(), pm = hhMember(n); return pm && pm.pron && pm.pron[1] ? String(pm.pron[1]) : n; }
 function qsCap(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
 function qsLetKey() { return 'qsLet_' + PROFILE; }
@@ -9444,16 +9540,19 @@ function qsCardHtml(q, i, n) {
     else sub = 'You both earn the hearts';
   }
   else if (mine) {
-    if (q.status === 'claimed') { tag = 'DONE, WAITING FOR A PASS'; sub = 'No answer in 24 hours and it passes by itself.'; }
+    if (q.status === 'claimed' && q.wish === 's') { tag = 'WISH DONE, WAITING FOR A YES'; sub = 'Waiting for ' + q.from + ' to say yes. No answer in 24 hours and it counts by itself.'; }   // v27.42
+    else if (q.status === 'claimed') { tag = 'DONE, WAITING FOR A PASS'; sub = 'No answer in 24 hours and it passes by itself.'; }
     else if (q.timesup) { tag = 'TIME’S UP'; cls += ' tu'; sub = 'Did you get it done?'; }
     else if (q.status === 'countered') { tag = 'COUNTER-OFFER SENT'; sub = 'Waiting for ' + q.from + ': ' + qsCounterText(q); }
     else if (q.status === 'accepted') tag = 'ACCEPTED';
   } else {
-    if (q.status === 'claimed') { tag = 'YOUR CALL'; cls += ' yc'; sub = 'No answer in 24 hours and it passes by itself.'; }
+    if (q.status === 'claimed' && q.wish === 's') { tag = 'WISH GRANTED?'; cls += ' yc'; sub = q.to + ' did one of your wishes. Say yes and it counts, with a surprise ♥.'; }   // v27.42
+    else if (q.status === 'claimed') { tag = 'YOUR CALL'; cls += ' yc'; sub = 'No answer in 24 hours and it passes by itself.'; }
     else if (q.status === 'notdone' || q.status === 'missed') { cls += ' fl'; tag = q.status === 'missed' ? 'MISSED' : 'NOT DONE'; }
     else if (q.timesup) cls += ' tu';
     var sl = qsStateLine(q); if (!sub) sub = sl;
   }
+  if (q.wish && !cot) cot = '<span class="qs-tag wi">WISH</span>';   // v27.42: it came from Wishes
   var rw = q.reward ? '<div class="qs-rw"><span class="h">🎁 REWARD</span><span>' + esc(q.reward) + '</span></div>' : (q.has_reward ? '<div class="qs-rw"><span class="h">🎁 MYSTERY REWARD</span><span class="qs-bars"><i style="width:92%"></i><i style="width:64%"></i></span></div>' : '');
   return '<div class="' + cls + '">' + (n > 1 ? '<div class="qs-count">' + (i + 1) + ' / ' + n + '</div>' : '') + '<div class="qs-ct"><span class="qs-who">' + esc(String(q.from).charAt(0).toUpperCase()) + '</span><span class="qs-tt"><i>' + esc(q.emoji || '') + '</i><span>' + esc(q.title) + '</span></span></div>' +
     '<div class="qs-cm"><b>' + qsHearts(q.hearts) + '</b> · ' + esc(qsDueText(q)) + (where ? ' · ' + esc(where) : '') + '</div>' + (q.note ? '<div class="qs-cn">' + esc(q.note) + '</div>' : '') + (tag || cot ? '<div class="qs-tags">' + cot + (tag ? '<span class="qs-tag">' + tag + '</span>' : '') + '</div>' : '') + (sub ? '<div class="qs-st">' + esc(sub) + '</div>' : '') + rw + qsStampHtml(q) + '</div>';
@@ -9466,16 +9565,17 @@ function qsActsHtml(q) {
     return B('claim', 'WE DID IT', 1) + (q.to === me ? B('decline', 'DECLINE') : B('cancel', 'CANCEL QUEST'));
   }
   if (q.to === me) {
-    if (q.status === 'claimed') return B('unclaim', 'NOT YET');
+    if (q.status === 'claimed') return B('unclaim', q.wish === 's' ? 'TAKE IT BACK' : 'NOT YET');
     if (q.timesup) return B('claim', 'I DID IT', 1) + B('missed', 'I MISSED IT');
     if (q.status === 'open') return B('claim', 'I DID IT', 1) + B('accept', 'ACCEPT') + B('counter', 'COUNTER') + B('decline', 'DECLINE');
     if (q.status === 'accepted') return B('claim', 'I DID IT', 1) + B('counter', 'COUNTER') + B('decline', 'DECLINE');
     if (q.status === 'countered') return B('claim', 'I DID IT', 1) + B('decline', 'DECLINE');
     return '';
   }
-  if (q.status === 'claimed') return B('pass', 'PASS', 1) + B('notdone', 'NOT DONE');
+  if (q.status === 'claimed') return q.wish === 's' ? B('pass', 'YES YOU DID', 1) + B('cancel', 'NOT YET') : B('pass', 'PASS', 1) + B('notdone', 'NOT DONE');   // v27.42: a wish done as a surprise
   if (q.status === 'countered') return B('deal', 'DEAL', 1) + B('nodeal', 'NO DEAL');
   if (q.status === 'notdone' || q.status === 'missed') return B('again', 'SEND IT AGAIN', 1) + B('letgo', 'LET IT GO');
+  if (q.status === 'open' || q.status === 'accepted') return B('settick', 'THEY DID IT', 1) + B('cancel', 'CANCEL QUEST');   // v27.41: the setter ticks it off without waiting for I DID IT
   return B('cancel', 'CANCEL QUEST');
 }
 function qsFlame(s, plain) {   // v27.39: a flame beside a score from a streak of 3; bigger at 5, 10 and 25
@@ -9487,10 +9587,10 @@ function qsScoreChip(name, label) {
   return '<button data-act="qsscore" aria-label="' + esc(name) + ' scores"><em>' + esc(label) + '</em><b>♥ ' + (s ? s.hearts : 0) + '</b>' + qsFlame(s) + '<small>' + esc(rn) + '</small></button>';
 }
 function qsHud() {
-  var d = QS.d, me = d ? d.me : PROFILE, pt = d ? d.partner : qsPartner(), gifts = d && d.rewards ? d.rewards.mine.length + d.rewards.owe.filter(function (r) { return r.state === 'claimed'; }).length : 0;
+  var d = QS.d, me = d ? d.me : PROFILE, pt = d ? d.partner : qsPartner(), gifts = d && d.rewards ? d.rewards.mine.length + d.rewards.owe.filter(function (r) { return r.state === 'claimed'; }).length : 0, nw = d ? qwNewCount() : 0;
   $('qs-hud').innerHTML = '<div class="qs-r1"><button class="qs-back" data-act="qsback" aria-label="Back">&#8249;</button><div class="qs-ttl">SIDE QUESTS</div><div class="qs-sc">' + (d ? qsScoreChip(me, 'YOU') + qsScoreChip(pt, String(pt).charAt(0).toUpperCase()) : '') + '</div></div>' +
     '<div class="qs-r2"><div class="qs-sw"><button data-act="qsmode" data-m="me"' + (QS.mode === 'me' ? ' class="on"' : '') + '>FOR ME</button><button data-act="qsmode" data-m="set"' + (QS.mode === 'set' ? ' class="on"' : '') + '>I SET</button></div>' +
-    '<button class="qs-gift" data-act="qsrewards" aria-label="Rewards">🎁' + (gifts ? '<b>' + gifts + '</b>' : '') + '</button><button class="qs-new" data-act="qsnew">+ NEW</button></div>';
+    '<button class="qs-gift qs-wb" data-act="qswishes" aria-label="Wishes">💝' + (nw ? '<b>' + nw + '</b>' : '') + '</button>' + '<button class="qs-gift" data-act="qsrewards" aria-label="Rewards">🎁' + (gifts ? '<b>' + gifts + '</b>' : '') + '</button><button class="qs-new" data-act="qsnew">+ NEW</button></div>';
 }
 /* ---- running an action ---- */
 function qsAfter() {
@@ -9566,7 +9666,7 @@ function qsGuess(id, a, data) {   // changes QS.d the way the server will; retur
     }
     else if (a === 'decline' && openish) { q.status = 'declined'; q.decline_line = String(data.line || '').slice(0, 80); q.judged_at = t; q.counter = null; }
     else if (a === 'claim' && openish) { q.status = 'claimed'; q.claimed_at = t; q.counter = null; }
-    else if (a === 'unclaim' && st === 'claimed') { q.status = 'accepted'; q.claimed_at = ''; }
+    else if (a === 'unclaim' && st === 'claimed') { if (q.wish === 's') { q.status = 'cancelled'; q.claimed_at = ''; q.judged_at = t; } else { q.status = 'accepted'; q.claimed_at = ''; } }   // v27.42: taking back a surprise cancels it
     else if (a === 'missed' && openish) { q.status = 'missed'; q.judged_at = t; q.counter = null; }
     else if (a === 'seen') q.seen_new = 1;
     else if (a === 'seenresult') q.seen_result = 1;
@@ -9583,12 +9683,19 @@ function qsGuess(id, a, data) {   // changes QS.d the way the server will; retur
     else if (a === 'pass' && st === 'claimed') {
       q.status = 'passed'; q.judged_at = t; q.thanks = String(data.thanks || '').slice(0, 80); q.auto_pass = 0;
       q.early = q.due_at && q.due_kind !== 'none' && q.claimed_at && q.claimed_at <= q.due_at ? 1 : 0;
+      qsBump(q.to, q.hearts + q.early + (q.bonus ? 1 : 0), 1);   // v27.42: + the surprise heart
+      if (q.reward) { q.reward_state = ''; qsRwMove(q, 'owe'); }
+    }
+    else if (a === 'settick' && (st === 'open' || st === 'accepted')) {   // v27.41: THEY DID IT, exactly like I DID IT then PASS at this moment
+      q.status = 'passed'; q.claimed_at = t; q.judged_at = t; q.thanks = ''; q.auto_pass = 0; q.counter = null; q.set_tick = 1;
+      q.early = q.due_at && q.due_kind !== 'none' && q.claimed_at <= q.due_at ? 1 : 0;
       qsBump(q.to, q.hearts + q.early, 1);
       if (q.reward) { q.reward_state = ''; qsRwMove(q, 'owe'); }
     }
     else if (a === 'unpass' && st === 'passed' && !q.reward_state) {
-      qsBump(q.to, -(q.hearts + (q.early ? 1 : 0)), -1);
-      q.status = 'claimed'; q.judged_at = ''; q.early = 0; q.thanks = ''; qsRwMove(q, null);
+      qsBump(q.to, -(q.hearts + (q.early ? 1 : 0) + (q.bonus ? 1 : 0)), -1);
+      if (q.set_tick) { q.status = 'accepted'; q.claimed_at = ''; q.set_tick = 0; } else q.status = 'claimed';   // v27.41: Undo of THEY DID IT puts it back as it was before
+      q.judged_at = ''; q.early = 0; q.thanks = ''; qsRwMove(q, null);
     }
     else if (a === 'notdone' && st === 'claimed') { q.status = 'notdone'; q.judged_at = t; }
     else if (a === 'cancel' && ['passed', 'notdone', 'missed', 'declined', 'cancelled'].indexOf(st) < 0) { q.status = 'cancelled'; q.judged_at = t; }
@@ -9605,10 +9712,10 @@ function qsGuess(id, a, data) {   // changes QS.d the way the server will; retur
 }
 function qsHomeScores(id, a) {   // the Home card's two scores follow a pass (the quest is read from the tab's copy)
   var b = H && H.quests, q = QS.d && qsQuestById(id); if (!b || !b.scores || !q) return;
-  var tot = q.hearts + (q.early ? 1 : 0);
+  var tot = q.hearts + (q.early ? 1 : 0) + (q.bonus ? 1 : 0);
   (q.coop ? [q.from, q.to] : [q.to]).forEach(function (nm) {   // v27.39: a passed co-op mission scores for both
     var s = nm === QS.d.me ? b.scores.me : b.scores.partner; if (!s) return;
-    if (a === 'pass' && q.status === 'passed') s.hearts = (s.hearts || 0) + tot; else if (a === 'unpass') s.hearts = Math.max(0, (s.hearts || 0) - tot);
+    if ((a === 'pass' || a === 'settick') && q.status === 'passed') s.hearts = (s.hearts || 0) + tot; else if (a === 'unpass') s.hearts = Math.max(0, (s.hearts || 0) - tot);
     var sc = QS.d.scores && QS.d.scores[nm]; if (sc && sc.rank) s.rank = sc.rank; s.hearts = sc ? sc.hearts : s.hearts;
   });
 }
@@ -9634,8 +9741,9 @@ function qsRun(id, a, data, el, done) {
   if (g) qsHomeScores(id, a);
   qsHomeLocal(id, a);
   if (g && QS.built) qsAfter();
-  if (a === 'pass') {
-    toastUndo('Passed', function () { qsRun(id, 'unpass', {}); }, 'Undo'); clearTimeout(toastT); toastT = setTimeout(function () { $('toast').className = ''; toastFn = null; }, 10000);   // ten seconds to change your mind
+  QS.autoPick = false;
+  if (a === 'pass' || a === 'settick') {   // v27.41: THEY DID IT has the same ten seconds to change your mind
+    toastUndo(a === 'pass' ? 'Passed' : 'Ticked off', function () { qsRun(id, 'unpass', {}); }, 'Undo'); clearTimeout(toastT); toastT = setTimeout(function () { $('toast').className = ''; toastFn = null; }, 10000);   // ten seconds to change your mind
   } else if (a === 'claim') { var cq0 = qsQuestById(id); toast(cq0 && cq0.coop ? 'Ticked. Waiting for ' + QS.d.partner + ' to confirm' : 'Done. Waiting for a pass'); }
   if (typeof done === 'function') done(g && g.id ? { ok: true, id: g.id } : { ok: true });
   if (cur === 'house' && typeof renderReminders === 'function') renderReminders();
@@ -9721,10 +9829,11 @@ function qsMomentsCheck() {
 }
 function qsMoment(q) {
   QS.shown[q.id] = 1; QS_MOM = q.id; qsMomClear();
-  var win = q.status === 'passed', total = q.hearts + (q.early ? 1 : 0), box = $('qs-mom'), rk = QS.d.scores[QS.d.me].rank, ru = win ? q.rankup : null;
-  var h = '<div class="band">' + qsPalms() + '<div class="k">' + (win ? 'QUEST COMPLETE' : 'QUEST FAILED') + '</div></div><div class="mid"><div class="nm"><i>' + esc(q.emoji || '') + '</i> ' + esc(q.title) + '</div>';
+  var win = q.status === 'passed', total = q.hearts + (q.early ? 1 : 0) + (q.bonus ? 1 : 0), box = $('qs-mom'), rk = QS.d.scores[QS.d.me].rank, ru = win ? q.rankup : null;
+  var h = '<div class="band">' + qsPalms() + '<div class="k">' + (win ? (q.wish === 's' ? 'WISH GRANTED' : 'QUEST COMPLETE') : 'QUEST FAILED') + '</div></div><div class="mid"><div class="nm"><i>' + esc(q.emoji || '') + '</i> ' + esc(q.title) + '</div>' +
+    (win && q.set_tick ? '<div class="tk">' + esc(q.from) + ' ticked it off for you</div>' : '');   // v27.41
   if (win) {
-    h += '<div class="hs"><span class="cnt" id="qm-cnt">♥ 0</span><span class="early" id="qm-early">EARLY +♥</span></div>';
+    h += '<div class="hs"><span class="cnt" id="qm-cnt">♥ 0</span><span class="early" id="qm-early">EARLY +♥</span>' + (q.bonus ? '<span class="bonus" id="qm-bonus">SURPRISE +♥</span>' : '') + '</div>';
     if (q.reward) h += '<div class="rwb" id="qm-rw"><span class="h">🎁 MYSTERY REWARD</span><b id="qm-rwt">' + esc(q.reward) + '</b></div>';
     if (ru) h += '<div class="rk" id="qm-rk">' + qsPalms() + '<div class="bg">' + (ru.stars ? '★' + ru.stars : ru.n) + '</div><div><div class="up">RANK UP</div><div class="rn">' + esc(ru.stars ? 'Legend ★' + ru.stars : ru.name) + '</div><div class="nx">' + (rk && rk.next ? 'Next: ' + esc(rk.next.name) + ' at ' + rk.next.at + ' ♥' : '') + '</div></div></div>';
   } else h += '<div class="nh">No hearts lost</div><div class="nh2">' + (q.status === 'missed' ? 'Time ran out this time.' : 'Not this time.') + '</div>';
@@ -9737,7 +9846,8 @@ function qsMoment(q) {
   if (win) {
     for (var i = 1; i <= q.hearts; i++) (function (n) { at(500 + n * 330, function () { $('qm-cnt').textContent = '♥ ' + n; $('qm-cnt').classList.remove('pop'); void $('qm-cnt').offsetWidth; $('qm-cnt').classList.add('pop'); }); })(i);
     var t = 500 + q.hearts * 330 + 350;
-    if (q.early) { at(t, function () { $('qm-early').classList.add('on'); $('qm-cnt').textContent = '♥ ' + total; }); t += 600; }
+    if (q.early) { at(t, function () { $('qm-early').classList.add('on'); $('qm-cnt').textContent = '♥ ' + (q.hearts + 1); }); t += 600; }
+    if (q.bonus) { at(t, function () { $('qm-bonus').classList.add('on'); $('qm-cnt').textContent = '♥ ' + total; }); t += 600; }   // v27.42: the surprise heart
     if (q.reward) { at(t, function () { $('qm-rw').classList.add('on'); }); at(t + 500, function () { $('qm-rw').classList.add('open'); }); t += 1300; }
     if (ru) { at(t, function () { $('qm-rk').classList.add('on'); }); t += 800; }
     at(t, function () { box.classList.add('done'); });
@@ -9835,6 +9945,7 @@ function qsHomeHtml(b) {
   if (!yc.length && !tu.length && !fr.length && !nw.length && !rwc) return '';
   function em(x) { return '<i>' + esc(x.emoji || '') + '</i>'; }
   yc.forEach(function (q) {
+    if (q.wish === 's') { h += '<div class="qh-row"><div class="t"><span class="qh-tg wi">WISH GRANTED?</span><b>' + em(q) + esc(q.title) + '</b><small>' + esc(pt) + ' did one of your wishes · ' + qsHearts(q.hearts) + ' + a surprise ♥</small></div><div class="bt"><button class="p" data-act="qhpass" data-id="' + esc(q.id) + '">YES YOU DID</button><button data-act="qhwnot" data-id="' + esc(q.id) + '">NOT YET</button></div></div>'; return; }   // v27.42
     if (q.coop) { h += '<div class="qh-row co"><div class="t"><span class="qh-tg co">CO-OP</span> <span class="qh-tg">YOUR CALL</span><b>' + em(q) + esc(q.title) + '</b><small>' + esc(pt) + ' says you did it · ' + qsHearts(q.hearts) + ' for you both</small></div><div class="bt"><button class="p" data-act="qhpass" data-id="' + esc(q.id) + '">CONFIRM</button><button data-act="qhunclaim" data-id="' + esc(q.id) + '">NOT YET</button></div></div>'; return; }
     h += '<div class="qh-row"><div class="t"><span class="qh-tg">YOUR CALL</span><b>' + em(q) + esc(q.title) + '</b><small>' + esc(pt) + ' says it is done · ' + qsHearts(q.hearts) + '</small></div><div class="bt"><button class="p" data-act="qhpass" data-id="' + esc(q.id) + '">PASS</button><button data-act="qhnot" data-id="' + esc(q.id) + '">NOT DONE</button></div></div>';
   });
@@ -9877,6 +9988,206 @@ HOME_ACTS.qhunclaim = function (el) { qhRun(el, 'unclaim'); };
 HOME_ACTS.qhdid = function (el) { qhRun(el, 'claim'); };
 HOME_ACTS.qhmiss = function (el) { qhRun(el, 'missed'); };
 bindActs($('scr-house'), { qsremtick: function (el) { qhRun(el, 'claim'); }, qhopen: function () { go('quests'); } });
+/* ===== v27.42 Wishes (SETUP 119, BUILD_SPEC_v2742.md): a page inside Side Quests, a hopper of ideas each of you would like some day (never a list of requests;
+ * nothing on Home, no reminders). SWIPE ideas right (I'd like this) or left (not for me), MY IDEAS (add your own), and the partner's ideas (rights only): did one?
+ * one tap on I DID IT (the partner says Yes you did; the idea stays on the list, done N times), or the quieter plan it (a quest with a day, on the map). Both right on
+ * the same idea is a match, offered as a co-op mission. Server: wishSwipe / wishAdd / wishAct. Each tap changes the phone first, then goes out through the outbox. ===== */
+var QW = { tab: 'deck', redo: false, seen: {}, match: '', busy: false, drag: false, dirty: false };
+function qwData() { var w = QS.d && QS.d.wishes; if (!w) { w = { mine: [], swiped: {}, theirs: [], matches: [], today: null }; if (QS.d) QS.d.wishes = w; } if (!w.swiped) w.swiped = {}; return w; }
+function qwIdeas() { return ((QS.d && QS.d.ideas && QS.d.ideas.quests) || []).filter(function (x) { return x.key && String(x.title).indexOf(' here') < 0; }); }
+function qwHash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 1000003; return h; }
+function qwDeck() {   // the ideas not swiped yet (a mixed order of its own for each player; a new idea turns up among them); "go through skipped" deals the lefts again
+  var w = qwData(), me = QS.d.me;
+  return qwIdeas().filter(function (x) { var c = w.swiped[x.key]; return QW.redo ? c === 'left' && !QW.seen[x.key] : !c; }).sort(function (a, b) { return qwHash(me + a.key) - qwHash(me + b.key); });
+}
+function qwSeenKey() { return 'qsWishSeen_' + PROFILE; }
+function qwNewCount() { var s = ''; try { s = store().getItem(qwSeenKey()) || ''; } catch (e) { /* none */ } return QS.d && QS.d.wishes ? QS.d.wishes.theirs.filter(function (x) { return String(x.at || '') > s; }).length : 0; }
+function qwSeenNow() { var w = qwData(), top = ''; w.theirs.forEach(function (x) { if (String(x.at || '') > top) top = String(x.at); }); if (top) lsSet(qwSeenKey(), top); }
+function qwOpen(tab) { if (!QS.d) { QS.wantWish = tab || 'deck'; return; } if (tab) QW.tab = tab; QW.match = ''; var b = $('qs-wp'); b.classList.add('on'); qwRender(); b.scrollTop = 0; }
+function qwRender() {
+  var b = $('qs-wp'); if (!b || !b.classList.contains('on') || !QS.d) return;
+  if (QW.drag) { QW.dirty = true; return; }   // never redraw under a finger: after the drag
+  var pt = QS.d.partner, t = QW.tab;
+  if (t === 'theirs') qwSeenNow();
+  var tabs = [['deck', 'SWIPE'], ['mine', 'MY IDEAS'], ['theirs', String(pt).toUpperCase() + '’S']];
+  var h = '<div class="sun"></div><div class="pad"><button class="x" data-act="qwclose">CLOSE</button><h1>WISHES</h1><div class="sub">Swipe right on ideas you’d like some day. <b>' + esc(pt) + '</b> only sees your rights.</div>' +
+    '<div class="qs-sw qw-tabs">' + tabs.map(function (x) { return '<button data-act="qwtab" data-t="' + x[0] + '"' + (t === x[0] ? ' class="on"' : '') + '>' + esc(x[1]) + '</button>'; }).join('') + '</div>';
+  h += t === 'deck' ? qwDeckHtml() : t === 'mine' ? qwMineHtml() : qwTheirsHtml();
+  b.innerHTML = h + '</div>' + (QW.match ? qwMatchHtml(QW.match) : '');
+  if (t === 'deck') qwDragWire();
+}
+function qwTag(x) { return '<i>' + esc(x.emoji || '') + '</i>'; }
+function qwRow(x, line, btns, cls) { return '<div class="qw-row' + (cls ? ' ' + cls : '') + '"><div class="t">' + qwTag(x) + '<div><b>' + esc(x.title) + '</b><small>' + esc(line) + (x.hearts ? ' · <u>' + qsHearts(x.hearts) + '</u>' : '') + '</small></div></div>' + (btns ? '<div class="bt">' + btns + '</div>' : '') + '</div>'; }
+function qwDeckHtml() {
+  var deck = qwDeck(), n = deck.length, w = qwData();
+  if (!n) {
+    var lefts = Object.keys(w.swiped).filter(function (k) { return w.swiped[k] === 'left'; }).length;
+    return '<div class="qw-empty"><div class="e">✨</div><b>' + (QW.redo ? 'That is all the skipped ones' : 'You have been through every idea') + '</b><p>New ideas turn up here when they are added. Your own go in My ideas.</p>' +
+      (lefts ? '<button class="qs-chip on" data-act="qwredo">GO THROUGH SKIPPED (' + lefts + ')</button> ' : '') + '<button class="qs-chip" data-act="qwtab" data-t="mine">ADD YOUR OWN</button></div>';
+  }
+  var c = deck[0], nx = deck[1];
+  function card(x, cls, id) { return '<div class="qw-card ' + cls + '"' + (id ? ' id="' + id + '" data-key="' + esc(x.key) + '"' : '') + '>' + (id ? '<span class="stamp l">NOT FOR ME</span><span class="stamp r">SOME DAY</span>' : '') + '<div class="em">' + esc(x.emoji || '') + '</div><div class="tt">' + esc(x.title) + '</div><div class="gp">' + esc(x.group || '') + ' · <u>' + qsHearts(x.hearts) + '</u></div></div>'; }
+  return '<div class="qw-deck">' + (nx ? card(nx, 'nx') : '') + card(c, 'top', 'qw-top') + '</div>' +
+    '<div class="qw-left">' + n + (QW.redo ? ' skipped idea' : ' idea') + (n === 1 ? '' : 's') + ' to go</div>' +
+    '<div class="qw-btns"><button class="qw-no" data-act="qwno">✕<small>NOT FOR ME</small></button><button class="qw-yes" data-act="qwyes">♥<small>I’D LIKE THIS</small></button></div>';
+}
+function qwTimes(n) { return n ? 'done ' + (n === 1 ? 'once' : n === 2 ? 'twice' : n + ' times') : ''; }
+function qwLiveLine(lv, pt) { return lv.kind === 's' ? pt + ' did this one' : (lv.kind === 'p' ? pt + ' is planning it' : 'Co-op mission on') + (lv.due_kind && lv.due_kind !== 'none' && lv.due_at ? ' · ' + qsDueText({ due_kind: lv.due_kind, due_at: lv.due_at }) : ''); }
+function qwMineHtml() {
+  var w = qwData(), pt = QS.d.partner;
+  var h = '<div class="lb">ADD YOUR OWN</div><div class="qw-add"><input type="text" name="wem" class="em" maxlength="4" placeholder="✨" autocomplete="off" aria-label="Emoji"><input type="text" name="wt" class="pl" maxlength="60" placeholder="An idea you’d like some day" autocomplete="off" data-enter="qwadd"><button class="qs-chip on" data-act="qwadd">ADD</button></div>';
+  h += '<div class="lb">MY IDEAS</div>';
+  if (!w.mine.length) return h + '<div class="none">Nothing yet. Swipe right on ideas, or add your own.</div>';
+  w.mine.forEach(function (x) {
+    var lv = x.live, waits = lv && lv.kind === 's' && lv.status === 'claimed';
+    var line = lv ? qwLiveLine(lv, pt) : [x.match ? 'A match: you both like this' : x.custom ? 'Your own idea' : (x.group || ''), qwTimes(x.done)].filter(Boolean).join(' · ');
+    var btns = waits ? '<button class="p" data-act="qwok" data-q="' + esc(lv.quest_id) + '">YES YOU DID</button><button data-act="qwnot" data-q="' + esc(lv.quest_id) + '">NOT YET</button>' : (lv ? '' : '<button class="rm" data-act="qwrm" data-id="' + esc(x.id) + '" aria-label="Remove ' + esc(x.title) + '">REMOVE</button>');
+    h += qwRow(x, line, btns, waits ? 'yc' : '');
+  });
+  return h;
+}
+function qwTheirsHtml() {
+  var w = qwData(), pt = QS.d.partner, h = '', list = w.theirs.filter(function (x) { return !x.match; });
+  if (w.matches.length) {
+    h += '<div class="lb">IT’S A MATCH</div><div class="qw-tip">You both swiped right on these. Do one together as a co-op mission.</div>';
+    w.matches.forEach(function (m) { h += qwRow(m, m.live ? qwLiveLine({ kind: 'm', due_kind: m.live.due_kind, due_at: m.live.due_at }, pt) : ['You both like this', qwTimes(m.done)].filter(Boolean).join(' · '), m.live ? '' : '<button class="p" data-act="qwcoop" data-k="' + esc(m.key) + '">DO IT TOGETHER</button>', 'mt'); });
+  }
+  h += '<div class="lb">' + esc(String(pt).toUpperCase()) + '’S IDEAS</div>';
+  if (!list.length) return h + '<div class="none">' + (w.theirs.length ? 'Every one is a match, see above.' : esc(pt) + ' has not picked any ideas yet. They show here when ' + esc(pt) + ' swipes right on one.') + '</div>';
+  h += '<div class="qw-tip">Done one of these? Tap I DID IT. ' + esc(pt) + ' says yes and you get the hearts, plus one more ♥ for doing it unasked.</div>';
+  list.forEach(function (x) {   // the idea stays on the list after it is done: a cup of tea can be done again tomorrow
+    var lv = x.live, waits = lv && lv.status === 'claimed', planned = lv && !waits && lv.kind === 'p', btns;
+    var line = lv ? (waits ? 'Waiting for ' + pt + ' to say yes' : lv.kind === 'p' ? 'Planned' + (lv.due_at ? ' · ' + qsDueText({ due_kind: lv.due_kind, due_at: lv.due_at }) : '') : qwLiveLine(lv, pt)) : [x.custom ? pt + '’s own idea' : (x.group || ''), qwTimes(x.done)].filter(Boolean).join(' · ');
+    if (!lv) btns = '<button class="p big" data-act="qwdid" data-id="' + esc(x.id) + '">I DID IT</button><button class="ln" data-act="qwplan" data-id="' + esc(x.id) + '">plan it</button>';
+    else if (planned) btns = '<button class="p big" data-act="qwdidq" data-id="' + esc(x.id) + '" data-q="' + esc(lv.quest_id) + '">I DID IT</button>';
+    else if (waits && lv.kind === 's') btns = '<button class="rm" data-act="qwback" data-id="' + esc(x.id) + '" data-q="' + esc(lv.quest_id) + '">TAKE IT BACK</button>';
+    else btns = '';
+    h += qwRow(x, line, btns, waits ? 'yc' : '');
+  });
+  return h;
+}
+function qwMatchHtml(key) {
+  var m = qwData().matches.filter(function (x) { return x.key === key; })[0]; if (!m) return '';
+  return '<div class="qw-match"><div class="in"><div class="k">IT’S A MATCH!</div><div class="em">' + esc(m.emoji || '') + '</div><b>' + esc(m.title) + '</b><p>You and ' + esc(QS.d.partner) + ' both like this.</p>' +
+    '<button class="qs-send" data-act="qwcoop" data-k="' + esc(m.key) + '">DO IT TOGETHER</button><button class="qw-later" data-act="qwmatchx">KEEP SWIPING</button></div></div>';
+}
+/* ---- the swipe: the top card follows the finger; past 90 px it goes, right = I'd like this, left = not for me (no swipe up) ---- */
+function qwDragWire() {
+  var el = $('qw-top'); if (!el) return;
+  var x0 = null, y0 = 0, dx = 0, horiz = null, pid = null;
+  function end(go) {
+    if (x0 === null) return; x0 = null; QW.drag = false; el.classList.remove('drag');
+    if (go && Math.abs(dx) > 90) { qwSwipe(dx > 0 ? 'right' : 'left'); return; }
+    el.style.transform = ''; el.classList.add('back'); el.style.setProperty('--l', 0); el.style.setProperty('--r', 0);
+    if (QW.dirty) { QW.dirty = false; qwRender(); }
+  }
+  el.addEventListener('pointerdown', function (e) { if (QW.busy || (e.pointerType === 'mouse' && e.button !== 0)) return; x0 = e.clientX; y0 = e.clientY; dx = 0; horiz = null; pid = e.pointerId; el.classList.remove('back'); });
+  el.addEventListener('pointermove', function (e) {
+    if (x0 === null || e.pointerId !== pid) return; dx = e.clientX - x0; var dy = e.clientY - y0;
+    if (horiz === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) { horiz = Math.abs(dx) > Math.abs(dy); if (horiz) { QW.drag = true; el.classList.add('drag'); try { el.setPointerCapture(pid); } catch (x) { /* fine */ } } else { x0 = null; return; } }
+    if (!horiz) return;
+    el.style.transform = 'translateX(' + Math.round(dx) + 'px) rotate(' + (dx / 22).toFixed(1) + 'deg)';
+    el.style.setProperty('--r', Math.max(0, Math.min(1, dx / 90)).toFixed(2)); el.style.setProperty('--l', Math.max(0, Math.min(1, -dx / 90)).toFixed(2));
+  });
+  el.addEventListener('pointerup', function () { end(horiz === true); });
+  el.addEventListener('pointercancel', function () { dx = 0; end(false); });
+}
+function qwSwipe(choice) {
+  var el = $('qw-top'); if (!el || QW.busy) return;
+  var key = el.getAttribute('data-key'); QW.busy = true;
+  el.classList.remove('back', 'drag'); el.style.transform = ''; el.classList.add(choice === 'right' ? 'out-r' : 'out-l');
+  setTimeout(function () { QW.busy = false; QW.dirty = false; qwDoSwipe(key, choice); }, 220);
+}
+function qwDoSwipe(key, choice) {
+  var w = qwData(), idea = qwIdeas().filter(function (x) { return x.key === key; })[0]; if (!idea) return;
+  w.swiped[key] = choice; if (QW.redo) QW.seen[key] = 1;
+  var had = w.mine.filter(function (x) { return !x.custom && x.key === key; })[0], tmp = '', hers = w.theirs.filter(function (x) { return !x.custom && x.key === key; })[0];
+  if (choice === 'right' && !had) { tmp = tmpId(); had = { id: tmp, key: key, title: idea.title, emoji: idea.emoji, group: idea.group, hearts: idea.hearts, custom: 0, at: qsStamp(), done: 0, live: null, match: 0 }; w.mine.unshift(had); }
+  if (choice === 'left') { w.mine = w.mine.filter(function (x) { return x !== had; }); w.matches = w.matches.filter(function (m) { return m.key !== key; }); if (hers) hers.match = 0; }
+  if (choice === 'right' && hers) {
+    hers.match = 1; had.match = 1;
+    if (!w.matches.some(function (m) { return m.key === key; })) w.matches.unshift({ key: key, title: idea.title, emoji: idea.emoji, group: idea.group, hearts: idea.hearts, done: 0, live: null });
+    QW.match = key; if (navigator.vibrate) { try { navigator.vibrate([40, 60, 40]); } catch (e) { /* no buzz */ } }
+  }
+  qsSave(); qwRender(); qsHud();
+  var op = { handles: ['no', 'bad', 'gone', 'moved', 'clash'], onDone: qwAnswer, onFail: qwPutBack };
+  if (tmp) { op.tmp = tmp; op.realId = function (r) { return r && r.id; }; }
+  sendLater('wishSwipe', [key, choice], op);
+}
+function qwAnswer(r) { var was = QS.d ? JSON.stringify(QS.d.wishes || null) : ''; qsAnswer(r); if (QS.d && JSON.stringify(QS.d.wishes || null) !== was) { qwRender(); if (QS.built) qsHud(); } }
+function qwPutBack(e) {
+  toast(e && e.code === 'bad' && e.rawMsg ? e.rawMsg : 'That wish changed on ' + ((QS.d && QS.d.partner) || qsPartner() || 'your partner') + '’s phone', 'err');
+  call('getQuests').then(function (r) { TF.quests = Date.now(); if (qsTake(r)) { if (QS.built) { qsAfter(); qsHud(); } qwRender(); if (H) loadHome(true); } }, function () { /* offline: it stays as it is */ });
+}
+function qwAdd(el) {
+  var b = $('qs-wp'), t = String(val(b, 'wt') || '').trim().slice(0, 60), em = String(val(b, 'wem') || '').trim().slice(0, 4);
+  if (!t) { toast('Type an idea first', 'err'); return; }
+  var w = qwData(), own = w.mine.filter(function (x) { return x.custom; }).length;
+  if (own >= 60) { toast('That is a lot of wishes. Remove one first', 'err'); return; }
+  var tmp = tmpId(); w.mine.unshift({ id: tmp, key: '', title: t, emoji: em || '✨', group: 'My own', hearts: 2, custom: 1, at: qsStamp(), done: 0, live: null, match: 0 });
+  qsSave(); qwRender(); toast('Added. ' + QS.d.partner + ' can see it');
+  sendLater('wishAdd', [{ title: t, emoji: em }], { tmp: tmp, realId: function (r) { return r && r.id; }, handles: ['no', 'bad'], onDone: qwAnswer, onFail: qwPutBack });
+}
+// remove (my own) | surprise / plan (the partner's wish) | coop (id = an idea key we both love): the phone first, then the outbox
+function qwAct(id, a, data, done) {
+  var w = qwData(), d = QS.d, t = qsStamp(), nq = null, x;
+  if (a === 'remove') {
+    x = w.mine.filter(function (y) { return y.id === id; })[0]; if (!x) return;
+    w.mine = w.mine.filter(function (y) { return y !== x; });
+    if (!x.custom && x.key) { w.swiped[x.key] = 'left'; w.matches = w.matches.filter(function (m) { return m.key !== x.key; }); w.theirs.forEach(function (y) { if (y.key === x.key) y.match = 0; }); }
+  } else if (a === 'coop') {
+    x = w.matches.filter(function (m) { return m.key === id; })[0]; if (!x || x.live) return;
+    nq = qsNewLocal({ title: x.title, emoji: x.emoji, group: x.group, hearts: x.hearts, due_kind: data.due_kind || 'none', due_at: qsDueAtOf(data.due_kind, data.day, data.time), coop: true, coop_by: '', wish: 'm', bonus: 0 });
+    x.live = { quest_id: nq.id, status: 'open', due_kind: nq.due_kind, due_at: nq.due_at };
+  } else {
+    x = w.theirs.filter(function (y) { return y.id === id; })[0]; if (!x || x.live) return;
+    var sp = a === 'surprise';
+    nq = qsNewLocal({ from: d.partner, to: d.me, title: x.title, emoji: x.emoji, group: 'Wish', hearts: x.hearts, due_kind: sp ? 'none' : data.due_kind, due_at: sp ? '' : qsDueAtOf(data.due_kind, data.day, data.time), status: sp ? 'claimed' : 'accepted', claimed_at: sp ? t : '', seen_new: 1, wish: sp ? 's' : 'p', bonus: sp ? 1 : 0 });
+    x.live = { quest_id: nq.id, kind: sp ? 's' : 'p', status: nq.status, due_kind: nq.due_kind, due_at: nq.due_at };
+  }
+  if (nq) d.quests.unshift(nq);
+  qsSave(); if (nq && QS.built) qsAfter(); qwRender(); qsHud();
+  if (typeof done === 'function') done();
+  var op = { handles: ['no', 'bad', 'gone', 'moved', 'clash'], onDone: qwAnswer, onFail: qwPutBack };
+  if (nq) { op.tmp = nq.id; op.realId = function (r) { return r && r.quest_id; }; }
+  if (a === 'remove') op.idArg = 0;
+  sendLater('wishAct', [id, a, data || {}], op);
+}
+function qwFind(id) { return qwData().theirs.filter(function (y) { return y.id === id; })[0]; }
+function qwPlanSheet(x, coop) {
+  var pt = QS.d.partner, today = String(QS.d.now || '').slice(0, 10) || todayStr();
+  var opts = [['tonight', 'Tonight'], ['tomorrow', 'Tomorrow'], ['day', 'Pick a day'], ['time', 'Pick a time']]; if (coop) opts.unshift(['none', 'No rush']);
+  var s = qsDark(openSheet(coop ? 'Do it together' : 'Plan it', '<p class="qs-sp">' + (coop ? 'A co-op mission for you and ' + esc(pt) + ': <b>' + esc(x.title) + '</b>. You both earn the hearts.' : 'When will you do <b>' + esc(x.title) + '</b>? It goes on your quests and the map, and ' + esc(pt) + ' hears you planned it.') + '</p>' +
+    '<div class="lb">WHEN</div>' + qsChipsH('d', opts, 'tomorrow') + '<div class="qs-dt" style="display:none"><input type="date" name="day" min="' + esc(today) + '" value="' + esc(today) + '"><input type="time" name="time" style="display:none"></div>' +
+    '<button class="qs-send" data-act="qwplango">' + (coop ? 'START THE MISSION' : 'PLAN IT') + '</button>'));
+  qsSheetActs(s, { qwplango: function () {
+    var dk = qsPick(s.body, 'd') || 'tomorrow', day = String(val(s.body, 'day') || ''), tm = String(val(s.body, 'time') || '');
+    if ((dk === 'day' || dk === 'time') && !day) { toast('Pick a day', 'err'); return; }
+    if (dk === 'time') { if (!tm) { toast('Pick a time', 'err'); return; } if (qsTimeGone(day, tm)) { toast('Pick a time that has not gone', 'err'); return; } }
+    var ad = { due_kind: dk, day: dk === 'day' || dk === 'time' ? day : '' }; if (dk === 'time') ad.time = tm;
+    qwAct(coop ? x.key : x.id, coop ? 'coop' : 'plan', ad, function () { s.close(); toast(coop ? 'Co-op mission on' : 'Planned. ' + pt + ' can see it'); });
+  } });
+}
+QS_ACTS.qswishes = function () { qwOpen(qwNewCount() ? 'theirs' : QW.tab); };
+QS_ACTS.qwclose = function () { $('qs-wp').classList.remove('on'); QW.redo = false; QW.seen = {}; QW.match = ''; if (QS.built) qsHud(); };
+QS_ACTS.qwtab = function (el) { QW.tab = el.getAttribute('data-t'); QW.match = ''; qwRender(); $('qs-wp').scrollTop = 0; if (QS.built) qsHud(); };
+QS_ACTS.qwyes = function () { qwSwipe('right'); };
+QS_ACTS.qwno = function () { qwSwipe('left'); };
+QS_ACTS.qwredo = function () { QW.redo = true; QW.seen = {}; qwRender(); };
+QS_ACTS.qwmatchx = function () { QW.match = ''; qwRender(); };
+QS_ACTS.qwadd = function (el) { qwAdd(el); };
+QS_ACTS.qwrm = function (el) { qwAct(el.getAttribute('data-id'), 'remove', {}); toast('Removed'); };
+QS_ACTS.qwdid = function (el) { var x = qwFind(el.getAttribute('data-id')); if (!x || x.live) return; qwAct(x.id, 'surprise', {}, function () { toast('Nice. Waiting for ' + QS.d.partner + ' to say yes'); }); };   // one tap: TAKE IT BACK undoes it
+QS_ACTS.qwdidq = function (el) { var x = qwFind(el.getAttribute('data-id')), q = el.getAttribute('data-q'); if (x && x.live) x.live.status = 'claimed'; qsRun(q, 'claim', {}, el, function () { qwRender(); }); };   // a planned one: tick its quest
+QS_ACTS.qwback = function (el) { qwLiveOff(el.getAttribute('data-q'), false); qsRun(el.getAttribute('data-q'), 'unclaim', {}, el, function () { qwRender(); toast('Taken back'); }); };
+QS_ACTS.qwplan = function (el) { var x = qwFind(el.getAttribute('data-id')); if (x) qwPlanSheet(x, false); };
+QS_ACTS.qwcoop = function (el) { var k = el.getAttribute('data-k'), m = qwData().matches.filter(function (y) { return y.key === k; })[0]; QW.match = ''; qwRender(); if (m && !m.live) qwPlanSheet(m, true); };
+function qwLiveOff(qid, passed) { var w = QS.d && QS.d.wishes; if (!w) return; w.mine.concat(w.theirs).forEach(function (x) { if (x.live && x.live.quest_id === qid) { x.live = null; if (passed) x.done = (x.done || 0) + 1; } }); qsSave(); }
+QS_ACTS.qwok = function (el) { qwLiveOff(el.getAttribute('data-q'), true); qsRun(el.getAttribute('data-q'), 'pass', {}, el, function () { qwRender(); }); };
+QS_ACTS.qwnot = function (el) { qwLiveOff(el.getAttribute('data-q'), false); qsRun(el.getAttribute('data-q'), 'cancel', {}, el, function () { qwRender(); toast('Not yet. It stays on the list'); }); };
+/* the wisher's NOT YET on Home's YOUR CALL row */
+HOME_ACTS.qhwnot = function (el) { qhRun(el, 'cancel'); };
+/* ===== v27.42 Wishes (end) ===== */
 /* ===== 35w-9 SIDE QUESTS (end) ===== */
 /* ---------- 35l / 35q: Cars (its own tab: a card per car; the dates are typed, or looked up where the household has the DVLA look-up) ---------- */
 var CARS_ST = null;   // {cars:[...], lookup, key_set?} from getCars
