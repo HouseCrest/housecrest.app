@@ -3472,7 +3472,7 @@ function ribbonsSync(el) {   // puts the underline under the chosen tab (call af
   var on = r.querySelector('[aria-selected="true"]'), bar = r.querySelector('.rb-bar'); if (!on || !bar) return;
   bar.style.transform = 'translateX(' + Math.round(on.offsetLeft + (on.offsetWidth - 22) / 2) + 'px)';
 }
-var VERSION = 'House Crest v27.42 · Wishes';
+var VERSION = 'House Crest v27.43 · Late tick-offs';
 var SCH = null, SCH_HID = [];   // phase 23: the schools list and the hidden school dates (from getSettings), for Settings and the event sheet
 var PW = '';
 var PROFILE = '';
@@ -9057,6 +9057,7 @@ function qsByTime(at) { return 'by ' + qsDayShort(at) + ' ' + qsClockWord(String
 function qsDueText(q) {
   if (q.due_kind === 'none' || !q.due_at) return 'No rush';
   if (q.timesup) return "Time's up";
+  if ((q.status === 'missed' || q.status === 'notdone') && q.due_at.slice(0, 10) < todayStr()) return 'Was due ' + qsDayWord(q.due_at);   // v27.43: not "Tomorrow" for a quest that was due last week
   if (q.due_kind === 'time') return qsByTime(q.due_at);
   if (q.due_kind === 'tonight') return 'Tonight'; if (q.due_kind === 'tomorrow') return 'Tomorrow';
   var d = new Date(q.due_at.slice(0, 10) + 'T12:00:00'); return 'By ' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()];
@@ -9504,8 +9505,8 @@ function qsStateLine(q) {   // what the setter sees under each quest (the I SET 
   var pt = q.to, st = q.status;
   if (st === 'claimed') return pt + ' says it is done. Your call.';
   if (st === 'countered') return 'Counter-offer: ' + qsCounterText(q);
-  if (st === 'notdone') return 'Not done. Send it again or let it go.';
-  if (st === 'missed') return 'Missed. Send it again or let it go.';
+  if (st === 'notdone') return 'Not done. Did ' + pt + ' do it after all? Tick it off, send it again or let it go.';   // v27.43
+  if (st === 'missed') return 'Missed. Did ' + pt + ' do it after all? Tick it off, send it again or let it go.';
   if (q.timesup) return 'Time’s up, waiting for ' + pt;
   if (st === 'accepted') return pt + '’s on it';
   return 'Waiting for ' + pt;
@@ -9574,7 +9575,7 @@ function qsActsHtml(q) {
   }
   if (q.status === 'claimed') return q.wish === 's' ? B('pass', 'YES YOU DID', 1) + B('cancel', 'NOT YET') : B('pass', 'PASS', 1) + B('notdone', 'NOT DONE');   // v27.42: a wish done as a surprise
   if (q.status === 'countered') return B('deal', 'DEAL', 1) + B('nodeal', 'NO DEAL');
-  if (q.status === 'notdone' || q.status === 'missed') return B('again', 'SEND IT AGAIN', 1) + B('letgo', 'LET IT GO');
+  if (q.status === 'notdone' || q.status === 'missed') return (qsAgainDone(q) ? '' : B('settick', 'THEY DID IT', 1)) + B('again', 'SEND IT AGAIN', qsAgainDone(q) ? 1 : 0) + B('letgo', 'LET IT GO');   // v27.43: they did it after all
   if (q.status === 'open' || q.status === 'accepted') return B('settick', 'THEY DID IT', 1) + B('cancel', 'CANCEL QUEST');   // v27.41: the setter ticks it off without waiting for I DID IT
   return B('cancel', 'CANCEL QUEST');
 }
@@ -9686,7 +9687,8 @@ function qsGuess(id, a, data) {   // changes QS.d the way the server will; retur
       qsBump(q.to, q.hearts + q.early + (q.bonus ? 1 : 0), 1);   // v27.42: + the surprise heart
       if (q.reward) { q.reward_state = ''; qsRwMove(q, 'owe'); }
     }
-    else if (a === 'settick' && (st === 'open' || st === 'accepted')) {   // v27.41: THEY DID IT, exactly like I DID IT then PASS at this moment
+    else if (a === 'settick' && (st === 'open' || st === 'accepted' || ((st === 'missed' || st === 'notdone') && !qsAgainDone(q)))) {   // v27.41: THEY DID IT, exactly like I DID IT then PASS at this moment (v27.43: also once it says missed or not done)
+      q.set_was = st === 'missed' || st === 'notdone' ? st : '';
       q.status = 'passed'; q.claimed_at = t; q.judged_at = t; q.thanks = ''; q.auto_pass = 0; q.counter = null; q.set_tick = 1;
       q.early = q.due_at && q.due_kind !== 'none' && q.claimed_at <= q.due_at ? 1 : 0;
       qsBump(q.to, q.hearts + q.early, 1);
@@ -9694,7 +9696,7 @@ function qsGuess(id, a, data) {   // changes QS.d the way the server will; retur
     }
     else if (a === 'unpass' && st === 'passed' && !q.reward_state) {
       qsBump(q.to, -(q.hearts + (q.early ? 1 : 0) + (q.bonus ? 1 : 0)), -1);
-      if (q.set_tick) { q.status = 'accepted'; q.claimed_at = ''; q.set_tick = 0; } else q.status = 'claimed';   // v27.41: Undo of THEY DID IT puts it back as it was before
+      if (q.set_tick) { q.status = q.set_was || 'accepted'; if (q.status !== 'notdone') q.claimed_at = ''; q.set_tick = 0; q.set_was = ''; } else q.status = 'claimed';   // v27.41: Undo of THEY DID IT puts it back as it was before (v27.43: missed or not done too)
       q.judged_at = ''; q.early = 0; q.thanks = ''; qsRwMove(q, null);
     }
     else if (a === 'notdone' && st === 'claimed') { q.status = 'notdone'; q.judged_at = t; }
