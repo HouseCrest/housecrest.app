@@ -3472,7 +3472,7 @@ function ribbonsSync(el) {   // puts the underline under the chosen tab (call af
   var on = r.querySelector('[aria-selected="true"]'), bar = r.querySelector('.rb-bar'); if (!on || !bar) return;
   bar.style.transform = 'translateX(' + Math.round(on.offsetLeft + (on.offsetWidth - 22) / 2) + 'px)';
 }
-var VERSION = 'House Crest v27.43 · Late tick-offs';
+var VERSION = 'House Crest v27.44 · Wishes on the map';
 var SCH = null, SCH_HID = [];   // phase 23: the schools list and the hidden school dates (from getSettings), for Settings and the event sheet
 var PW = '';
 var PROFILE = '';
@@ -9066,7 +9066,7 @@ function qsCacheKey() { return 'qsState_' + PROFILE; }   // the saved copy is ke
 function qsSave() { if (QS.d) lsSet(qsCacheKey(), JSON.stringify(QS.d)); }
 function qsQPending() { return getQueue().some(function (e) { return e.fn === 'questAct' || e.fn === 'questAdd' || e.fn === 'wishSwipe' || e.fn === 'wishAdd' || e.fn === 'wishAct'; }); }   // v27.37: a quest change is still on its way, so an answer that predates it is never drawn
 function qsTake(r) { if (r && r.ok && r.quests && !qsQPending()) { QS.d = r; qsSave(); return true; } return false; }
-function qsSig(d) { try { return JSON.stringify([d.quests, d.scores, d.rewards, d.places && d.places.map(function (p) { return [p.name, p.uses]; })]); } catch (e) { return ''; } }   // what the screen shows; the server's answer redraws only when it differs from the phone's own guess
+function qsSig(d) { try { return JSON.stringify([d.quests, d.scores, d.rewards, d.wishes && [d.wishes.theirs, d.wishes.matches], d.places && d.places.map(function (p) { return [p.name, p.uses]; })]); } catch (e) { return ''; } }   // what the screen shows; the server's answer redraws only when it differs from the phone's own guess
 /* ---- the libraries: loaded once, the first time the tab opens ---- */
 function qsLibs() {
   if (window.maplibregl) { QS.libs = 2; return Promise.resolve(); }
@@ -9146,13 +9146,19 @@ function qsListFor(mode) {
   });
   return list.map(function (x) { return x.q; });
 }
-function qsAutoPick() {   // which view the tab opens in: the one with a quest waiting on me (FOR ME first), else the one that has quests
+function qsWishCards() {   // v27.44: the partner's wishes not on the go yet, as cards after the FOR ME quests (matches first), all at home for now
+  var w = QS.d && QS.d.wishes; if (!w || !QS.d.partner) return [];
+  var pt = QS.d.partner, c = function (x, m) { return { id: 'w:' + (m ? 'm:' + x.key : x.id), wcard: m ? 'm' : 't', wid: m ? x.key : x.id, from: pt, to: QS.d.me, title: x.title, emoji: x.emoji, hearts: x.hearts || 1, place: { home: true }, due_kind: 'none', due_at: '', status: 'wish', done: x.done || 0, custom: !!x.custom }; };
+  return (w.matches || []).filter(function (m) { return !m.live; }).map(function (m) { return c(m, 1); })
+    .concat((w.theirs || []).filter(function (x) { return !x.live && !x.match; }).map(function (x) { return c(x, 0); }));
+}
+function qsAutoPick() {   // which view the tab opens in: the one with a quest waiting on me (FOR ME first), else the one that has quests (v27.44: the partner's wishes count for FOR ME)
   var a = qsListFor('me'), b = qsListFor('set');
-  QS.mode = a.length && qsWaits(a[0]) ? 'me' : b.length && qsWaits(b[0]) ? 'set' : a.length ? 'me' : b.length ? 'set' : QS.mode;
+  QS.mode = a.length && qsWaits(a[0]) ? 'me' : b.length && qsWaits(b[0]) ? 'set' : a.length || qsWishCards().length ? 'me' : b.length ? 'set' : QS.mode;
 }
 function qsDerive() {
   var d = QS.d;
-  QS.order = qsListFor(QS.mode);
+  QS.order = qsListFor(QS.mode).concat(QS.mode === 'me' ? qsWishCards() : []);   // v27.44: the wishes come after the quests
   var cls = [];   // one pin per place: quests within 25 m (and every quest at Home) share one
   QS.order.forEach(function (q, k) {
     var p = qsPosOf(q), home = !!(q.place && q.place.home), c = null; q._cl = -1;
@@ -9195,14 +9201,15 @@ function qsStrip() {
   if (!d) { $('qs-strip').innerHTML = ''; return; }
   var who = d.partner;
   if (QS.sel < 0) {
-    var tot = 0, near = 1e9; QS.order.forEach(function (q) { tot += q.hearts; near = Math.min(near, qsDist(q)); });
-    var t = n ? n + ' QUEST' + (n === 1 ? '' : 'S') + (QS.mode === 'me' ? ' FROM ' : ' FOR ') + esc(String(who).toUpperCase()) : 'NO QUESTS YET';
-    var l2 = n ? 'Swipe or tap ‹ › to fly to each one' : (QS.mode === 'me' ? esc(who) + ' has not sent you any' : 'Tap + NEW to send ' + esc(who) + ' one');
+    var tot = 0, near = 1e9, nw = 0; QS.order.forEach(function (q) { tot += q.hearts; near = Math.min(near, qsDist(q)); if (q.wcard) nw++; });
+    var nq = n - nw, wl = nw + ' WISH' + (nw === 1 ? '' : 'ES');   // v27.44: the partner's wishes are counted apart
+    var t = nq ? nq + ' QUEST' + (nq === 1 ? '' : 'S') + (QS.mode === 'me' ? ' FROM ' : ' FOR ') + esc(String(who).toUpperCase()) + (nw ? ' + ' + wl : '') : nw ? esc(String(who).toUpperCase()) + '’S ' + wl : 'NO QUESTS YET';
+    var l2 = n ? (nq || !nw ? 'Swipe or tap ‹ › to fly to each one' : 'No quests right now. Swipe through what ' + esc(who) + ' would like') : (QS.mode === 'me' ? esc(who) + ' has not sent you any' : 'Tap + NEW to send ' + esc(who) + ' one');
     var l3 = n ? '<b style="color:#ff4fa3">♥ ' + tot + '</b> up for grabs' + (near < 1e8 ? ' · nearest ' + qsMi(near) : '') : '';
     h = '<div class="qs-card"><div class="qs-ct" style="font-size:19px">' + t + '</div><div class="qs-cm">' + l2 + '</div>' + (l3 ? '<div class="qs-cn">' + l3 + '</div>' : '') + '</div>';
   } else h = qsCardHtml(QS.order[QS.sel], QS.sel, n);
   if (QS.slide) { h = h.replace('class="qs-card', 'class="qs-card ' + QS.slide); QS.slide = ''; }   // v27.41: the card slides in from the side it was swiped to
-  var dots = ''; for (var i = 0; i < n && n > 1; i++) dots += i === QS.sel ? '<b>●</b>' : '●';
+  var dots = ''; for (var i = 0; i < n && n > 1 && n <= 12; i++) dots += i === QS.sel ? '<b>●</b>' : '●';
   $('qs-strip').innerHTML = '<div class="qs-nav"><button class="qs-arr" data-act="qsprev" aria-label="Previous">&#8249;</button>' + h + '<button class="qs-arr" data-act="qsnext" aria-label="Next">&#8250;</button></div>' + (dots ? '<div class="qs-dots">' + dots + '</div>' : '') +
     (QS.sel >= 0 ? '<div class="qs-go">' + qsActsHtml(QS.order[QS.sel]) + '</div>' : '');
   $('qs-all').className = 'qs-all' + (QS.sel < 0 ? ' on' : '');
@@ -9528,7 +9535,15 @@ function qsStampHtml(q) {   // v27.39: ACCEPTED, COUNTER-OFFER and DONE land as 
 function qsCoopSeenKey() { return 'qsCoopSeen_' + PROFILE; }   // v27.39: the QUEST COMPLETE of a co-op mission is kept seen on this phone (the server's seen_result is one column)
 function qsCoopSeen(id) { try { var a = JSON.parse(ls(qsCoopSeenKey()) || '[]'); return Array.isArray(a) && a.indexOf(id) >= 0; } catch (e) { return false; } }
 function qsCoopSeenSet(id) { var a = []; try { a = JSON.parse(ls(qsCoopSeenKey()) || '[]'); if (!Array.isArray(a)) a = []; } catch (e) { a = []; } if (a.indexOf(id) < 0) a.push(id); lsSet(qsCoopSeenKey(), JSON.stringify(a.slice(-100))); }
+function qsWishCardHtml(q, i, n) {   // v27.44: one of the partner's wishes, on the map at home
+  var pt = QS.d.partner, m = q.wcard === 'm';
+  var sub = m ? 'You both like this. Do it together as a co-op mission.' : pt + ' would like this some day. Done it? Tap I DID IT and ' + qsSubj() + ' says yes.';
+  var meta = '<b>' + qsHearts(q.hearts) + '</b> · Any time · Home' + (q.done ? ' · ' + qwTimes(q.done) : '');
+  return '<div class="qs-card wc">' + (n > 1 ? '<div class="qs-count">' + (i + 1) + ' / ' + n + '</div>' : '') + '<div class="qs-ct"><span class="qs-who">' + esc(String(pt).charAt(0).toUpperCase()) + '</span><span class="qs-tt"><i>' + esc(q.emoji || '') + '</i><span>' + esc(q.title) + '</span></span></div>' +
+    '<div class="qs-cm">' + meta + '</div><div class="qs-tags">' + (m ? '<span class="qs-tag co">IT’S A MATCH</span>' : '<span class="qs-tag wi">' + esc(String(pt).toUpperCase()) + '’S WISH</span>') + '</div><div class="qs-st">' + esc(sub) + '</div></div>';
+}
 function qsCardHtml(q, i, n) {
+  if (q.wcard) return qsWishCardHtml(q, i, n);
   var me = QS.d.me, mine = q.to === me, p = q.place || {}, pos = qsPosOf(q), where = p.home ? 'Home' : (QS.pos && pos ? qsMi(qsMiles(QS.pos, pos)) + (p.name ? ' · ' : '') : '') + (p.name || '');
   var tag = '', cls = 'qs-card', sub = '', cot = '';
   if (q.coop) {   // v27.39: a mission for both
@@ -9559,6 +9574,8 @@ function qsCardHtml(q, i, n) {
     '<div class="qs-cm"><b>' + qsHearts(q.hearts) + '</b> · ' + esc(qsDueText(q)) + (where ? ' · ' + esc(where) : '') + '</div>' + (q.note ? '<div class="qs-cn">' + esc(q.note) + '</div>' : '') + (tag || cot ? '<div class="qs-tags">' + cot + (tag ? '<span class="qs-tag">' + tag + '</span>' : '') + '</div>' : '') + (sub ? '<div class="qs-st">' + esc(sub) + '</div>' : '') + rw + qsStampHtml(q) + '</div>';
 }
 function qsActsHtml(q) {
+  if (q.wcard === 'm') return '<button class="p" data-act="qwcoop" data-k="' + esc(q.wid) + '">DO IT TOGETHER</button>';   // v27.44: the Wishes buttons, on the map
+  if (q.wcard) return '<button class="p" data-act="qwdid" data-id="' + esc(q.wid) + '">I DID IT</button><button data-act="qwplan" data-id="' + esc(q.wid) + '">PLAN IT</button>';
   var me = QS.d.me, B = function (a, t, p) { return '<button' + (p ? ' class="p"' : '') + ' data-act="qsdo" data-a="' + a + '">' + t + '</button>'; };
   if (q.coop) {   // v27.39: open -> WE DID IT (either); ticked by me -> UNDO; ticked by the partner -> CONFIRM / NOT YET
     if (q.status === 'claimed') return q.coop_by === me ? B('unclaim', 'UNDO') : B('pass', 'CONFIRM', 1) + B('unclaim', 'NOT YET');
