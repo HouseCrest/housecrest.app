@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-11-30",
+ "updated": "2026-12-22",
  "items": [
   {
    "id": "d-spaghetti-bolognese",
@@ -11484,6 +11484,3397 @@
    "source_name": "Lidl Batch From Scratch",
    "source_url": "https://recipes.lidl.co.uk/recipes/spanish-chicken-stew",
    "image": "https://cdn.recipes.lidl/images-v2/recipes/en-GB/69b7bc27-21bb-45c4-ba71-e17735667b4d/16x9_fallback_spanish-chicken-stew-1774373390.jpeg"
+  },
+  {
+   "id": "s-curried-turkey-lettuce-wraps",
+   "title": "Curried turkey lettuce wraps",
+   "description": "Little Gem cups filled with cooked turkey in a lightly spiced, Coronation-style yoghurt sauce with raisins.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "100g natural yoghurt",
+    "1 tsp curry powder",
+    "1 tsp tomato purée",
+    "2 tbsp raisins",
+    "100g cooked skinless turkey or chicken breast",
+    "8 Little Gem lettuce leaves",
+    "2 tsp sunflower seeds",
+    "Coriander leaves"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "no-cook",
+    "quick",
+    "nut-free",
+    "post-gym",
+    "healthy",
+    "chicken"
+   ],
+   "time_mins": 5,
+   "serves": 2,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/curried-turkey-lettuce-wraps",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/curried-turkey-lettuce-wraps-0dc0dce.jpg?quality=90&resize=556,505",
+   "added": "2026-12-21",
+   "protein_g": 22
+  },
+  {
+   "id": "s-lighter-scotch-eggs",
+   "title": "Lighter scotch eggs",
+   "description": "Baked rather than fried, with a lean pork and lentil coat around each egg. Good cold in a lunchbox or after training.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "5 tsp rapeseed oil",
+    "1 shallot, finely chopped",
+    "5 medium eggs",
+    "85g green lentils (drained, from a 400g can)",
+    "225g extra lean pork mince",
+    "2 tsp sage, finely chopped",
+    "3 tsp chives, snipped",
+    "½ tsp mustard powder",
+    "Pinch of grated nutmeg",
+    "1 tbsp plain flour",
+    "25g panko breadcrumbs"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "eggs",
+    "lunchbox",
+    "batch",
+    "nut-free",
+    "healthy",
+    "post-gym"
+   ],
+   "time_mins": 65,
+   "serves": 4,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/lighter-scotch-eggs",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/recipe-image-legacy-id-1256468_8-a88f3b9.jpg?quality=90&resize=556,505",
+   "added": "2026-12-21",
+   "protein_g": 21
+  },
+  {
+   "id": "s-masala-omelette-muffins",
+   "title": "Masala omelette muffins",
+   "description": "Spiced egg muffins packed with courgette, peas and feta. Make four and keep them in the fridge for grab-and-go snacks.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "Olive oil, for greasing",
+    "2 medium courgettes, grated",
+    "6 large eggs",
+    "2 garlic cloves, grated",
+    "1 red chilli, chopped",
+    "1 tsp chilli powder",
+    "1 tsp ground cumin",
+    "1 tsp ground coriander",
+    "Handful fresh coriander, chopped",
+    "125g frozen peas",
+    "40g feta"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "eggs",
+    "vegetarian",
+    "gluten-free",
+    "batch",
+    "lunchbox",
+    "nut-free"
+   ],
+   "time_mins": 35,
+   "serves": 4,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/masala-omelette-muffins",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/masala-44831e7.jpg?quality=90&resize=556,505",
+   "added": "2026-12-21",
+   "protein_g": 15
+  },
+  {
+   "id": "s-miso-and-sesame-eggs",
+   "title": "Miso and sesame eggs",
+   "description": "Halved boiled eggs with a savoury miso yolk filling, topped with toasted sesame and a pinch of smoked paprika.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "2 large eggs",
+    "1 tsp white miso",
+    "2 tsp toasted sesame seeds",
+    "A little smoked paprika"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "eggs",
+    "quick",
+    "vegetarian",
+    "nut-free",
+    "lunchbox",
+    "healthy"
+   ],
+   "time_mins": 15,
+   "serves": 2,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/miso-sesame-eggs",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/miso-sesame-eggs-a7b1d06.jpg?quality=90&resize=556,505",
+   "added": "2026-12-21",
+   "protein_g": 10
+  },
+  {
+   "id": "s-chicken-satay-strips",
+   "title": "Chicken satay strips",
+   "description": "Curry and peanut-coated chicken strips with cucumber fingers. Keeps in the fridge for a big protein hit when hungry.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "2 tbsp chunky peanut butter",
+    "1 garlic clove, grated",
+    "1 tsp Madras curry powder",
+    "Few shakes soy sauce",
+    "2 tsp lime juice",
+    "2 skinless chicken breasts (about 300g), cut into strips",
+    "10cm cucumber, cut into fingers",
+    "Sweet chilli sauce, to serve"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "chicken",
+    "quick",
+    "post-gym",
+    "lunchbox",
+    "batch"
+   ],
+   "time_mins": 20,
+   "serves": 2,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/nutty-chicken-sate-strips",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/nutty-chicken-sate-strips-67269e0.jpg?quality=90&resize=556,505",
+   "added": "2026-12-21",
+   "protein_g": 41
+  },
+  {
+   "id": "s-tuna-ni-oise-protein-pot",
+   "title": "Tuna Niçoise protein pot",
+   "description": "A filling pot of tuna, boiled egg, green beans and tomato in French dressing. Ideal after a workout.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "1 large egg",
+    "80g green beans",
+    "1 tomato, quartered",
+    "120g can tuna in spring water",
+    "1½-2 tbsp French dressing"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "fish",
+    "eggs",
+    "gluten-free",
+    "lunchbox",
+    "post-gym",
+    "quick",
+    "nut-free",
+    "healthy"
+   ],
+   "time_mins": 20,
+   "serves": 1,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/tuna-nicoise-protein-pots",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/tuna-nicoise-protein-pot-e83c9e6.jpg?quality=90&resize=556,505",
+   "added": "2026-12-21",
+   "protein_g": 30
+  },
+  {
+   "id": "s-chicken-pitta-pocket",
+   "title": "Chicken pitta pocket",
+   "description": "Half a wholemeal pitta stuffed with cooked chicken, cucumber and cherry tomatoes. Ready in a couple of minutes.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "½ wholemeal pitta bread",
+    "25g cooked skinless chicken breast",
+    "¼ cucumber, cut into chunks",
+    "4 cherry tomatoes, halved"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "chicken",
+    "no-cook",
+    "quick",
+    "lunchbox",
+    "nut-free",
+    "kids",
+    "budget",
+    "healthy"
+   ],
+   "time_mins": 5,
+   "serves": 1,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/pitta-pocket",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/pitta-pocket-06f3479.jpg?quality=90&resize=556,505",
+   "added": "2026-12-21",
+   "protein_g": 13
+  },
+  {
+   "id": "s-cottage-cheese-fritters",
+   "title": "Cottage cheese fritters",
+   "description": "Light fritters made with cottage cheese, parmesan, spinach, herbs and cherry tomatoes.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "300g fat-free cottage cheese",
+    "100g cherry tomatoes, chopped",
+    "½ lemon, zested",
+    "50g parmesan (or veggie alternative), grated",
+    "25g mixed fresh herbs, chopped",
+    "50g spinach, finely chopped",
+    "75g plain flour",
+    "1 tbsp olive oil"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "vegetarian",
+    "quick",
+    "nut-free",
+    "post-gym"
+   ],
+   "time_mins": 20,
+   "serves": 2,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/cottage-cheese-fritters",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/cottage_cheese_fritters-fdab601.jpg?quality=90&resize=556,505",
+   "added": "2026-12-21",
+   "protein_g": 33
+  },
+  {
+   "id": "s-bean-and-feta-spread-with-oatcakes",
+   "title": "Bean and feta spread with oatcakes",
+   "description": "Butter bean and feta dip piled onto oatcakes with a chunky Greek salad salsa.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "400g can butter beans, drained",
+    "1 lemon",
+    "2 tbsp ricotta or bio yoghurt",
+    "85g feta, crumbled",
+    "1 garlic clove",
+    "12 oatcakes",
+    "4 tomatoes, chopped",
+    "1 medium cucumber, diced",
+    "1 small red onion, chopped",
+    "12 pitted Kalamata olives, chopped",
+    "A few mint leaves (optional)"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "vegetarian",
+    "no-cook",
+    "quick",
+    "nut-free",
+    "lunchbox",
+    "healthy",
+    "budget"
+   ],
+   "time_mins": 10,
+   "serves": 4,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/bean-feta-spread-greek-salad-salsa-oatcakes",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/bean-feta-spread-with-greesk-salad-salsa-oatcakes-d329436.jpg?quality=90&resize=556,505",
+   "added": "2026-12-21",
+   "protein_g": 14
+  },
+  {
+   "id": "s-tuna-lettuce-wraps",
+   "title": "Tuna lettuce wraps",
+   "description": "Seared fresh tuna wrapped in crisp romaine leaves with a creamy avocado and caper mayo and cherry tomatoes.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "2 drops rapeseed oil",
+    "2 x 140g fresh tuna fillets",
+    "1 ripe avocado",
+    "½ tsp English mustard powder",
+    "1 tsp cider vinegar",
+    "1 tbsp capers",
+    "8 romaine lettuce leaves",
+    "16 cherry tomatoes, halved"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "fish",
+    "gluten-free",
+    "quick",
+    "nut-free",
+    "post-gym",
+    "healthy"
+   ],
+   "time_mins": 17,
+   "serves": 2,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/tuna-mayo-wraps",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/tuna-mayo-wraps-a1f5206.jpg?quality=90&resize=556,505",
+   "added": "2026-12-21",
+   "protein_g": 40
+  },
+  {
+   "id": "s-nut-and-raisin-protein-balls",
+   "title": "Nut and raisin protein balls",
+   "description": "Chewy no-bake bites of peanut butter, almonds, oats and raisins with hemp protein. Keep a batch in the fridge.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "50g raisins",
+    "2 large egg whites",
+    "1 tsp vanilla extract",
+    "25g oats",
+    "25g hemp protein powder",
+    "75g ground almonds",
+    "100g crunchy peanut butter",
+    "40g toasted flaked almonds"
+   ],
+   "tags": [
+    "high-protein",
+    "protein-powder",
+    "sweet",
+    "no-cook",
+    "quick",
+    "pre-gym",
+    "batch"
+   ],
+   "time_mins": 10,
+   "serves": 7,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/high-protein-nut-raisin-balls",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/high-protein-nut-raisin-balls-347f9bb.jpg?quality=90&resize=556,505",
+   "added": "2026-12-21",
+   "protein_g": 10
+  },
+  {
+   "id": "s-raspberry-and-mango-yoghurt-parfait",
+   "title": "Raspberry and mango yoghurt parfait",
+   "description": "Layers of thick Greek yoghurt, sharp raspberries, mango and a crunchy nut and oat topping.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "250g raspberries",
+    "4 tbsp golden caster sugar",
+    "1 lime, zested and juiced",
+    "500g thick Greek yoghurt",
+    "130g can alphonso mango pulp",
+    "60g porridge oats",
+    "100g mixed nuts, chopped",
+    "50g mixed seeds",
+    "1 tsp fennel seeds",
+    "2 tbsp maple syrup",
+    "2 tbsp vegetable oil"
+   ],
+   "tags": [
+    "high-protein",
+    "sweet",
+    "vegetarian",
+    "batch",
+    "quick"
+   ],
+   "time_mins": 30,
+   "serves": 4,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/raspberry-mango-yogurt-parfait",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2025/05/Raspberry-and-mango-yogurt-parfait-c42f33c.jpg?quality=90&resize=556,505",
+   "added": "2026-12-21",
+   "protein_g": 18
+  },
+  {
+   "id": "s-peanut-butter-and-date-oat-pots",
+   "title": "Peanut butter and date oat pots",
+   "description": "Make-ahead pots of oats, yoghurt, peanut butter and dates with a dusting of cinnamon.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "180g porridge oats",
+    "75g crunchy peanut butter",
+    "40g medjool dates, chopped",
+    "2 tsp vanilla extract",
+    "600g plain bio yoghurt",
+    "Ground cinnamon, for dusting"
+   ],
+   "tags": [
+    "high-protein",
+    "sweet",
+    "no-cook",
+    "batch",
+    "vegetarian",
+    "pre-gym",
+    "lunchbox",
+    "quick"
+   ],
+   "time_mins": 10,
+   "serves": 6,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/peanut-butter-date-oat-pots",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/peanut-butter-date-oat-pots-440-400-ed36868.jpg?quality=90&resize=556,505",
+   "added": "2026-12-21",
+   "protein_g": 13
+  },
+  {
+   "id": "s-protein-overnight-oats",
+   "title": "Protein overnight oats",
+   "description": "Oats soaked overnight with milk, berries, chia and a scoop of vanilla protein powder, topped with Greek yoghurt.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "30g protein powder (vanilla works well)",
+    "200g porridge oats",
+    "400ml milk",
+    "75g frozen blueberries or raspberries",
+    "2 tbsp chia seeds",
+    "2 tsp maple syrup",
+    "2 tbsp peanut butter",
+    "4 tbsp Greek yoghurt, to serve"
+   ],
+   "tags": [
+    "high-protein",
+    "protein-powder",
+    "sweet",
+    "no-cook",
+    "batch",
+    "pre-gym",
+    "vegetarian",
+    "quick"
+   ],
+   "time_mins": 10,
+   "serves": 4,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/protein-overnight-oats",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2025/02/OvernightOats-bf5484f.jpg?quality=90&resize=556,505",
+   "added": "2026-12-21",
+   "protein_g": 17
+  },
+  {
+   "id": "s-raspberry-kefir-overnight-oats",
+   "title": "Raspberry kefir overnight oats",
+   "description": "Gut-friendly oats soaked in kefir yoghurt and milk, finished with crushed raspberries, seeds and a little dark chocolate.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "85g gluten-free jumbo oats",
+    "1 tbsp shelled hemp seeds, plus 2 tsp to serve",
+    "1 tbsp chia seeds",
+    "2 x 120g pots kefir yoghurt",
+    "240g semi-skimmed milk",
+    "125g raspberries, lightly crushed",
+    "2 tsp pumpkin seeds, chopped",
+    "8g 70% dark chocolate, chopped"
+   ],
+   "tags": [
+    "high-protein",
+    "sweet",
+    "no-cook",
+    "vegetarian",
+    "gluten-free",
+    "nut-free",
+    "pre-gym",
+    "quick"
+   ],
+   "time_mins": 10,
+   "serves": 2,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/raspberry-kefir-overnight-oats",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2021/07/Raspberry-kefir-overnight-oats-0e63a9b.jpg?quality=90&resize=556,505",
+   "added": "2026-12-21",
+   "protein_g": 20
+  },
+  {
+   "id": "s-healthy-chocolate-milk",
+   "title": "Healthy chocolate milk",
+   "description": "A thick chocolate drink blended from soya milk, Greek yoghurt, cocoa and a little hidden spinach.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "200ml unsweetened soya milk",
+    "170g fat-free Greek yoghurt",
+    "25g cooked quinoa",
+    "3 tsp cocoa powder",
+    "½ tsp vanilla bean paste",
+    "½ tsp cinnamon",
+    "3-4 cubes frozen spinach"
+   ],
+   "tags": [
+    "high-protein",
+    "sweet",
+    "no-cook",
+    "quick",
+    "vegetarian",
+    "gluten-free",
+    "nut-free",
+    "post-gym"
+   ],
+   "time_mins": 5,
+   "serves": 1,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/healthy-chocolate-milk",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/healthy-chocolate-milk-56a029c.jpg?quality=90&resize=556,505",
+   "added": "2026-12-21",
+   "protein_g": 28
+  },
+  {
+   "id": "s-homemade-protein-shake",
+   "title": "Homemade protein shake",
+   "description": "A creamy banana and cocoa shake made with Greek yoghurt and almond butter, no protein powder needed.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "1 banana",
+    "170g fat-free Greek yoghurt",
+    "150ml unsweetened soya milk",
+    "1 tbsp almond butter",
+    "25g cooked quinoa",
+    "1 tsp cocoa powder",
+    "½ tsp vanilla bean paste"
+   ],
+   "tags": [
+    "high-protein",
+    "sweet",
+    "no-cook",
+    "quick",
+    "vegetarian",
+    "post-gym"
+   ],
+   "time_mins": 5,
+   "serves": 1,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/protein-shake",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/protein-shake--ae44464.jpg?quality=90&resize=556,505",
+   "added": "2026-12-21",
+   "protein_g": 27
+  },
+  {
+   "id": "s-cottage-cheese-pancakes",
+   "title": "Cottage cheese pancakes",
+   "description": "Fluffy oat pancakes made with cottage cheese and eggs. Top with berries for a sweet post-workout snack.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "100g cottage cheese",
+    "150g porridge oats",
+    "2 eggs",
+    "50ml milk",
+    "½ tsp baking powder",
+    "1 tsp vanilla extract (optional)",
+    "2 tsp maple syrup (optional)",
+    "2 tsp oil or unsalted butter, for cooking",
+    "Fresh berries and maple syrup, to serve"
+   ],
+   "tags": [
+    "high-protein",
+    "sweet",
+    "vegetarian",
+    "eggs",
+    "quick",
+    "post-gym",
+    "nut-free",
+    "kids"
+   ],
+   "time_mins": 20,
+   "serves": 2,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/cottage-cheese-pancakes",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2025/02/CottageCheesePancakes-f4e9480.jpg?quality=90&resize=556,505",
+   "added": "2026-12-21",
+   "protein_g": 21
+  },
+  {
+   "id": "s-mango-and-yoghurt-layer-pots",
+   "title": "Mango and yoghurt layer pots",
+   "description": "Sunny pots of ripe mango, vanilla yoghurt and crunchy granola dust that travel well for a snack on the go.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "1 ripe mango",
+    "1 teaspoon vanilla extract",
+    "180g natural yoghurt",
+    "100g Granola Dust"
+   ],
+   "tags": [
+    "high-protein",
+    "sweet",
+    "no-cook",
+    "quick",
+    "vegetarian",
+    "healthy"
+   ],
+   "time_mins": 10,
+   "serves": 2,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/fruit/mango-yoghurt-layer-pots/",
+   "image": "https://cdn.sanity.io/images/cq7w2e71/production/fea062e469c1489f582ec8ab59387ccd53695aa0-958x1280.jpg",
+   "added": "2026-12-21",
+   "protein_g": 11
+  },
+  {
+   "id": "s-peanut-butter-and-jam-overnight-oats",
+   "title": "Peanut butter and jam overnight oats",
+   "description": "Make-ahead jars of oats soaked in milk with peanut butter, berries and apple, ready to grab from the fridge.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "300g rolled oats (gluten-free if needed)",
+    "100g peanut and raisin mix",
+    "350g frozen raspberries, blueberries or strawberries",
+    "3 eating apples",
+    "1 litre semi-skimmed milk (or plant-based)",
+    "2 heaped tablespoons peanut butter",
+    "Runny honey, to taste",
+    "6 tablespoons Greek-style yoghurt, to serve"
+   ],
+   "tags": [
+    "high-protein",
+    "sweet",
+    "no-cook",
+    "batch",
+    "vegetarian",
+    "pre-gym",
+    "healthy"
+   ],
+   "time_mins": 15,
+   "serves": 6,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/fruit/pbj-overnight-oats/",
+   "image": "https://cdn.sanity.io/images/cq7w2e71/production/61ed68fe1215a5775b1fdcd715897f485559f5fe-853x1279.jpg",
+   "added": "2026-12-21",
+   "protein_g": 18
+  },
+  {
+   "id": "s-savoury-sweet-potato-muffins",
+   "title": "Savoury sweet potato muffins",
+   "description": "Filling savoury muffins packed with sweet potato, eggs, cottage cheese and Parmesan, good cold in a lunchbox.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "Olive oil",
+    "600g sweet potatoes (or half a butternut squash)",
+    "4 spring onions",
+    "1-2 fresh red chillies",
+    "6 large free-range eggs",
+    "3 tablespoons cottage cheese",
+    "250g wholemeal self-raising flour",
+    "50g Parmesan cheese",
+    "1 tablespoon sunflower seeds",
+    "1 tablespoon poppy seeds"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "batch",
+    "lunchbox",
+    "vegetarian",
+    "eggs",
+    "nut-free",
+    "post-gym"
+   ],
+   "time_mins": 60,
+   "serves": 6,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/vegetables/sweet-potato-muffins/",
+   "image": "https://cdn.sanity.io/images/cq7w2e71/production/9832666b4e03aae7785ae0940858a4d092893c1f-767x1025.jpg",
+   "added": "2026-12-21",
+   "protein_g": 18
+  },
+  {
+   "id": "s-egg-and-bean-filo-twists",
+   "title": "Egg and bean filo twists",
+   "description": "Crisp filo spirals filled with harissa haricot beans and egg, with a fresh pepper and dill salsa on the side.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "Olive oil",
+    "8 sheets of filo pastry",
+    "2 x 400g tins of haricot beans",
+    "1 heaped tablespoon harissa paste",
+    "2 heaped tablespoons tomato purée",
+    "Red wine vinegar",
+    "4 large free-range eggs",
+    "40g Cheddar cheese",
+    "2 teaspoons sesame seeds",
+    "2 mixed-colour peppers (320g)",
+    "2 spring onions",
+    "1 bunch of dill (20g)",
+    "Extra virgin olive oil"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "vegetarian",
+    "eggs",
+    "quick",
+    "nut-free",
+    "post-gym"
+   ],
+   "time_mins": 22,
+   "serves": 4,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/egg/easy-egg-bean-filo-twists/",
+   "image": "https://cdn.sanity.io/images/cq7w2e71/production/edc64e742ef6cfda786c7817a4a050464b6d3dae-853x1280.jpg",
+   "added": "2026-12-21",
+   "protein_g": 23
+  },
+  {
+   "id": "s-sticky-miso-nuts-and-seeds",
+   "title": "Sticky miso nuts and seeds",
+   "description": "A moreish salty-sweet mix of cashews, peanuts, almonds and seeds in a miso caramel; keep a jar for snacking.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "100g cashew nuts",
+    "100g peanuts",
+    "100g whole almonds",
+    "100g granulated sugar",
+    "2 tsp toasted sesame oil",
+    "2 tbsp brown miso paste",
+    "25g pumpkin seeds",
+    "25g sunflower seeds",
+    "3 tbsp black or white sesame seeds",
+    "1/4 tsp black peppercorns, ground"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "vegan",
+    "batch",
+    "lunchbox"
+   ],
+   "time_mins": 30,
+   "serves": 6,
+   "source_name": "Olive Magazine",
+   "source_url": "https://www.olivemagazine.com/recipes/vegetarian/sticky-miso-nuts-and-seeds/",
+   "image": "https://images.immediate.co.uk/production/volatile/sites/2/2019/05/Sticky-miso-nuts-b251788.jpg?resize=1200%2C630",
+   "added": "2026-12-21",
+   "protein_g": 16
+  },
+  {
+   "id": "s-ham-and-egg-croissant-cups",
+   "title": "Ham and egg croissant cups",
+   "description": "Flaky croissant-dough cups holding ham, tomato chutney and a whole egg; a hearty savoury snack.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "1 pack croissant dough",
+    "3 large slices ham, halved",
+    "2-3 tbsp tomato jam or chutney",
+    "6 small or medium eggs"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "eggs",
+    "quick",
+    "kids"
+   ],
+   "time_mins": 25,
+   "serves": 6,
+   "source_name": "Olive Magazine",
+   "source_url": "https://www.olivemagazine.com/recipes/quick-and-easy/eggs-and-ham-baked-in-croissant-cups/",
+   "image": "https://images.immediate.co.uk/production/volatile/sites/2/2015/02/4077.jpg?resize=1200%2C630",
+   "added": "2026-12-21",
+   "protein_g": 23
+  },
+  {
+   "id": "s-mackerel-and-prawn-toast-toppers",
+   "title": "Mackerel and prawn toast toppers",
+   "description": "Wholemeal toast piled with smoked mackerel, prawns, Greek yoghurt, tomato, cucumber and lemon zest.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "80g smoked mackerel, skinned and flaked",
+    "50g cooked prawns, peeled",
+    "4 tablespoons 0%-fat Greek yoghurt",
+    "3 spring onions, finely chopped",
+    "1 tomato, deseeded and chopped",
+    "Half a cucumber",
+    "1 tablespoon lemon zest, finely grated",
+    "1 pinch ground black pepper",
+    "4 slices wholemeal bread",
+    "Small handful of watercress, to serve"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "fish",
+    "quick",
+    "nut-free",
+    "healthy"
+   ],
+   "time_mins": 15,
+   "serves": 4,
+   "source_name": "NHS Healthier Families",
+   "source_url": "https://www.nhs.uk/healthier-families/recipes/fishy-toast-toppers/",
+   "image": "https://assets.nhs.uk/campaigns-cms-prod/images/Fishy-toast-toppers.width-1200.jpg",
+   "added": "2026-12-21",
+   "protein_g": 15
+  },
+  {
+   "id": "s-cheesy-veggie-wedges",
+   "title": "Cheesy veggie wedges",
+   "description": "A frittata-style slice of pasta, eggs, grated courgette, carrot and cheese, tasty cold in a packed lunch.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "100g pasta shapes (or 300g cooked potato, in chunks)",
+    "1 teaspoon vegetable oil",
+    "1 small onion, chopped",
+    "1 courgette, grated",
+    "1 carrot, grated",
+    "4 eggs",
+    "50g reduced-fat hard cheese, grated",
+    "2 teaspoons dried mixed herbs",
+    "1 pinch ground black pepper"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "eggs",
+    "lunchbox",
+    "vegetarian",
+    "kids",
+    "nut-free",
+    "healthy"
+   ],
+   "time_mins": 35,
+   "serves": 4,
+   "source_name": "NHS Healthier Families",
+   "source_url": "https://www.nhs.uk/healthier-families/recipes/pasta-vegetable-cheese-wedges/",
+   "image": "https://assets.nhs.uk/campaigns-cms-prod/images/Cheesy_veggie_wedges_d1jbq06.width-1200.png",
+   "added": "2026-12-21",
+   "protein_g": 14
+  },
+  {
+   "id": "s-hummus-dip-with-pitta-and-veg-sticks",
+   "title": "Hummus dip with pitta and veg sticks",
+   "description": "A quick creamy chickpea and yoghurt dip with wholemeal pitta strips, carrot and celery for dunking.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "2 heaped tablespoons tinned chickpeas",
+    "Juice of half a lemon",
+    "1 tablespoon low-fat Greek-style yoghurt",
+    "1 tablespoon olive oil",
+    "1/4 teaspoon paprika (or to taste)",
+    "1/4 teaspoon cumin (or to taste)",
+    "1 clove of garlic, peeled",
+    "1 large wholemeal pitta bread, cut into strips",
+    "1 small carrot, cut into sticks",
+    "1 stick of celery, cut into sticks"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "vegetarian",
+    "lunchbox",
+    "quick",
+    "no-cook",
+    "nut-free",
+    "healthy",
+    "budget"
+   ],
+   "time_mins": 10,
+   "serves": 1,
+   "source_name": "NHS Healthier Families",
+   "source_url": "https://www.nhs.uk/healthier-families/recipes/creamy-hummus-dip-with-pitta-bread-and-vegetable-sticks/",
+   "image": "https://assets.nhs.uk/campaigns-cms-prod/images/LB-hummus-dip.2.width-1200.png",
+   "added": "2026-12-21",
+   "protein_g": 16
+  },
+  {
+   "id": "s-pizza-pitta-faces",
+   "title": "Pizza pitta faces",
+   "description": "Wholemeal pittas turned into silly pizza faces with tomato, veg and melted cheese; fun for kids to make.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "4 wholemeal pitta breads",
+    "4 teaspoons tomato purée",
+    "1 teaspoon dried mixed herbs",
+    "8 thin cucumber slices",
+    "6 cherry tomatoes, halved",
+    "1 yellow or red pepper, deseeded and sliced",
+    "40g reduced-fat cheese, grated"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "vegetarian",
+    "kids",
+    "quick",
+    "nut-free",
+    "budget"
+   ],
+   "time_mins": 10,
+   "serves": 4,
+   "source_name": "NHS Healthier Families",
+   "source_url": "https://www.nhs.uk/healthier-families/recipes/pizza-pitta-faces/",
+   "image": "https://assets.nhs.uk/campaigns-cms-prod/images/Pizza_pitta_faces.width-1200.png",
+   "added": "2026-12-21",
+   "protein_g": 11
+  },
+  {
+   "id": "s-sticky-chicken-skewers",
+   "title": "Sticky chicken skewers",
+   "description": "Chicken thigh skewers in a glossy maple, mustard, soy and ketchup glaze, made from store-cupboard bits.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "6 chicken thigh fillets",
+    "2 tbsp wholegrain mustard",
+    "1 tbsp vegetable oil",
+    "3 tbsp maple syrup",
+    "2 tbsp soy sauce",
+    "2 tbsp tomato ketchup",
+    "6 wooden skewers"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "chicken",
+    "quick",
+    "nut-free",
+    "post-gym"
+   ],
+   "time_mins": 30,
+   "serves": 6,
+   "source_name": "Good Housekeeping",
+   "source_url": "https://www.goodhousekeeping.com/uk/food/recipes/a27478688/sticky-chicken-skewers/",
+   "image": "https://hips.hearstapps.com/hmg-prod/images/sticky-chicken-skewers-1558025111.png?crop=1.00xw:1.00xh;0,0&resize=1200:*",
+   "added": "2026-12-21",
+   "protein_g": 16
+  },
+  {
+   "id": "s-chicken-katsu-bites-with-mayo-dip",
+   "title": "Chicken katsu bites with mayo dip",
+   "description": "Crunchy panko chicken strips with a hint of shichimi spice and a tangy teriyaki mayo for dipping.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "2 small skinless chicken breasts",
+    "60g panko breadcrumbs",
+    "2 tsp shichimi",
+    "5 tbsp mayonnaise",
+    "2 tbsp teriyaki sauce"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "chicken",
+    "quick",
+    "kids",
+    "post-gym"
+   ],
+   "time_mins": 22,
+   "serves": 6,
+   "source_name": "Good Housekeeping",
+   "source_url": "https://www.goodhousekeeping.com/uk/food/recipes/a45778081/chicken-katsu-bites-tangy-mayo-dip/",
+   "image": "https://hips.hearstapps.com/hmg-prod/images/chicken-katsu-bites-with-tangy-mayo-dip-654bad5970032.jpg?crop=1.00xw:0.502xh;0,0.277xh&resize=1200:*",
+   "added": "2026-12-21",
+   "protein_g": 11
+  },
+  {
+   "id": "s-tikka-paneer-skewers-with-mint-chutney",
+   "title": "Tikka paneer skewers with mint chutney",
+   "description": "Tikka-spiced paneer, cherry tomato and pepper skewers with a zingy mint and coconut chutney to dip into.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "3 1/2 tbsp tikka masala curry paste",
+    "75g thick natural yogurt",
+    "2 blocks paneer, each cut into 12 pieces",
+    "1 tbsp vegetable oil",
+    "36 cherry tomatoes",
+    "1 large yellow pepper, cut into 24 chunks",
+    "1 large red onion, cut into 8 wedges",
+    "50g mint, leaves picked",
+    "1 garlic clove, crushed",
+    "1/4 tsp ground cumin",
+    "Juice of 1 lime",
+    "1 Thai green chilli",
+    "50g creamed coconut, grated",
+    "8 wooden skewers"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "vegetarian"
+   ],
+   "time_mins": 35,
+   "serves": 8,
+   "source_name": "Good Housekeeping",
+   "source_url": "https://www.goodhousekeeping.com/uk/food/recipes/a32249958/tikka-paneer-skewers-with-mint-coconut-chutney/",
+   "image": "https://hips.hearstapps.com/hmg-prod/images/tikka-paneer-mushroom-skewers-1587642608.jpg?crop=1.00xw:0.502xh;0,0.159xh&resize=1200:*",
+   "added": "2026-12-21",
+   "protein_g": 17
+  },
+  {
+   "id": "s-tuna-tahini-and-white-bean-toast",
+   "title": "Tuna, tahini and white bean toast",
+   "description": "Sourdough toast with a creamy tuna and tahini spread, cannellini beans, quick pickled onion and radish.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "1 small red onion, sliced into rounds",
+    "100ml white wine vinegar",
+    "2 tbsp sugar",
+    "125g tin tuna",
+    "3 tbsp tahini",
+    "2 tsp white wine vinegar",
+    "1 tsp salt",
+    "1 tsp black pepper",
+    "Juice of 1/2 lemon",
+    "570g jar cannellini beans, drained",
+    "4 slices of sourdough",
+    "1 garlic clove",
+    "4 radishes, thinly sliced",
+    "3 spring onions, sliced",
+    "Handful of watercress"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "fish",
+    "quick",
+    "nut-free",
+    "post-gym"
+   ],
+   "time_mins": 25,
+   "serves": 4,
+   "source_name": "Good Housekeeping",
+   "source_url": "https://www.goodhousekeeping.com/uk/food/recipes/a71317525/this-beany-tahini-tonnato-toast-is-high-in-protein-and-seriously-moreish/",
+   "image": "https://hips.hearstapps.com/hmg-prod/images/9a81cf8f-0bba-434c-bffd-835a8184ca2c.jpg?crop=1.00xw:0.376xh;0,0.314xh&resize=1200:*",
+   "added": "2026-12-21",
+   "protein_g": 17
+  },
+  {
+   "id": "s-gingerbread-cheesecake-dip",
+   "title": "Gingerbread cheesecake dip",
+   "description": "A thick spiced cheesecake-style dip of Greek yoghurt, cream cheese and vanilla whey, with mini gingerbread men.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "220g 0% fat Greek yoghurt",
+    "70g light cream cheese",
+    "30g vanilla whey protein powder",
+    "1/2 tsp ground cinnamon",
+    "1/2 tsp ground ginger",
+    "1/2 tsp sweetener (optional)",
+    "6 mini gingerbread men, to dip"
+   ],
+   "tags": [
+    "high-protein",
+    "protein-powder",
+    "sweet",
+    "no-cook",
+    "quick",
+    "vegetarian",
+    "nut-free",
+    "post-gym"
+   ],
+   "time_mins": 5,
+   "serves": 2,
+   "source_name": "Myprotein",
+   "source_url": "https://www.myprotein.com/thezone/recipe/gingerbread-cheesecake-dip/",
+   "image": "https://main.thgimages.com/?gcs-bucket=thg-cms-prod-payloadcms-blog-storage-prodblogs-cms-thg-dev&gcs-path=%2Fmedia%2Fwp-478-201675-t75.png",
+   "added": "2026-12-21",
+   "protein_g": 25
+  },
+  {
+   "id": "s-protein-gummy-bears",
+   "title": "Protein gummy bears",
+   "description": "Fruity homemade gummy bears set with gelatine and clear whey, low in calories and handy to keep in the fridge.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "100ml water",
+    "1 scoop clear whey isolate (Vimto flavour)",
+    "1 sachet (12g) gelatine"
+   ],
+   "tags": [
+    "high-protein",
+    "protein-powder",
+    "sweet",
+    "nut-free",
+    "batch",
+    "kids"
+   ],
+   "time_mins": 15,
+   "serves": 2,
+   "source_name": "Myprotein",
+   "source_url": "https://www.myprotein.com/thezone/recipe/vimto-clear-whey-gummy-bears/",
+   "image": "https://main.thgimages.com/?gcs-bucket=thg-cms-prod-payloadcms-blog-storage-prodblogs-cms-thg-dev&gcs-path=%2Fmedia%2Fwp-478-192204.jpg",
+   "added": "2026-12-21",
+   "protein_g": 15
+  },
+  {
+   "id": "s-no-bake-protein-cheesecake",
+   "title": "No-bake protein cheesecake",
+   "description": "A light set cheesecake of quark, yoghurt and whey on a crispbread base, sliced into four fridge-ready portions.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "3 plain crispbreads",
+    "2 scoops whey protein powder",
+    "1 tbsp peanut butter",
+    "2 tsp milk",
+    "3 tbsp natural yogurt",
+    "1 packet gelatine, dissolved in 30ml milk",
+    "250g quark",
+    "2 egg whites",
+    "10 drops vanilla flavouring"
+   ],
+   "tags": [
+    "high-protein",
+    "protein-powder",
+    "sweet",
+    "batch",
+    "freezer",
+    "post-gym"
+   ],
+   "time_mins": 20,
+   "serves": 4,
+   "source_name": "Myprotein",
+   "source_url": "https://www.myprotein.com/thezone/recipe/protein-cheesecake-recipe/",
+   "image": "https://main.thgimages.com/?gcs-bucket=thg-cms-prod-payloadcms-blog-storage-prodblogs-cms-thg-dev&gcs-path=%2Fmedia%2Fwp-478-250782.jpeg",
+   "added": "2026-12-21",
+   "protein_g": 22
+  },
+  {
+   "id": "s-cottage-cheese-frittata-loaf",
+   "title": "Cottage cheese frittata loaf",
+   "description": "Egg and cottage cheese frittata set in a loaf tin with olives, tomatoes and basil, cut into slices to eat cold.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "8 large eggs",
+    "150g cottage cheese",
+    "½ red onion, finely chopped",
+    "125g cherry tomatoes, quartered",
+    "50g black olives, halved",
+    "½ tsp dried chilli flakes",
+    "30g fresh basil, roughly chopped",
+    "15g Parmesan, finely grated"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "eggs",
+    "lunchbox",
+    "batch",
+    "gluten-free",
+    "nut-free",
+    "post-gym",
+    "healthy"
+   ],
+   "time_mins": 35,
+   "serves": 8,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://www.tesco.com/recipes/en-GB/recipe/mediterranean-cottage-cheese-frittata-loaf",
+   "image": "https://digitalcontent.api.tesco.com/v2/media/realfood/39f97ee1-684d-4b77-acf5-d5f9d3fd145c/1400x919+Mediterranean+Cottage+Cheese+Frittata+Loaf.jpeg",
+   "added": "2026-12-21",
+   "protein_g": 12
+  },
+  {
+   "id": "s-cottage-cheese-bagels",
+   "title": "Cottage cheese bagels",
+   "description": "Chewy seeded bagels made from cottage cheese, self-raising flour and egg, with no proving needed.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "300g full-fat cottage cheese",
+    "180g self-raising flour, plus extra for dusting",
+    "1 egg, lightly whisked",
+    "2 tbsp sesame seeds",
+    "1 tbsp nigella seeds",
+    "1 tbsp onion granules",
+    "1 tbsp flaky sea salt"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "vegetarian",
+    "nut-free",
+    "batch",
+    "lunchbox",
+    "kids"
+   ],
+   "time_mins": 50,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://www.tesco.com/recipes/en-GB/recipe/everything-cottage-cheese-bagels",
+   "image": "https://digitalcontent.api.tesco.com/v2/media/realfood/3799d473-3803-4094-bd11-ebf7419de27c/1400x919_Everything-cottage-cheese-bagels.jpeg",
+   "added": "2026-12-21",
+   "protein_g": 14
+  },
+  {
+   "id": "s-omelette-wraps",
+   "title": "Omelette wraps",
+   "description": "Thin egg omelettes rolled round crunchy red cabbage, carrot and cheese, with lime and coriander.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "180g red cabbage, finely sliced",
+    "2 carrots, peeled and grated",
+    "4 spring onions, finely sliced",
+    "1 lime, half juiced, the rest in wedges",
+    "4 eggs",
+    "olive oil spray",
+    "30g reduced-fat mature grated cheese",
+    "15g fresh coriander, leaves picked",
+    "1 avocado, sliced (optional)",
+    "hot sauce (optional)"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "eggs",
+    "quick",
+    "vegetarian",
+    "gluten-free",
+    "nut-free",
+    "post-gym",
+    "healthy"
+   ],
+   "time_mins": 10,
+   "serves": 2,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://www.tesco.com/recipes/en-GB/recipe/speedy-omelette-wraps",
+   "image": "https://digitalcontent.api.tesco.com/v2/media/realfood/5a47215f-1c38-4bfd-8e00-e9a748cfa49a/1400x919+Speedy+omelette+wraps.jpeg",
+   "added": "2026-12-21",
+   "protein_g": 21
+  },
+  {
+   "id": "s-leek-and-feta-egg-muffins",
+   "title": "Leek and feta egg muffins",
+   "description": "Muffin-tin egg bites with soft leeks, lemon zest, parsley and feta that keep well in the fridge.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "500g leeks, trimmed and finely sliced",
+    "2 tbsp olive oil",
+    "12 large eggs, beaten",
+    "1 lemon, zested",
+    "30g fresh flat-leaf parsley, finely chopped",
+    "2 spring onions, finely sliced",
+    "75g feta, crumbled",
+    "tomato chutney (optional)"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "eggs",
+    "vegetarian",
+    "gluten-free",
+    "nut-free",
+    "batch",
+    "lunchbox",
+    "pre-gym"
+   ],
+   "time_mins": 40,
+   "serves": 12,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://www.tesco.com/recipes/en-GB/recipe/leek-and-feta-breakfast-bites",
+   "image": "https://digitalcontent.api.tesco.com/v2/media/realfood/3a048a3c-bbcb-483f-be73-30a105015b18/1400x919_Leek-%26-feta-breakfast-bites.jpeg",
+   "added": "2026-12-21",
+   "protein_g": 10
+  },
+  {
+   "id": "s-coronation-egg-mayo",
+   "title": "Coronation egg mayo",
+   "description": "Chopped boiled eggs in a mild curry, mango chutney and yogurt mayo with sultanas, for sandwiches or wraps.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "6 large eggs",
+    "1 tbsp Greek-style yogurt",
+    "1½ tbsp mayonnaise",
+    "½ tbsp mango chutney",
+    "1 tsp curry powder",
+    "25g sultanas",
+    "salad cress"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "eggs",
+    "vegetarian",
+    "gluten-free",
+    "nut-free",
+    "quick",
+    "lunchbox"
+   ],
+   "time_mins": 25,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://www.tesco.com/recipes/en-GB/recipe/coronation-egg-mayo",
+   "image": "https://digitalcontent.api.tesco.com/v2/media/realfood/7623e687-018b-4028-a11b-b7e6d1cfabd3/1400x919+Coronation+Egg+Mayo.jpeg",
+   "added": "2026-12-21",
+   "protein_g": 13
+  },
+  {
+   "id": "s-shakshuka-egg-pots-with-chickpeas",
+   "title": "Shakshuka egg pots with chickpeas",
+   "description": "Roasted tomatoes, peppers and chickpeas with a jammy egg and feta, split into pots for the week.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "1 onion, finely sliced",
+    "2 x 250g packs cherry tomatoes, halved",
+    "2 red peppers, deseeded and sliced",
+    "1 tbsp olive oil",
+    "1½ tsp ground cumin",
+    "2 tsp smoked paprika",
+    "½ tsp crushed chillies",
+    "400g tin chickpeas, drained and rinsed",
+    "6 large eggs",
+    "100g baby spinach",
+    "15g fresh coriander, roughly chopped",
+    "50g feta, crumbled"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "eggs",
+    "vegetarian",
+    "gluten-free",
+    "nut-free",
+    "batch",
+    "lunchbox",
+    "post-gym",
+    "healthy"
+   ],
+   "time_mins": 40,
+   "serves": 6,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://www.tesco.com/recipes/en-GB/recipe/shakshuka-style-batch-egg-pots",
+   "image": "https://digitalcontent.api.tesco.com/v2/media/realfood/1db2a9c8-4107-4314-8640-9ff456baeb6f/1400x919+TESCO+Q1+HealthStills+MAR25+38441+ShashukaStyleBatchEggPots.jpeg",
+   "added": "2026-12-21",
+   "protein_g": 15
+  },
+  {
+   "id": "s-cottage-cheese-and-oat-pancakes",
+   "title": "Cottage cheese and oat pancakes",
+   "description": "Fluffy oat pancakes made with cottage cheese and eggs, served with yogurt and tropical fruit.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "250g cottage cheese",
+    "100g porridge oats",
+    "1 heaped tsp baking powder",
+    "2 large eggs",
+    "4 tsp rapeseed oil",
+    "4 tbsp Greek-style yogurt",
+    "4 tbsp honey or maple syrup (optional)",
+    "½ pineapple, chopped",
+    "1 passion fruit, pulp only",
+    "½ mango, chopped",
+    "1 banana, chopped"
+   ],
+   "tags": [
+    "high-protein",
+    "sweet",
+    "vegetarian",
+    "nut-free",
+    "quick",
+    "freezer",
+    "batch",
+    "pre-gym",
+    "kids"
+   ],
+   "time_mins": 20,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://www.tesco.com/recipes/en-GB/recipe/cottage-cheese-and-oat-pancakes",
+   "image": "https://digitalcontent.api.tesco.com/v2/media/realfood/235c6ba8-1b83-4223-a61c-8044499cea64/1400x919+Cottage+cheese+%26+oat+pancakes.jpeg",
+   "added": "2026-12-21",
+   "protein_g": 15
+  },
+  {
+   "id": "s-chocolate-hazelnut-overnight-oats",
+   "title": "Chocolate hazelnut overnight oats",
+   "description": "Cocoa oats soaked in milk with chocolate hazelnut spread, topped with sweet toasted hazelnuts, blackberries and fig.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "100g porridge oats (or gluten-free oats)",
+    "300ml semi-skimmed milk",
+    "1 tbsp cocoa powder",
+    "½ tsp ground cinnamon",
+    "2 tbsp hazelnut chocolate spread",
+    "vegetable oil, to grease",
+    "20g blanched hazelnuts",
+    "1 tbsp soft light brown sugar",
+    "70g blackberries, halved",
+    "1 ripe fig, cut into wedges"
+   ],
+   "tags": [
+    "high-protein",
+    "sweet",
+    "vegetarian",
+    "quick",
+    "pre-gym"
+   ],
+   "time_mins": 15,
+   "serves": 2,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://www.tesco.com/recipes/en-GB/recipe/praline-overnight-oats",
+   "image": "https://digitalcontent.api.tesco.com/v2/media/realfood/688f75ec-774d-4c4c-9cde-acc9132f4f23/1400x919+TESCO+Q4+XmasFeelFestiveEveryday+8958+Overnight+Oats.jpeg",
+   "added": "2026-12-21",
+   "protein_g": 15
+  },
+  {
+   "id": "s-tuna-crunch-crackers",
+   "title": "Tuna crunch crackers",
+   "description": "Zesty tuna with Greek yogurt, celery, capers and avocado heaped on high-fibre crackers with seeds.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "½ small red onion, thinly sliced",
+    "½ lemon, zest and juice",
+    "145g tin tuna chunks in spring water, drained",
+    "2 tbsp 0% fat Greek-style yogurt",
+    "6cm cucumber, finely chopped",
+    "1 celery stick, finely chopped",
+    "1 tbsp capers, drained and chopped",
+    "½ red chilli, deseeded and chopped",
+    "½ ripe avocado, diced",
+    "6 high-fibre cream crackers",
+    "10g coriander, roughly chopped",
+    "2 tbsp pumpkin seeds"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "fish",
+    "no-cook",
+    "quick",
+    "nut-free",
+    "post-gym",
+    "healthy"
+   ],
+   "time_mins": 10,
+   "serves": 2,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://www.tesco.com/recipes/en-GB/recipe/tuna-crunch-cracker-toppers",
+   "image": "https://digitalcontent.api.tesco.com/v2/media/realfood/1e328d5a-ecae-4677-8a5f-177f51e9de11/1440x810+Tuna+crunch+cracker+toppers.jpeg",
+   "added": "2026-12-21",
+   "protein_g": 20
+  },
+  {
+   "id": "s-tuna-and-sweetcorn-pinwheels",
+   "title": "Tuna and sweetcorn pinwheels",
+   "description": "Homemade yogurt and wholemeal flour wraps rolled round tuna and sweetcorn, then sliced into pinwheels.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "220g wholemeal flour, plus extra for dusting",
+    "300g natural yogurt",
+    "145g tin tuna in spring water, drained",
+    "130g sweetcorn in water, drained"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "fish",
+    "lunchbox",
+    "kids",
+    "freezer",
+    "nut-free",
+    "budget"
+   ],
+   "time_mins": 35,
+   "serves": 4,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://www.tesco.com/recipes/en-GB/recipe/wholemeal-wraps-with-tuna-and-sweetcorn",
+   "image": "https://digitalcontent.api.tesco.com/v2/media/realfood/fb4ba65c-405c-482b-8335-e25847dc70a3/1400X919+TUNA+AND+SWEETCORN+WRAPS.jpeg",
+   "added": "2026-12-21",
+   "protein_g": 19
+  },
+  {
+   "id": "s-white-bean-and-garlic-dip",
+   "title": "White bean and garlic dip",
+   "description": "Creamy cannellini bean and yogurt dip with lemon, garlic and fresh herbs, for veg sticks or pitta.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "100g natural yogurt",
+    "400g tin cannellini beans, drained and rinsed",
+    "1 tbsp olive oil, plus a drizzle",
+    "1 large garlic clove",
+    "½ lemon, zested, plus 1 tbsp juice",
+    "10g chopped herbs (coriander, parsley, dill or basil)"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "no-cook",
+    "quick",
+    "vegetarian",
+    "gluten-free",
+    "nut-free",
+    "budget",
+    "healthy"
+   ],
+   "time_mins": 5,
+   "serves": 2,
+   "source_name": "Tesco Real Food",
+   "source_url": "https://www.tesco.com/recipes/en-GB/recipe/white-bean-and-garlic-dip",
+   "image": "https://digitalcontent.api.tesco.com/v2/media/realfood/89de21b9-4962-49e0-87f2-9e1b9ea9837b/1400x919+White+bean+%26+garlic+dip.jpeg",
+   "added": "2026-12-21",
+   "protein_g": 12
+  },
+  {
+   "id": "s-cottage-cheese-queso-dip",
+   "title": "Cottage cheese queso dip",
+   "description": "Creamy whipped cottage cheese and melty cheese with black beans and fajita spice, scooped up with crisp tortilla wedges.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "4 wholemeal tortilla wraps",
+    "400g cottage cheese, whipped",
+    "150g grated Cheddar and mozzarella mix",
+    "2 tsp fajita seasoning",
+    "200g black beans",
+    "1 tbsp salsa",
+    "1 tbsp jalapenos, chopped",
+    "Fresh parsley, to garnish"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "vegetarian",
+    "post-gym"
+   ],
+   "time_mins": 35,
+   "serves": 2,
+   "source_name": "Sainsbury's",
+   "source_url": "https://www.sainsburys.co.uk/gol-ui/recipes/cottage-cheese-queso-dip",
+   "image": "https://assets.sainsburys-groceries.co.uk/gol/cottage-cheese-queso-dip/original.jpg",
+   "added": "2026-12-21",
+   "protein_g": 30
+  },
+  {
+   "id": "s-tuna-and-sweetcorn-lettuce-bites",
+   "title": "Tuna and sweetcorn lettuce bites",
+   "description": "Little Gem leaves and pepper scoops filled with tuna, sweetcorn and Greek yoghurt; a fresh, no-cook bite kids can help make.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "160g tin tuna in spring water, drained",
+    "2 tbsp Greek yogurt",
+    "198g tin sweetcorn in water, drained",
+    "1 orange pepper",
+    "1 yellow pepper",
+    "1 Little Gem lettuce"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "no-cook",
+    "quick",
+    "fish",
+    "kids",
+    "lunchbox",
+    "gluten-free",
+    "healthy"
+   ],
+   "time_mins": 10,
+   "serves": 4,
+   "source_name": "Sainsbury's",
+   "source_url": "https://www.sainsburys.co.uk/gol-ui/recipes/tuna-bites",
+   "image": "https://assets.sainsburys-groceries.co.uk/gol/tuna-bites/original.jpg",
+   "added": "2026-12-21",
+   "protein_g": 11
+  },
+  {
+   "id": "s-edamame-and-wasabi-dip",
+   "title": "Edamame and wasabi dip",
+   "description": "A bright green dip of blitzed edamame, yoghurt, lime and a little wasabi heat; great with veg sticks or crackers.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "225g frozen edamame beans",
+    "4 tbsp natural yogurt",
+    "1 garlic clove",
+    "1 tbsp olive oil",
+    "1 lime, juiced",
+    "1/2 tsp wasabi paste"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "vegetarian",
+    "quick",
+    "healthy",
+    "post-gym"
+   ],
+   "time_mins": 10,
+   "serves": 2,
+   "source_name": "Sainsbury's",
+   "source_url": "https://www.sainsburys.co.uk/gol-ui/recipes/edamame-and-wasabi-dip",
+   "image": "https://assets.sainsburys-groceries.co.uk/gol/edamame-and-wasabi-dip/original.jpg",
+   "added": "2026-12-21",
+   "protein_g": 16
+  },
+  {
+   "id": "s-ham-and-cheese-pinwheels",
+   "title": "Ham and cheese pinwheels",
+   "description": "Wholemeal wraps spread with soft cheese, layered with lean ham and spinach, then rolled and sliced into lunchbox spirals.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "2 wholemeal tortilla wraps",
+    "250g lighter soft cheese",
+    "100g young leaf spinach",
+    "200g lean ham"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "no-cook",
+    "quick",
+    "lunchbox",
+    "kids"
+   ],
+   "time_mins": 5,
+   "serves": 4,
+   "source_name": "Sainsbury's",
+   "source_url": "https://www.sainsburys.co.uk/gol-ui/recipes/ham-and-cheese-pinwheels",
+   "image": "https://assets.sainsburys-groceries.co.uk/gol/ham-and-cheese-pinwheels/original.jpg",
+   "added": "2026-12-21",
+   "protein_g": 19
+  },
+  {
+   "id": "s-scotch-eggs",
+   "title": "Scotch eggs",
+   "description": "Classic picnic Scotch eggs: soft-centred eggs wrapped in herby sausage meat with a crunchy crumb coat.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "7 medium free-range eggs",
+    "375g pork sausage meat",
+    "1 tbsp chopped fresh flat-leaf parsley",
+    "90g natural breadcrumbs"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "eggs",
+    "lunchbox",
+    "batch",
+    "post-gym"
+   ],
+   "time_mins": 65,
+   "serves": 6,
+   "source_name": "Sainsbury's",
+   "source_url": "https://www.sainsburys.co.uk/gol-ui/recipes/scotch-eggs-recipe",
+   "image": "https://assets.sainsburys-groceries.co.uk/gol/scotch-eggs-recipe/original.jpg",
+   "added": "2026-12-21",
+   "protein_g": 20
+  },
+  {
+   "id": "s-tuna-quesadillas",
+   "title": "Tuna quesadillas",
+   "description": "Wholemeal tortillas packed with tuna, two cheeses, sweetcorn, carrot and avocado, with chunky salsa on the side.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "50g lighter mild British cheese",
+    "50g mozzarella",
+    "2 carrots (about 100g)",
+    "100g canned tuna in spring water",
+    "1 ripe avocado",
+    "4 wholemeal tortilla wraps",
+    "230g pot chunky salsa",
+    "100g canned sweetcorn (no added salt or sugar)",
+    "Salad, to serve"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "fish",
+    "quick",
+    "post-gym"
+   ],
+   "time_mins": 25,
+   "serves": 4,
+   "source_name": "Sainsbury's",
+   "source_url": "https://www.sainsburys.co.uk/gol-ui/recipes/tuna-quesadilla",
+   "image": "https://assets.sainsburys-groceries.co.uk/gol/tuna-quesadilla/original.jpg",
+   "added": "2026-12-21",
+   "protein_g": 21
+  },
+  {
+   "id": "s-cottage-cheese-carrot-and-rocket-pittas",
+   "title": "Cottage cheese, carrot and rocket pittas",
+   "description": "Wholemeal pittas stuffed with cottage cheese, grated carrot and peppery rocket; a two-minute, low-fat lunchbox filler.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "4 wholemeal pittas",
+    "250g natural cottage cheese",
+    "2 carrots, coarsely grated",
+    "60g bag wild rocket"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "no-cook",
+    "quick",
+    "vegetarian",
+    "lunchbox",
+    "healthy",
+    "budget"
+   ],
+   "time_mins": 5,
+   "serves": 4,
+   "source_name": "Sainsbury's",
+   "source_url": "https://www.sainsburys.co.uk/gol-ui/recipes/cottage-cheese-grated-carrot-and-rocket-pittas",
+   "image": "https://assets.sainsburys-groceries.co.uk/gol/cottage-cheese-grated-carrot-and-rocket-pittas/original.jpg",
+   "added": "2026-12-21",
+   "protein_g": 14
+  },
+  {
+   "id": "s-tandoori-prawn-skewers-with-lime-yoghurt-dip",
+   "title": "Tandoori prawn skewers with lime yoghurt dip",
+   "description": "Juicy king prawns in a spiced tandoori yoghurt marinade on mini skewers, with a cool lime and mint dip and cucumber sticks.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "Finely grated zest of 1 large lime",
+    "500g natural Greek yogurt",
+    "1 large handful of mint leaves",
+    "1 tsp nigella seeds",
+    "4 tbsp natural Greek yogurt, for the marinade",
+    "1 tbsp root ginger, peeled and finely chopped",
+    "1 tsp paprika",
+    "2 tsp garam masala",
+    "Juice of 1 large lime",
+    "30 raw peeled jumbo king prawns",
+    "Sunflower oil",
+    "1 cucumber, peeled and cut into short batons",
+    "2 limes, to garnish",
+    "6 sprigs of mint, leaves picked"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "fish",
+    "gluten-free",
+    "healthy",
+    "post-gym"
+   ],
+   "time_mins": 40,
+   "serves": 6,
+   "source_name": "Sainsbury's",
+   "source_url": "https://www.sainsburys.co.uk/gol-ui/recipes/tandoori-prawn-mini-kebabs-with-lime-yogurt-dip",
+   "image": "https://assets.sainsburys-groceries.co.uk/gol/tandoori-prawn-mini-kebabs-with-lime-yogurt-dip/original.jpg",
+   "added": "2026-12-21",
+   "protein_g": 16
+  },
+  {
+   "id": "s-mango-and-lime-cheesecake-pots",
+   "title": "Mango and lime cheesecake pots",
+   "description": "Cottage cheese with lime zest and a touch of honey, layered with mango and granola for a cheesecake-style pot without the cake.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "160g frozen mango chunks",
+    "300g tub natural cottage cheese",
+    "1 unwaxed lime, zest and juice",
+    "Squeeze of honey, to taste",
+    "100g granola"
+   ],
+   "tags": [
+    "high-protein",
+    "sweet",
+    "no-cook",
+    "quick",
+    "vegetarian",
+    "pre-gym",
+    "healthy"
+   ],
+   "time_mins": 10,
+   "serves": 2,
+   "source_name": "Waitrose",
+   "source_url": "https://www.waitrose.com/ecom/recipe/mango-and-lime-cheesecake-breakfast-pots",
+   "image": "https://waitrose-prod.scene7.com/is/image/waitroseprod/mango-and-lime-cheesecake-breakfast-pots?uuid=8c60c2df-bc58-4f42-8f2b-8a0469317221&$Waitrose-Default-Image-Preset$",
+   "added": "2026-12-21",
+   "protein_g": 14
+  },
+  {
+   "id": "s-lemon-curd-and-blueberry-pots",
+   "title": "Lemon curd and blueberry pots",
+   "description": "Strained Greek yoghurt rippled with lemon curd, with blueberries and a high-protein nut and seed granola crunch.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "140g frozen blueberries",
+    "80g high-protein nut and seed granola",
+    "4 tbsp lemon curd",
+    "150g natural strained Greek yogurt"
+   ],
+   "tags": [
+    "high-protein",
+    "sweet",
+    "no-cook",
+    "quick",
+    "vegetarian",
+    "pre-gym"
+   ],
+   "time_mins": 5,
+   "serves": 2,
+   "source_name": "Waitrose",
+   "source_url": "https://www.waitrose.com/ecom/recipe/lemon-curd-and-blueberry-breakfast-pots",
+   "image": "https://waitrose-prod.scene7.com/is/image/waitroseprod/lemon-curd-and-blueberry-breakfast-pots?uuid=26a5b27f-9021-4fa9-bda1-d3e46bf3be39&$Waitrose-Default-Image-Preset$",
+   "added": "2026-12-21",
+   "protein_g": 16
+  },
+  {
+   "id": "s-vegan-berry-overnight-oats",
+   "title": "Vegan berry overnight oats",
+   "description": "Dairy-free oats with oat drink, plant yoghurt and chia, layered with a raspberry and blueberry compote and toasted almonds.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "225g raspberries",
+    "150g blueberries",
+    "1 tbsp caster sugar (or maple syrup)",
+    "80g porridge oats",
+    "125ml unsweetened oat drink",
+    "100g vanilla (or plain) plant-based yogurt alternative",
+    "1/4 tsp ground cinnamon",
+    "1 tbsp chia seeds",
+    "2 tbsp toasted flaked almonds"
+   ],
+   "tags": [
+    "high-protein",
+    "sweet",
+    "vegan",
+    "vegetarian",
+    "healthy",
+    "pre-gym"
+   ],
+   "time_mins": 15,
+   "serves": 2,
+   "source_name": "Waitrose",
+   "source_url": "https://www.waitrose.com/ecom/recipe/berry-overnight-oats",
+   "image": "https://waitrose-prod.scene7.com/is/image/waitroseprod/berry-overnight-oats?uuid=dbc4b018-bc18-43d0-a231-1651142db08b&$Waitrose-Default-Image-Preset$",
+   "added": "2026-12-21",
+   "protein_g": 15
+  },
+  {
+   "id": "s-devilled-eggs-on-horseback",
+   "title": "Devilled eggs on horseback",
+   "description": "Ottolenghi's smoky devilled eggs topped with a sticky date, ginger and crispy bacon oil; a retro party bite with a kick.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "6 large eggs",
+    "2 tbsp mayonnaise",
+    "1/2 tsp Dijon mustard",
+    "1/4 tsp sea salt flakes",
+    "1/2 tsp sweet and smoky spice blend, plus extra to serve",
+    "1 tbsp extra virgin olive oil",
+    "1/2 tsp chilli sauce",
+    "1 tbsp finely chopped chives",
+    "3 sprigs dill, fronds picked",
+    "3 rashers unsmoked streaky bacon",
+    "2 tbsp olive oil",
+    "3 salad onions, finely chopped",
+    "15g ginger, peeled and finely chopped",
+    "1 tsp sweet and smoky spice blend",
+    "1/4 tsp Aleppo chilli blend",
+    "1 tbsp date nectar"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "eggs"
+   ],
+   "time_mins": 35,
+   "serves": 4,
+   "source_name": "Waitrose",
+   "source_url": "https://www.waitrose.com/ecom/recipe/devilled-eggs-on-horseback",
+   "image": "https://waitrose-prod.scene7.com/is/image/waitroseprod/devilled-eggs-on-horseback?uuid=4bf25e87-9037-4c80-b356-8de3811a4463&$Waitrose-Default-Image-Preset$",
+   "added": "2026-12-21",
+   "protein_g": 15
+  },
+  {
+   "id": "s-breakfast-tortilla-cups",
+   "title": "Breakfast tortilla cups",
+   "description": "Crisp tortilla cups filled with egg, chorizo, cherry tomatoes and Cheddar; make a batch of 12 for grab-and-go snacks.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "4 large tortilla wraps",
+    "150g cherry tomatoes",
+    "70g pack chorizo slices",
+    "8 medium eggs",
+    "125g grated mature Cheddar"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "eggs",
+    "batch",
+    "lunchbox",
+    "quick",
+    "kids"
+   ],
+   "time_mins": 30,
+   "serves": 12,
+   "source_name": "Sainsbury's Magazine",
+   "source_url": "https://www.sainsburysmagazine.co.uk/recipes/breakfasts/breakfast-tortilla-cups",
+   "image": "https://www.sainsburysmagazine.co.uk/uploads/media/3200x1800/01/15281-the-scoop.jpg?v=1-0",
+   "added": "2026-12-21",
+   "protein_g": 11
+  },
+  {
+   "id": "s-blueberry-and-banana-yoghurt-pots",
+   "title": "Blueberry and banana yoghurt pots",
+   "description": "Live natural yoghurt with blueberries, banana, milled flaxseed and a spoon of peanut butter, sweetened with a little honey.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "300g live natural yogurt",
+    "100g blueberries",
+    "1 slightly under-ripe banana, sliced",
+    "4 tsp milled flaxseed",
+    "2 tbsp peanut butter (or other nut butter)",
+    "2 tsp clear honey or maple syrup"
+   ],
+   "tags": [
+    "high-protein",
+    "sweet",
+    "no-cook",
+    "quick",
+    "vegetarian",
+    "gluten-free",
+    "pre-gym",
+    "healthy"
+   ],
+   "time_mins": 10,
+   "serves": 2,
+   "source_name": "Sainsbury's Magazine",
+   "source_url": "https://www.sainsburysmagazine.co.uk/recipes/breakfasts/breakfast-boost-yogurt-pots",
+   "image": "https://www.sainsburysmagazine.co.uk/uploads/media/3200x1800/00/11790-banana-yoghurt-breakfast-pots.jpg?v=1-0",
+   "added": "2026-12-21",
+   "protein_g": 19
+  },
+  {
+   "id": "s-microwave-pizza-toastie",
+   "title": "Microwave pizza toastie",
+   "description": "Wholemeal bread layered with tomato, mozzarella and ham, made in the microwave in a few minutes. A takeaway-style fix after school.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "4 slices wholemeal bread",
+    "1 tomato, sliced, or 2 tbsp ready-made tomato pasta sauce",
+    "125g ball mozzarella, drained, patted dry and thinly sliced",
+    "2 slices ham"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "quick",
+    "kids",
+    "nut-free",
+    "budget"
+   ],
+   "time_mins": 5,
+   "serves": 2,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/speedy-microwave-pizza-toastie",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/recipe-image-legacy-id-47510_12-037b9f6.jpg?quality=90&resize=556,505",
+   "added": "2026-12-22",
+   "protein_g": 24
+  },
+  {
+   "id": "s-breakfast-egg-wraps",
+   "title": "Breakfast egg wraps",
+   "description": "Thin egg and oat wraps rolled round mushrooms and juicy tomatoes. Filling and protein-rich at any time of day.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "500g pack closed cup mushrooms",
+    "4 tsp rapeseed oil, plus 2 drops",
+    "320g cherry tomatoes, halved",
+    "2 generous handfuls parsley, finely chopped",
+    "8 tbsp porridge oats (40g)",
+    "10 eggs",
+    "4 tsp English mustard powder, made up with water"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "eggs",
+    "vegetarian",
+    "quick",
+    "nut-free",
+    "post-gym",
+    "healthy"
+   ],
+   "time_mins": 12,
+   "serves": 4,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/breakfast-egg-wraps",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/05/breakfast-egg-wraps-c0880fe.jpg?quality=90&resize=556,505",
+   "added": "2026-12-22",
+   "protein_g": 28
+  },
+  {
+   "id": "s-spicy-chicken-and-bean-wrap",
+   "title": "Spicy chicken and bean wrap",
+   "description": "A tortilla loaded with leftover chicken, beans, salsa, tomatoes and jalapeños. No cooking, just roll and go.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "1 large flour tortilla wrap",
+    "Handful leftover cooked chicken, shredded",
+    "4 tbsp drained black beans or kidney beans",
+    "4 slices pickled jalapeño (or a splash of Tabasco)",
+    "3 cherry tomatoes, halved",
+    "Handful rocket or spinach leaves",
+    "2 tbsp spicy salsa from a jar"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "chicken",
+    "no-cook",
+    "quick",
+    "lunchbox",
+    "nut-free",
+    "post-gym",
+    "healthy"
+   ],
+   "time_mins": 5,
+   "serves": 1,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/spicy-chicken-bean-wrap",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/recipe-image-legacy-id-16990_11-5083b85.jpg?quality=90&resize=556,505",
+   "added": "2026-12-22",
+   "protein_g": 29
+  },
+  {
+   "id": "s-chicken-pesto-wrap",
+   "title": "Chicken pesto wrap",
+   "description": "Soft tortillas filled with shredded chicken, creamy pesto, cheese, pepper and lettuce. Better than a soggy sandwich.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "1 cooked chicken breast, shredded",
+    "2 tbsp soured cream, plain yogurt or mayo",
+    "2 tsp pesto",
+    "2 thin slices mild cheese, such as Edam",
+    "2 flour tortillas",
+    "Handful chopped red pepper or sweetcorn",
+    "Lettuce leaves"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "chicken",
+    "no-cook",
+    "quick",
+    "lunchbox",
+    "kids"
+   ],
+   "time_mins": 10,
+   "serves": 2,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/chicken-pesto-wrap",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/chicken-pesto-wrap-b147add.jpg?quality=90&resize=556,505",
+   "added": "2026-12-22",
+   "protein_g": 29
+  },
+  {
+   "id": "s-lemony-tuna-pitta-pockets",
+   "title": "Lemony tuna pitta pockets",
+   "description": "Mini pittas stuffed with lemony tuna, crunchy lettuce, cucumber and fresh mint. Light but properly filling.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "1 head Baby Gem lettuce",
+    "Cucumber",
+    "Fresh mint",
+    "1 tbsp fresh lemon juice",
+    "100g can tuna in brine",
+    "2 mini pitta breads"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "fish",
+    "no-cook",
+    "quick",
+    "lunchbox",
+    "nut-free",
+    "healthy",
+    "budget"
+   ],
+   "time_mins": 6,
+   "serves": 1,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/lemony-tuna-pitta-pockets",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/recipe-image-legacy-id-186469_11-27878c6.jpg?quality=90&resize=556,505",
+   "added": "2026-12-22",
+   "protein_g": 27
+  },
+  {
+   "id": "s-seeded-bagel-tuna-melt",
+   "title": "Seeded bagel tuna melt",
+   "description": "Toasted seeded bagels topped with lemony tuna mayo, tomato and melted cheddar. Ready in about 10 minutes.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "4 mixed seed bagels",
+    "200g can tuna in spring water, drained",
+    "1 tbsp mayonnaise",
+    "Juice 1 lemon",
+    "1 bunch spring onions, roughly chopped",
+    "Tomato, sliced into thin rounds",
+    "Handful grated mature cheddar"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "fish",
+    "quick",
+    "nut-free",
+    "budget",
+    "post-gym"
+   ],
+   "time_mins": 10,
+   "serves": 4,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/seeded-bagel-tuna-melt",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/recipe-image-legacy-id-3400_10-f7b070c.jpg?quality=90&resize=556,505",
+   "added": "2026-12-22",
+   "protein_g": 17
+  },
+  {
+   "id": "s-chicken-and-avocado-bagel",
+   "title": "Chicken and avocado bagel",
+   "description": "Sesame bagels spread with zesty smashed avocado and piled with chicken and spinach. Good fuel before training.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "1 ripe avocado",
+    "1 tsp olive oil",
+    "½ lime, juiced",
+    "4 cherry tomatoes, finely chopped",
+    "2 sesame bagels",
+    "100g cooked chicken, shredded",
+    "30g spinach"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "chicken",
+    "no-cook",
+    "quick",
+    "lunchbox",
+    "nut-free",
+    "pre-gym"
+   ],
+   "time_mins": 5,
+   "serves": 2,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/chicken-bagel",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2024/07/Chicken-bagel-b003270.jpg?quality=90&resize=556,505",
+   "added": "2026-12-22",
+   "protein_g": 24
+  },
+  {
+   "id": "s-air-fryer-ham-cheese-and-egg-bagel",
+   "title": "Air-fryer ham, cheese and egg bagel",
+   "description": "A bagel with ham, cheddar and an egg cooked in the air fryer, with a little chilli jam for tang.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "1 bagel, halved",
+    "½ tbsp chilli jam or red onion chutney",
+    "25g cheddar, grated",
+    "1-2 slices ham",
+    "1 egg"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "eggs",
+    "air-fryer",
+    "quick",
+    "nut-free",
+    "post-gym"
+   ],
+   "time_mins": 20,
+   "serves": 1,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/air-fryer-ham-cheese-egg-bagel",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2024/03/Air-fryer-ham-cheese-and-egg-bagel-7e4325f.jpg?quality=90&resize=556,505",
+   "added": "2026-12-22",
+   "protein_g": 30
+  },
+  {
+   "id": "s-cottage-cheese-and-pepper-toast",
+   "title": "Cottage cheese and pepper toast",
+   "description": "Wholemeal or sourdough toast piled with cottage cheese, sweet red pepper, basil and a drizzle of balsamic.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "140g cottage cheese",
+    "½ red pepper, thinly sliced",
+    "A few basil leaves, torn",
+    "2 slices sourdough or wholemeal bread",
+    "Drizzle balsamic vinegar (optional)"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "vegetarian",
+    "quick",
+    "nut-free",
+    "healthy",
+    "budget"
+   ],
+   "time_mins": 10,
+   "serves": 1,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/open-cottage-cheese-pepper-sandwich",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/recipe-image-legacy-id-1099496_11-b57b5c4.jpg?quality=90&resize=556,505",
+   "added": "2026-12-22",
+   "protein_g": 23
+  },
+  {
+   "id": "s-indian-chicken-protein-pots",
+   "title": "Indian chicken protein pots",
+   "description": "Ready-cooked chicken and spiced lentils with tomatoes and a cool tzatziki topping. Lots of protein, little effort.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "90g pack ready-cooked Indian spiced lentils",
+    "160g cherry tomatoes, quartered",
+    "150g cooked skinless chicken breast, chopped",
+    "Handful fresh coriander, chopped",
+    "4 tbsp tzatziki"
+   ],
+   "tags": [
+    "high-protein",
+    "savoury",
+    "chicken",
+    "quick",
+    "lunchbox",
+    "nut-free",
+    "post-gym",
+    "healthy"
+   ],
+   "time_mins": 11,
+   "serves": 2,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/indian-chicken-protein-pots",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/indian-chicken-protein-pot-ffbc8a1.jpg?quality=90&resize=556,505",
+   "added": "2026-12-22",
+   "protein_g": 29
+  },
+  {
+   "id": "s-berry-protein-smoothie",
+   "title": "Berry protein smoothie",
+   "description": "A thick blend of banana, berries, oats and soya milk with a spoonful of protein powder. Handy before the gym.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "1 banana",
+    "100g mixed berries, fresh or frozen",
+    "2 tbsp porridge oats",
+    "350ml soya milk or another milk",
+    "1 tbsp pea protein powder or another protein powder",
+    "1 tsp honey (optional)",
+    "A few ice cubes"
+   ],
+   "tags": [
+    "high-protein",
+    "protein-powder",
+    "sweet",
+    "no-cook",
+    "quick",
+    "vegetarian",
+    "nut-free",
+    "pre-gym",
+    "healthy"
+   ],
+   "time_mins": 5,
+   "serves": 2,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/berry-protein-smoothie",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2024/06/Berry-Smoothie-14f662b.jpg?quality=90&resize=556,505",
+   "added": "2026-12-22",
+   "protein_g": 10
+  },
+  {
+   "id": "s-strawberry-banana-and-almond-smoothie",
+   "title": "Strawberry, banana and almond smoothie",
+   "description": "Strawberries and banana blended with yoghurt, milk and ground almonds for a creamy, filling drink.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "1 small banana",
+    "7 strawberries, hulled",
+    "3 tbsp 0% bio yoghurt",
+    "3 tbsp skimmed milk",
+    "2 tbsp ground almonds"
+   ],
+   "tags": [
+    "high-protein",
+    "sweet",
+    "no-cook",
+    "quick",
+    "vegetarian",
+    "gluten-free",
+    "pre-gym",
+    "healthy"
+   ],
+   "time_mins": 5,
+   "serves": 1,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/strawberry-banana-almond-smoothie",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/smoothie-b065afd.png?quality=90&resize=556,505",
+   "added": "2026-12-22",
+   "protein_g": 17
+  },
+  {
+   "id": "s-orange-and-dark-chocolate-yoghurt-bowls",
+   "title": "Orange and dark chocolate yoghurt bowls",
+   "description": "Creamy oats under a layer of yoghurt, topped with juicy orange, chopped nuts and a little dark chocolate.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "80g porridge oats",
+    "640ml soya milk",
+    "2 x 120g pots bio yoghurt or soya yoghurt",
+    "2 oranges, peeled and chopped",
+    "16g pecans or walnuts, chopped",
+    "10g dark chocolate",
+    "Cinnamon"
+   ],
+   "tags": [
+    "high-protein",
+    "sweet",
+    "vegetarian",
+    "quick",
+    "pre-gym",
+    "healthy"
+   ],
+   "time_mins": 18,
+   "serves": 2,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/orange-dark-chocolate-yogurt-bowls",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2022/05/Orange-and-dark-chocolate-yogurt-bowls-cce081e.jpg?quality=90&resize=556,505",
+   "added": "2026-12-22",
+   "protein_g": 20
+  },
+  {
+   "id": "s-melt-in-the-middle-mug-cake",
+   "title": "Melt-in-the-middle mug cake",
+   "description": "A chocolate sponge made in a mug in the microwave, with a gooey truffle centre. No weighing needed.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "2 tbsp sunflower oil",
+    "1 medium egg",
+    "2 tbsp plain flour",
+    "3 tbsp light brown sugar",
+    "1 tbsp cocoa powder",
+    "Dash of vanilla extract",
+    "1 tbsp boiling water",
+    "1 soft chocolate truffle",
+    "Ice cream or cream, to serve (optional)"
+   ],
+   "tags": [
+    "high-protein",
+    "sweet",
+    "vegetarian",
+    "eggs",
+    "quick",
+    "kids"
+   ],
+   "time_mins": 5,
+   "serves": 1,
+   "source_name": "BBC Good Food",
+   "source_url": "https://www.bbcgoodfood.com/recipes/melt-middle-mug-cake",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/mug-cake-fda996f.jpg?quality=90&resize=556,505",
+   "added": "2026-12-22",
+   "protein_g": 15
+  },
+  {
+   "id": "s-sticky-toffee-protein-mug-cake",
+   "title": "Sticky toffee protein mug cake",
+   "description": "A one-mug microwave pudding with a toffee drizzle, ready in a couple of minutes when a sweet craving hits after training.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "1 scoop whey protein (sticky toffee or vanilla)",
+    "1 egg white",
+    "1/4 tsp sweetener",
+    "2 tbsp skimmed or almond milk",
+    "Drizzle of sugar-free syrup",
+    "5 drops flavour drops",
+    "1 heaped tsp cashew butter (optional)"
+   ],
+   "tags": [
+    "high-protein",
+    "protein-powder",
+    "sweet",
+    "post-gym",
+    "quick",
+    "vegetarian"
+   ],
+   "time_mins": 5,
+   "serves": 1,
+   "source_name": "Myprotein",
+   "source_url": "https://www.myprotein.com/thezone/recipe/1-minute-mug-cake-sticky-toffee-protein-pudding/",
+   "image": "https://main.thgimages.com/?gcs-bucket=thg-cms-prod-payloadcms-blog-storage-prodblogs-cms-thg-dev&gcs-path=%2Fmedia%2Fwp-478-250820.jpeg",
+   "added": "2026-12-22",
+   "protein_g": 24
+  },
+  {
+   "id": "s-protein-hot-chocolate",
+   "title": "Protein hot chocolate",
+   "description": "Thick, creamy chocolate milk drink with a scoop of whey and a hint of orange, a warming mug for cold evenings after sport.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "1 scoop chocolate whey protein",
+    "250ml milk",
+    "1 tbsp cocoa powder",
+    "1/2 tsp cornflour",
+    "1/2 orange (zest)",
+    "1 pinch salt",
+    "Light whipped cream, to serve"
+   ],
+   "tags": [
+    "high-protein",
+    "protein-powder",
+    "nut-free",
+    "sweet",
+    "post-gym",
+    "quick",
+    "vegetarian",
+    "gluten-free"
+   ],
+   "time_mins": 7,
+   "serves": 1,
+   "source_name": "Myprotein",
+   "source_url": "https://www.myprotein.com/thezone/recipe/protein-hot-chocolate-recipe/",
+   "image": "https://main.thgimages.com/?gcs-bucket=thg-cms-prod-payloadcms-blog-storage-prodblogs-cms-thg-dev&gcs-path=%2Fmedia%2Fwp-478-248965-t75.jpeg",
+   "added": "2026-12-22",
+   "protein_g": 23
+  },
+  {
+   "id": "s-peanut-butter-banana-protein-smoothie",
+   "title": "Peanut butter banana protein smoothie",
+   "description": "Frozen banana, powdered peanut butter, vanilla whey and milk blitzed into a thick shake that fills you up before or after the gym.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "1 frozen banana",
+    "15g powdered peanut butter",
+    "1 scoop vanilla whey protein",
+    "200ml milk"
+   ],
+   "tags": [
+    "high-protein",
+    "protein-powder",
+    "sweet",
+    "pre-gym",
+    "post-gym",
+    "no-cook",
+    "quick",
+    "vegetarian"
+   ],
+   "time_mins": 5,
+   "serves": 1,
+   "source_name": "Myprotein",
+   "source_url": "https://www.myprotein.com/thezone/recipe/high-protein-breakfast-smoothies-3-ways/",
+   "image": "https://main.thgimages.com/?gcs-bucket=thg-cms-prod-payloadcms-blog-storage-prodblogs-cms-thg-dev&gcs-path=%2Fmedia%2Fwp-478-146584.jpg",
+   "added": "2026-12-22",
+   "protein_g": 32
+  },
+  {
+   "id": "s-creamy-tomato-chicken-sandwiches",
+   "title": "Creamy tomato chicken sandwiches",
+   "description": "Shredded cooked chicken in a basil and sundried tomato cream cheese, packed into sandwich thins with crunchy lettuce.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "200g light cream cheese",
+    "Handful of basil leaves",
+    "100g sundried tomatoes",
+    "2 cooked chicken breasts, shredded",
+    "A few romaine lettuce leaves",
+    "4 sandwich thins"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "chicken",
+    "no-cook",
+    "lunchbox",
+    "quick",
+    "post-gym"
+   ],
+   "time_mins": 10,
+   "serves": 4,
+   "source_name": "Myprotein",
+   "source_url": "https://www.myprotein.com/thezone/recipe/protein-packed-sandwiches-2-ways/",
+   "image": "https://main.thgimages.com/?gcs-bucket=thg-cms-prod-payloadcms-blog-storage-prodblogs-cms-thg-dev&gcs-path=%2Fmedia%2Fwp-478-206939-t75.jpg",
+   "added": "2026-12-22",
+   "protein_g": 30
+  },
+  {
+   "id": "s-spiced-egg-quesadilla-toastie",
+   "title": "Spiced egg quesadilla toastie",
+   "description": "Curry-spiced egg sealed between tortillas in a toastie machine, with a cool cucumber and coconut yoghurt drizzle.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "4 flour tortillas",
+    "2 eggs",
+    "2 tsp curry paste",
+    "1/2 cucumber",
+    "1 lime",
+    "2 spring onions",
+    "4 tbsp natural yoghurt",
+    "2 tbsp desiccated coconut"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "eggs",
+    "quick",
+    "vegetarian"
+   ],
+   "time_mins": 15,
+   "serves": 2,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/bread/quesadilla-toastie/",
+   "image": "https://cdn.sanity.io/images/cq7w2e71/production/d986c8693c3a95db2e296eeccd0f0e2d77860e7e-973x1300.jpg",
+   "added": "2026-12-22",
+   "protein_g": 16
+  },
+  {
+   "id": "s-cheese-and-ketchup-toastie",
+   "title": "Cheese and ketchup toastie",
+   "description": "A melty wholemeal cheese toastie with ketchup and an optional handful of crisps inside for crunch, made in minutes.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "Soft unsalted butter",
+    "2 slices wholemeal bread or white bloomer",
+    "30g melty cheese, such as Cheddar or Red Leicester",
+    "A little blue cheese (optional)",
+    "Tomato ketchup",
+    "A few favourite crisps (optional)"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "quick",
+    "vegetarian",
+    "kids",
+    "budget"
+   ],
+   "time_mins": 10,
+   "serves": 1,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/sandwiches-wraps/andy-s-special-cheese-toastie/",
+   "image": "https://cdn.sanity.io/images/cq7w2e71/production/6eeb7f550fa13d3dedda6aa478f2c8fa81f2c11e-958x1280.jpg",
+   "added": "2026-12-22",
+   "protein_g": 16
+  },
+  {
+   "id": "s-peanut-butter-eggy-bread-sandwich",
+   "title": "Peanut butter eggy bread sandwich",
+   "description": "A peanut butter and banana sandwich dipped in egg and cooked golden, served with yoghurt, honey and berries.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "2 slices wholegrain seeded bread",
+    "1 heaped tsp peanut butter",
+    "1 small ripe banana",
+    "10 raspberries",
+    "1 large egg",
+    "1 pinch ground cinnamon",
+    "Olive oil",
+    "2 heaped tbsp natural yoghurt",
+    "1 tsp runny honey",
+    "50g fresh fruit"
+   ],
+   "tags": [
+    "high-protein",
+    "sweet",
+    "eggs",
+    "quick",
+    "vegetarian",
+    "post-gym"
+   ],
+   "time_mins": 10,
+   "serves": 1,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/bread/eggy-bread-sandwich/",
+   "image": "https://cdn.sanity.io/images/cq7w2e71/production/e2ffb07bbcc946363e6a47714b8669f413dea125-958x1280.png",
+   "added": "2026-12-22",
+   "protein_g": 22
+  },
+  {
+   "id": "s-quick-falafel-pittas",
+   "title": "Quick falafel pittas",
+   "description": "Speedy chickpea and harissa falafel with fresh coriander and mint, stuffed into warm pittas for a filling plant-based bite.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "2 x 400g tins chickpeas",
+    "1 lemon",
+    "1 heaped tbsp harissa",
+    "1 heaped tsp allspice",
+    "1 heaped tbsp plain flour",
+    "1 bunch fresh coriander (30g)",
+    "Olive oil",
+    "4 pitta breads",
+    "2 sprigs fresh mint"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "quick",
+    "vegetarian",
+    "vegan",
+    "budget"
+   ],
+   "time_mins": 15,
+   "serves": 4,
+   "source_name": "Jamie Oliver",
+   "source_url": "https://www.jamieoliver.com/recipes/vegetables/quick-falafel/",
+   "image": "https://cdn.sanity.io/images/cq7w2e71/production/158dd72fc27de6ec6627e7dc70afcde5bf6935cf-958x1280.jpg",
+   "added": "2026-12-22",
+   "protein_g": 17
+  },
+  {
+   "id": "s-salmon-and-salad-bagel",
+   "title": "Salmon and salad bagel",
+   "description": "Tinned pink salmon with light mayo, cucumber and lettuce in a wholemeal bagel, served with grapes and a glass of milk.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "1 wholemeal bagel",
+    "105g can pink salmon (or half a large can)",
+    "1 level tbsp reduced-calorie mayonnaise",
+    "Large pinch of black pepper",
+    "4 slices cucumber",
+    "Small wedge of lettuce, shredded",
+    "Handful of grapes (about 12)",
+    "1 plain rice cake",
+    "200ml semi-skimmed milk"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "fish",
+    "no-cook",
+    "lunchbox",
+    "quick"
+   ],
+   "time_mins": 11,
+   "serves": 1,
+   "source_name": "NHS Healthier Families",
+   "source_url": "https://www.nhs.uk/healthier-families/recipes/salmon-and-salad-bagel/",
+   "image": "https://assets.nhs.uk/campaigns-cms-prod/images/LB-salmon-bagel-_LRU8nyE.width-1200.jpg",
+   "added": "2026-12-22",
+   "protein_g": 26
+  },
+  {
+   "id": "s-chicken-sweetcorn-and-soft-cheese-wraps",
+   "title": "Chicken, sweetcorn and soft cheese wraps",
+   "description": "Soft tortillas spread with soft cheese and yoghurt, filled with roast chicken, sweetcorn, cucumber and lettuce.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "4 soft flour tortillas",
+    "60g lower-fat soft cheese",
+    "4 tbsp low-fat natural yoghurt",
+    "130g roast chicken breast, chopped",
+    "100g sweetcorn",
+    "1/4 cucumber, chopped",
+    "1 pinch ground black pepper",
+    "1 handful lettuce leaves, chopped"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "chicken",
+    "no-cook",
+    "lunchbox",
+    "quick",
+    "kids"
+   ],
+   "time_mins": 15,
+   "serves": 4,
+   "source_name": "NHS Healthier Families",
+   "source_url": "https://www.nhs.uk/healthier-families/recipes/tasty-chicken-wraps/",
+   "image": "https://assets.nhs.uk/campaigns-cms-prod/images/Tasty_chicken_wraps.width-1200.png",
+   "added": "2026-12-22",
+   "protein_g": 20
+  },
+  {
+   "id": "s-chicken-pizza-naan",
+   "title": "Chicken pizza naan",
+   "description": "Mini naans topped with a herby tomato sauce, roast chicken and cheese, finished with a fresh tomato and cucumber salsa.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "4 spring onions, chopped",
+    "400g chopped tomatoes",
+    "2 tbsp tomato purée",
+    "2 tsp dried mixed herbs",
+    "4 reduced-fat mini naans",
+    "150g roast chicken breast, sliced",
+    "50g grated reduced-fat hard cheese",
+    "12 cherry tomatoes, quartered",
+    "1/4 cucumber, finely chopped",
+    "1 small red onion, finely chopped",
+    "1 tsp green chilli, chopped (optional)",
+    "1 tbsp fresh coriander, chopped"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "chicken",
+    "quick",
+    "kids"
+   ],
+   "time_mins": 20,
+   "serves": 4,
+   "source_name": "NHS Healthier Families",
+   "source_url": "https://www.nhs.uk/healthier-families/recipes/chicken-pizza-naan/",
+   "image": "https://assets.nhs.uk/campaigns-cms-prod/images/Chicken_pizza_naan.width-1200.png",
+   "added": "2026-12-22",
+   "protein_g": 21
+  },
+  {
+   "id": "s-cheesy-coleslaw-pitta",
+   "title": "Cheesy coleslaw pitta",
+   "description": "Crunchy homemade coleslaw with grated cheddar and a yoghurt dressing, packed into a wholemeal pitta.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "1 tsp reduced-calorie mayonnaise",
+    "2 tbsp low-fat Greek-style yoghurt",
+    "1 thin slice white cabbage, shredded",
+    "1 small carrot, grated",
+    "2 spring onions, chopped",
+    "20g reduced-fat cheddar, grated",
+    "Parsley, chopped (optional)",
+    "1 large wholemeal pitta",
+    "5 cherry tomatoes",
+    "200ml semi-skimmed milk"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "no-cook",
+    "lunchbox",
+    "quick",
+    "vegetarian"
+   ],
+   "time_mins": 10,
+   "serves": 1,
+   "source_name": "NHS Healthier Families",
+   "source_url": "https://www.nhs.uk/healthier-families/recipes/cheesy-coleslaw-with-wholemeal-pitta/",
+   "image": "https://assets.nhs.uk/campaigns-cms-prod/images/LB-coleslaw-pitta-bread.width-1200.jpg",
+   "added": "2026-12-22",
+   "protein_g": 17
+  },
+  {
+   "id": "s-avocado-and-smoked-salmon-toast",
+   "title": "Avocado and smoked salmon toast",
+   "description": "Lemony crushed avocado and smoked salmon on rye toast with a fresh cucumber, tomato and mint salsa.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "1 avocado",
+    "2 tbsp fat-free yoghurt",
+    "1 lemon, zest and juice",
+    "2 slices rye bread",
+    "Pinch of cayenne pepper",
+    "75g smoked salmon",
+    "1/4 cucumber, ribboned",
+    "Handful of salad cress",
+    "1/2 red chilli, finely diced",
+    "1 tbsp mint, finely chopped",
+    "1 tomato, finely diced",
+    "1 tsp white wine vinegar"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "fish",
+    "quick",
+    "healthy"
+   ],
+   "time_mins": 15,
+   "serves": 2,
+   "source_name": "Olive Magazine",
+   "source_url": "https://www.olivemagazine.com/recipes/healthy/avocado-on-toast-with-smoked-salmon/",
+   "image": "https://images.immediate.co.uk/production/volatile/sites/2/2015/05/8678.jpg?resize=600,800",
+   "added": "2026-12-22",
+   "protein_g": 16
+  },
+  {
+   "id": "s-veggie-packed-omelette",
+   "title": "Veggie-packed omelette",
+   "description": "Two-egg omelette loaded with courgette, kale, peas and a pinch of chilli, with zingy dressed cherry tomatoes on the side.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "Handful of cherry tomatoes, halved",
+    "1/2 tbsp white wine vinegar",
+    "2 tsp olive oil",
+    "1 large garlic clove, sliced",
+    "1 courgette, grated",
+    "Handful of kale",
+    "30g frozen peas",
+    "Pinch of dried chilli flakes",
+    "2 eggs, beaten"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "eggs",
+    "quick",
+    "vegetarian",
+    "gluten-free",
+    "healthy"
+   ],
+   "time_mins": 15,
+   "serves": 1,
+   "source_name": "Olive Magazine",
+   "source_url": "https://www.olivemagazine.com/recipes/healthy/vegetable-omelette/",
+   "image": "https://images.immediate.co.uk/production/volatile/sites/2/2020/10/Healthy-Vegetable-Omelette-e8d6b9c.jpg?resize=768,698",
+   "added": "2026-12-22",
+   "protein_g": 22
+  },
+  {
+   "id": "s-harissa-halloumi-and-red-pepper-bagel",
+   "title": "Harissa halloumi and red pepper bagel",
+   "description": "Golden halloumi slices with spicy harissa yoghurt, sweet roasted pepper and spinach stacked in a thin seeded bagel.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "125g reduced-fat halloumi, cut into 6 slices",
+    "2 tsp rose harissa paste",
+    "2 tbsp 0% fat Greek yoghurt",
+    "1 roasted red pepper, cut into quarters",
+    "2 multiseed bagel thins",
+    "30g baby spinach"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "vegetarian",
+    "quick",
+    "post-gym",
+    "lunchbox"
+   ],
+   "time_mins": 10,
+   "serves": 2,
+   "source_name": "Waitrose",
+   "source_url": "https://www.waitrose.com/ecom/recipe/harissa-halloumi-red-pepper-bagel",
+   "image": "https://waitrose-prod.scene7.com/is/image/waitroseprod/Harissa-halloumi-red-pepper-bagel?uuid=301ea0a2-daf2-4607-b8d9-55f6316cc0cd&$Waitrose-Default-Image-Preset$",
+   "added": "2026-12-22",
+   "protein_g": 24
+  },
+  {
+   "id": "s-chicken-cheese-and-red-cabbage-toasties",
+   "title": "Chicken, cheese and red cabbage toasties",
+   "description": "Sourdough toasties packed with roast chicken slices, light Swiss-style cheese, tangy red cabbage and a kick of sriracha mayo.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "4 slices wheat and rye sourdough",
+    "Butter, for spreading",
+    "1Â½ tsp half-fat mayonnaise",
+    "1 tbsp sriracha",
+    "130g cooked roast chicken breast slices",
+    "454g jar pickled red cabbage, drained",
+    "4 light Swiss-style cheese slices"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "chicken",
+    "quick",
+    "post-gym"
+   ],
+   "time_mins": 15,
+   "serves": 2,
+   "source_name": "Waitrose",
+   "source_url": "https://www.waitrose.com/ecom/recipe/chicken-cheese-red-cabbage-toasties",
+   "image": "https://waitrose-prod.scene7.com/is/image/waitroseprod/chicken-swiss-cheese-red-cabbage-toasties?uuid=cd8c285a-02d1-4736-8d23-c3e74aa87a0d&$Waitrose-Default-Image-Preset$",
+   "added": "2026-12-22",
+   "protein_g": 35
+  },
+  {
+   "id": "s-mexican-chicken-wraps",
+   "title": "Mexican chicken wraps",
+   "description": "Shredded roast chicken rolled up with guacamole, rocket and chopped tomato: no cooking, just assemble and go.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "4 tbsp ready-made guacamole",
+    "4 plain tortilla wraps",
+    "35g rocket",
+    "240g roast chicken breast, skin removed, shredded",
+    "2 plum tomatoes, chopped"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "chicken",
+    "no-cook",
+    "quick",
+    "lunchbox",
+    "post-gym"
+   ],
+   "time_mins": 10,
+   "serves": 4,
+   "source_name": "Sainsbury's",
+   "source_url": "https://www.sainsburys.co.uk/gol-ui/recipes/mexican-chicken-wraps",
+   "image": "https://assets.sainsburys-groceries.co.uk/gol/mexican-chicken-wraps/original.jpg",
+   "added": "2026-12-22",
+   "protein_g": 23
+  },
+  {
+   "id": "s-bean-avocado-and-tuna-wraps",
+   "title": "Bean, avocado and tuna wraps",
+   "description": "Tuna and cannellini beans with creamy mashed avocado, lemon and mint, rolled tight in tortillas. A no-cook storecupboard wrap.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "2 ripe avocados",
+    "4 flour tortilla wraps",
+    "Juice of Â½ lemon",
+    "160g tinned tuna chunks, drained",
+    "200g tinned cannellini beans, drained and rinsed",
+    "1 tbsp mayonnaise",
+    "Handful of fresh mint",
+    "Baby plum tomatoes, to serve"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "fish",
+    "no-cook",
+    "quick",
+    "lunchbox",
+    "budget"
+   ],
+   "time_mins": 10,
+   "serves": 3,
+   "source_name": "Sainsbury's",
+   "source_url": "https://www.sainsburys.co.uk/gol-ui/recipes/easy-bean-avocado-and-tuna-wraps",
+   "image": "https://assets.sainsburys-groceries.co.uk/gol/easy-bean-avocado-and-tuna-wraps/original.jpg",
+   "added": "2026-12-22",
+   "protein_g": 23
+  },
+  {
+   "id": "s-microwave-scrambled-eggs",
+   "title": "Microwave scrambled eggs",
+   "description": "Soft scrambled eggs made in a mug in the microwave with a splash of milk and chives: three ingredients and a few minutes.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "2 large free-range eggs",
+    "2 tbsp semi-skimmed milk",
+    "1 tbsp chopped chives"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "vegetarian",
+    "eggs",
+    "gluten-free",
+    "quick",
+    "post-gym",
+    "budget"
+   ],
+   "time_mins": 5,
+   "serves": 1,
+   "source_name": "Sainsbury's",
+   "source_url": "https://www.sainsburys.co.uk/gol-ui/recipes/microwaved-scrambled-eggs",
+   "image": "https://assets.sainsburys-groceries.co.uk/gol/microwaved-scrambled-eggs/original.jpg",
+   "added": "2026-12-22",
+   "protein_g": 16
+  },
+  {
+   "id": "s-chocolate-brownie-mug-cake",
+   "title": "Chocolate brownie mug cake",
+   "description": "A gooey single-serve chocolate and banana sponge cooked in a mug in the microwave, with melting dark chocolate in the middle.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "4 tbsp plain flour",
+    "1 tsp caster sugar",
+    "1 tbsp cocoa powder",
+    "1Â½ tbsp milk",
+    "1 small knob of butter",
+    "1 medium free-range egg",
+    "Â½ small banana",
+    "2 small cubes dark chocolate",
+    "2 tsp maple syrup"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "sweet",
+    "vegetarian",
+    "eggs",
+    "quick",
+    "kids"
+   ],
+   "time_mins": 10,
+   "serves": 1,
+   "source_name": "Sainsbury's",
+   "source_url": "https://www.sainsburys.co.uk/gol-ui/recipes/chocolate-brownie-mug-cake",
+   "image": "https://assets.sainsburys-groceries.co.uk/gol/chocolate-brownie-mug-cake/original.jpg",
+   "added": "2026-12-22",
+   "protein_g": 13
+  },
+  {
+   "id": "s-salmon-and-cream-cheese-pitta-pockets",
+   "title": "Salmon and cream cheese pitta pockets",
+   "description": "Warm wholemeal pittas stuffed with tinned salmon mixed into soft cream cheese, with cool cucumber batons on the side.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "212g can salmon",
+    "4 tbsp soft cream cheese",
+    "2 wholemeal pittas",
+    "120g cucumber, cut into batons"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "fish",
+    "quick",
+    "no-cook",
+    "lunchbox",
+    "post-gym",
+    "kids"
+   ],
+   "time_mins": 5,
+   "serves": 2,
+   "source_name": "Sainsbury's",
+   "source_url": "https://www.sainsburys.co.uk/gol-ui/recipes/cucumber-pitta-pockets",
+   "image": "https://assets.sainsburys-groceries.co.uk/gol/cucumber-pitta-pockets/original.jpg",
+   "added": "2026-12-22",
+   "protein_g": 31
+  },
+  {
+   "id": "s-ham-and-tomato-multigrain-bagel",
+   "title": "Ham and tomato multigrain bagel",
+   "description": "A multigrain bagel filled with thin-sliced ham and fresh cherry tomatoes: four ingredients, five minutes, easy to pack.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "1 multigrain bagel",
+    "15g vegetable spread",
+    "40g cherry tomatoes, sliced",
+    "20g finely sliced ham"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "no-cook",
+    "quick",
+    "lunchbox",
+    "kids",
+    "budget"
+   ],
+   "time_mins": 5,
+   "serves": 1,
+   "source_name": "Sainsbury's",
+   "source_url": "https://www.sainsburys.co.uk/gol-ui/recipes/ham-and-tomato-multigrain-bagel",
+   "image": "https://assets.sainsburys-groceries.co.uk/gol/ham-and-tomato-multigrain-bagel/original.jpg",
+   "added": "2026-12-22",
+   "protein_g": 13
+  },
+  {
+   "id": "s-greek-chickpea-and-feta-pitta-pockets",
+   "title": "Greek chickpea and feta pitta pockets",
+   "description": "Pittas packed with chickpeas in tomato sauce, shredded lettuce, sliced feta and a minty cucumber yoghurt dressing.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "Â½ cucumber, diced",
+    "4 tbsp Greek-style natural yoghurt",
+    "2 tbsp chopped mint",
+    "Squeeze of lemon juice",
+    "2 pittas",
+    "75g iceberg lettuce, shredded",
+    "335g chickpeas in tomato sauce",
+    "50g vegetarian feta, thinly sliced"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "vegetarian",
+    "quick",
+    "post-gym",
+    "lunchbox"
+   ],
+   "time_mins": 10,
+   "serves": 2,
+   "source_name": "Sainsbury's",
+   "source_url": "https://www.sainsburys.co.uk/gol-ui/recipes/greek-mezze-pitta-pockets",
+   "image": "https://assets.sainsburys-groceries.co.uk/gol/greek-mezze-pitta-pockets/original.jpg",
+   "added": "2026-12-22",
+   "protein_g": 22
+  },
+  {
+   "id": "s-beef-and-houmous-sandwiches",
+   "title": "Beef and houmous sandwiches",
+   "description": "Wholemeal sandwiches layered with sliced cooked beef, caramelised onion houmous, a little Dijon and peppery rocket.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "8 slices wholemeal bread",
+    "2 tsp lighter butter spread",
+    "1 tsp Dijon mustard",
+    "60g rocket",
+    "8 slices cooked beef brisket",
+    "100g caramelised onion houmous"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "no-cook",
+    "quick",
+    "lunchbox",
+    "post-gym"
+   ],
+   "time_mins": 10,
+   "serves": 4,
+   "source_name": "Sainsbury's",
+   "source_url": "https://www.sainsburys.co.uk/gol-ui/recipes/beef-and-houmous-sandwiches",
+   "image": "https://assets.sainsburys-groceries.co.uk/gol/beef-and-houmous-sandwiches/original.jpg",
+   "added": "2026-12-22",
+   "protein_g": 27
+  },
+  {
+   "id": "s-pizza-muffins",
+   "title": "Pizza muffins",
+   "description": "Split English muffins topped with passata, sliced tomato and mature Cheddar, grilled until bubbling: a ten-minute pizza fix.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "4 English muffins",
+    "4 tbsp passata",
+    "4 fresh tomatoes, sliced",
+    "60g mature Cheddar, grated"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "vegetarian",
+    "quick",
+    "kids",
+    "budget"
+   ],
+   "time_mins": 10,
+   "serves": 4,
+   "source_name": "Sainsbury's",
+   "source_url": "https://www.sainsburys.co.uk/gol-ui/recipes/pizza-muffins",
+   "image": "https://assets.sainsburys-groceries.co.uk/gol/pizza-muffins/original.jpg",
+   "added": "2026-12-22",
+   "protein_g": 12
+  },
+  {
+   "id": "s-prawn-and-chilli-noodle-pot",
+   "title": "Prawn and chilli noodle pot",
+   "description": "A jar layered with rice noodles, king prawns, pak choi, chilli and a miso-soy base: pour on boiling water for an instant pho.",
+   "meals": [
+    "snack"
+   ],
+   "ingredients": [
+    "50g dried rice noodles",
+    "7 pak choi leaves, sliced into strips",
+    "1 red chilli, thinly sliced",
+    "1 spring onion, thinly sliced",
+    "2 tbsp reduced-salt soy sauce",
+    "1 tsp fish sauce",
+    "1 tbsp miso paste",
+    "6 ready-cooked king prawns",
+    "1 lime"
+   ],
+   "tags": [
+    "high-protein",
+    "nut-free",
+    "savoury",
+    "fish",
+    "quick",
+    "lunchbox",
+    "healthy",
+    "post-gym"
+   ],
+   "time_mins": 13,
+   "serves": 1,
+   "source_name": "Sainsbury's",
+   "source_url": "https://www.sainsburys.co.uk/gol-ui/recipes/prawn-and-chilli-pho-jar",
+   "image": "https://assets.sainsburys-groceries.co.uk/gol/prawn-and-chilli-pho-jar/original.jpg",
+   "added": "2026-12-22",
+   "protein_g": 15
   }
  ]
 }
