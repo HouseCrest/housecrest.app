@@ -3473,7 +3473,7 @@ function ribbonsSync(el) {   // puts the underline under the chosen tab (call af
   var on = r.querySelector('[aria-selected="true"]'), bar = r.querySelector('.rb-bar'); if (!on || !bar) return;
   bar.style.transform = 'translateX(' + Math.round(on.offsetLeft + (on.offsetWidth - 22) / 2) + 'px)';
 }
-var VERSION = 'House Crest v27.45 · Snack ideas';
+var VERSION = 'House Crest v27.46 · Plan notes for grown-ups';
 var SCH = null, SCH_HID = [];   // phase 23: the schools list and the hidden school dates (from getSettings), for Settings and the event sheet
 var PW = '';
 var PROFILE = '';
@@ -15292,7 +15292,7 @@ function mealsContext() {   // "5 of 7 dinners planned", then the meals that are
   return p.join(' \u00B7 ');
 }
 function mealsHead(view, noTabs) {
-  var tabs = [['next7', 'Coming up'], ['month', 'Month']].concat(sharedOn() ? [['ideas', 'Ideas']] : []), ctx = mealsContext(), pn = PLANINFO && hhSuper() ? '<button class="hb-link" data-act="plannotes">Plan notes</button>' : '';
+  var tabs = [['next7', 'Coming up'], ['month', 'Month']].concat(sharedOn() ? [['ideas', 'Ideas']] : []), ctx = mealsContext(), pn = PLANINFO && hhSuper() && !isKid() ? '<button class="hb-link" data-act="plannotes">Plan notes</button>' : '';
   return chapterHtml('Meals', '', '') + (ctx || pn ? '<div class="hb-context ml-ctx"><span>' + esc(ctx) + '</span>' + pn + '</div>' : '') + (noTabs ? '' : ribbonsHtml(tabs, view === 'list' ? 'next7' : view, 'dtab'));
 }
 function mlBanner(text, label, act) { return '<div class="ml-ban" role="status"><span>' + esc(text) + '</span><button type="button" data-act="' + act + '">' + esc(label) + '</button></div>'; }
@@ -16895,7 +16895,7 @@ bindActs($('scr-food'), {
   repickoff: function (el) { var d = dMap()[el.getAttribute('data-d')]; if (d) setRepick(d, false); },
   dclear: function (el) { var d = dMap()[el.getAttribute('data-d')]; if (d) clearDinner(d); },
   vlink: function () { /* default link navigation */ },
-  plannotes: function () { openPlanNotes(); },
+  plannotes: function () { if (!isKid()) openPlanNotes(); },   // v27.46: the planner's notes are for grown-ups
   rate: function (el) {
     var d = dMap()[el.getAttribute('data-d')]; if (!d) return;
     rateDinnerUI(d, el.getAttribute('data-r'), renderDinners);
