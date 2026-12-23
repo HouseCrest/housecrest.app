@@ -1000,6 +1000,7 @@ html[data-theme=dark] .tn-t{background:linear-gradient(135deg,#6B4018,#33200C)}
 .tn-x{flex:1;min-width:0;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;gap:4px}
 .tn-x .tn-h{font-family:var(--serif);font-weight:600;font-size:var(--fs-h3);line-height:24px;color:var(--ink);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
 .tonight.kid .tn-h{line-height:26px}
+.tonight.snk .snk-more{align-self:flex-start;margin-top:2px}   /* v27.47: the Home snack card */
 .tn-x .hb-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tn-x .hb-meta.wrap{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .tn-x .hb-cap{align-self:flex-start}
@@ -3473,7 +3474,7 @@ function ribbonsSync(el) {   // puts the underline under the chosen tab (call af
   var on = r.querySelector('[aria-selected="true"]'), bar = r.querySelector('.rb-bar'); if (!on || !bar) return;
   bar.style.transform = 'translateX(' + Math.round(on.offsetLeft + (on.offsetWidth - 22) / 2) + 'px)';
 }
-var VERSION = 'House Crest v27.46 · Plan notes for grown-ups';
+var VERSION = 'House Crest v27.47 · Ready for kids';
 var SCH = null, SCH_HID = [];   // phase 23: the schools list and the hidden school dates (from getSettings), for Settings and the event sheet
 var PW = '';
 var PROFILE = '';
@@ -3790,7 +3791,8 @@ function kitFetch() {
   }, function (e) { if (isNetErr(e)) KIT_ASKED = false; });   // offline: ask again next time; a refusal means no kit for this household
 }
 /* ---------- phase 35: household helpers (the rules match can_ in Code.gs) ---------- */
-var HH_KID_VIEW = ['calendar', 'food', 'fitness', 'notes', 'cars', 'trains', 'trips', 'pets', 'space'];
+var HH_KID_VIEW = ['calendar', 'food', 'fitness', 'notes', 'trains', 'trips', 'pets', 'space'];   // v27.47: Cars is grown-up admin (tax, MOT, insurance): a kid sees it only if Admin's grid gives it
+var HH_KID_OPT = ['cars'];   // v27.47: off for a kid unless a grown-up switches it on in Admin (stored as 'view')
 // phase 35d: what a new family gets. Money and Energy are the superhost's only (Code.gs HH_SUPERHOST_ONLY_ says the same).
 var PUBLIC_DEFAULTS = {
   features: { calendar: true, food: true, shopping: true, fitness: true, notes: true, house: true, selfemp: true, pink: true, money: false, energy: true, cars: true, trains: true, trips: true, pets: true, space: true, quests: false },
@@ -6103,10 +6105,10 @@ function miniTrain(p) {
 var HOME_TAB = { quests: 'quests', next: 'calendar', today: 'calendar', trip: 'trips', reminders: 'house', pink: 'pink', trains: 'trains', money: 'money', dinner: 'food', sky: 'space', training: 'fitness', energy: 'energy' };   // v27.10: which tab each Home card comes from (Arrange Home says so under its name)
 function homeFrom(id) { if (id === 'stats') return 'From several tabs'; var t = HOME_TAB[id]; return t && secDef(t) && homeName(id).indexOf(secLabel(t)) !== 0 ? 'From ' + secLabel(t) : ''; }   // v27.11: not when the name already starts with the tab's name (Reminders today, Calendar today, Pink)   // not when the card has the tab's own name (Pink, Trains, Money)
 function homeName(id) { return id === 'dinner' && typeof mealsMulti === 'function' && mealsMulti() ? 'Today’s meals' : HOME_NAMES[id]; }   // v27.10: Arrange Home uses each card's own heading (the dinner card reads "Today's meals" when more meals are on)
-var HOME_IDS = ['next', 'trip', 'quests', 'reminders', 'weather', 'trains', 'dinner', 'today', 'sky', 'training', 'energy', 'pink', 'stats'];
-var HOME_FEAT = { reminders: 'house', dinner: 'food', today: 'calendar', training: 'fitness', energy: 'energy', pink: 'pink', trip: 'trips', sky: 'space' };   // phase 35: the feature each Home card belongs to
+var HOME_IDS = ['next', 'trip', 'quests', 'reminders', 'weather', 'trains', 'dinner', 'snack', 'today', 'sky', 'training', 'energy', 'pink', 'stats'];
+var HOME_FEAT = { reminders: 'house', dinner: 'food', snack: 'food', today: 'calendar', training: 'fitness', energy: 'energy', pink: 'pink', trip: 'trips', sky: 'space' };   // phase 35: the feature each Home card belongs to
 function homeCardOk(id) { if (id === 'quests') return typeof questsOk === 'function' && questsOk(); if (id === 'trains') return !!(H && H.trains) && canLevel('trains') !== 'none'; return KX.homeOk[id] ? KX.homeOk[id]() : (!HOME_FEAT[id] || can(HOME_FEAT[id])); }   // a kit card can have its own test (35e: the Links card is the Superhost's)
-var HOME_NAMES = { next: 'Next up', reminders: 'Reminders today', weather: 'Weather badge', today: 'Calendar today', trains: 'Trains', dinner: 'Tonight', training: 'Training today', stats: 'Quick stats', trip: 'Trip countdown', quests: 'Side Quests', sky: 'Sky today', pink: 'Pink', energy: 'Energy' };
+var HOME_NAMES = { next: 'Next up', reminders: 'Reminders today', weather: 'Weather badge', today: 'Calendar today', trains: 'Trains', dinner: 'Tonight', snack: 'Snack idea', training: 'Training today', stats: 'Quick stats', trip: 'Trip countdown', quests: 'Side Quests', sky: 'Sky today', pink: 'Pink', energy: 'Energy' };
 /* ---------- phase 21: quick stats you choose ---------- */
 var STAT_DEFAULT = ['shopping', 'ticks', 'unpaid'], STAT_PUBLIC_DEFAULT = ['shopping', 'ticks'], STAT_KID_DEFAULT = ['ticks', 'events', 'dinners'], STAT_MAX = 6;
 function daysTo(ds) {
@@ -6260,6 +6262,7 @@ function homeLayout(d) {
     if (seen[id] || id === 'reminders' || id === 'next' || id === 'trip' || id === 'quests') return;   // those two go on top once the others are placed (below)
     if (id === 'sky') { var ti = -1; out.forEach(function (x, k) { if (x.id === 'today') ti = k; }); if (ti >= 0) { out.splice(ti + 1, 0, { id: 'sky', on: true, opt: 'me' }); return; } }   // 35w-7: Sky today right after Today & tomorrow (as normLayout_)
     var e = { id: id, on: true, opt: 'me' };
+    if (id === 'snack') { e.on = isKid(); var si2 = -1; out.forEach(function (x, k) { if (x.id === 'dinner') si2 = k; }); if (si2 >= 0) { out.splice(si2 + 1, 0, e); return; } }   // v27.47: the snack idea goes under the dinner card, on for kids, off for grown-ups (as normLayout_)
     if (id === 'weather') out.unshift(e);   // a layout saved before phase 10c: weather on top
     else if (id === 'trains') { var tw = -1; out.forEach(function (x, k) { if (x.id === 'weather') tw = k; }); out.splice(tw + 1, 0, e); }   // 35s step 4: the Trains card goes right after Weather
     else if (KX.homeAfter[id]) { var wi = -1; out.forEach(function (x, k) { if (x.id === KX.homeAfter[id]) wi = k; }); out.splice(wi + 1, 0, e); }   // a kit card that a saved layout lacks goes where the kit says (Money: right after Weather)
@@ -6334,6 +6337,17 @@ var HC = {
     }
     return '<article class="card tonight' + (kid ? ' kid' : '') + '" id="home-tonight"><div class="tn-row"><div class="tn-t none">' + glyphSvg('bowl', 36) + '</div><div class="tn-x"><div class="hb-eyebrow">' + esc(eb) + '</div>' +
       '<p class="hb-voice">Nothing planned tonight</p>' + (kid ? '' : '<button class="hb-link" data-act="plandinner">Plan dinners ›</button>') + oth + '</div></div>' + dinnerNudge(d) + '</article>';
+  },
+  snack: function (d) {   // v27.47: one high-protein snack idea a day from the shared list, with its picture (on by default on a kid's Home)
+    if (!sharedOn()) return '';
+    if (!SL) { if (!snackHomeAsked) { snackHomeAsked = true; slLoad().then(function (l) { if (l && cur === 'home' && H) renderHome(); }); } return ''; }
+    var x = snackOfDay(d.today); if (!x) return '';
+    var g = snackProtein(x), img = /^https:\/\//i.test(String(x.image || '')) ? x.image : '', hue = strHue(x.title), meta = [];
+    if (g) meta.push(g + 'g protein'); if (ideaMins(x)) meta.push(ideaTime(ideaMins(x)));
+    return '<article class="card tonight snk' + (isKid() ? ' kid' : '') + '" id="home-snack" data-act="hsnack" data-i="' + SL.indexOf(x) + '"><div class="tn-row"><div class="tn-t" style="background:linear-gradient(135deg,hsl(' + hue + ',45%,32%),hsl(' + ((hue + 50) % 360) + ',50%,18%));color:#fff;font:700 34px var(--serif)">' +
+      esc(String(x.title).trim().charAt(0).toUpperCase()) + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-thm>' : '') + '</div>' +
+      '<div class="tn-x"><div class="hb-eyebrow">Snack idea</div><div class="tn-h">' + esc(x.title) + '</div>' + (meta.length ? '<div class="hb-meta">' + esc(meta.join(' \u00b7 ')) + '</div>' : '') +
+      '<button class="hb-link snk-more" data-act="hsnacks">More snacks \u203a</button></div></div></article>';
   },
   training: function (d, opt) {
     var who;
@@ -7148,7 +7162,16 @@ function openCal7() {   // from Home: the Calendar on its Week ahead tab, from t
   go('calendar');
 }
 
+var snackHomeAsked = false;   // v27.47: the Home snack card asks for the shared list once
+function snackOfDay(day) {   // the same snack all day for one person, a different one tomorrow (and for each person)
+  var l = (SL || []).filter(function (x) { return ideaFor(x, 'snack'); }); if (!l.length) return null;
+  var k = String(day || todayStr()) + '|' + (PROFILE || ''), h = 0;
+  for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0;
+  return l[h % l.length];
+}
 var HOME_ACTS = {   // the one click map for the Home screen (the reminder actions are added further down, the extras kit's when it arrives)
+  hsnack: function (el) { var x = SL ? SL[+el.getAttribute('data-i')] : null; if (x) openIdea(x, 'snack', {}); },   // v27.47
+  hsnacks: function () { go('food'); dEndMode(); dView = 'ideas'; iv.snack = true; iv.n = 30; dBusy = ''; window.scrollTo(0, 0); renderDinners(); },   // v27.47: Meals > Ideas > Snacks
   retry: function () { H = null; loadHome(true); },
   go: function (el) { if (el.getAttribute('data-sid') === 'toclaim') seToClaimFocus(); go(el.getAttribute('data-t')); },
   train: function (el) { openFitnessFor(el.getAttribute('data-p')); },
@@ -16978,9 +17001,20 @@ function noteFix(n) {
   n.deleted_at = n.deleted_at ? String(n.deleted_at) : '';
   return n;
 }
+// v27.47: Grown-ups only: a note every grown-up sees and no kid's phone is ever sent. Offered when this house has kids and its backend knows it (version 3).
+function noteAdultsOk() { return !isKid() && KIDS.length > 0 && BK.v >= 3; }
+function noteVisSeg(cur, mine, owner) {   // the three-way "Who can see it?" choice
+  var o = [['shared', 'Everyone']];
+  if (noteAdultsOk() || cur === 'adults') o.push(['adults', 'Grown-ups only']);
+  o.push(['personal', tic('lock', 14) + ' Only ' + esc(PROFILE || 'me')]);
+  return '<div class="fld"><label class="f">Who can see it?</label><div class="seg nvis">' + o.map(function (x) {
+    var off = x[0] === 'personal' && cur !== 'personal' && mine === false;
+    return '<button data-act="vis" data-v="' + x[0] + '"' + (x[0] === cur ? ' class="on"' : '') + (off ? ' disabled' : '') + '>' + (x[0] === 'personal' ? x[1] : esc(x[1])) + '</button>';
+  }).join('') + '</div>' + (mine === false && cur !== 'personal' ? '<div class="help">Only ' + esc(owner || 'the creator') + ' can make it ' + esc(owner || 'their') + ' only.</div>' : '') + '</div>';
+}
 function notesApply(r, keepEditing) {
   var list = ((r && r.notes) || []).map(noteFix);
-  if (isKid()) list = list.filter(function (n) { return String(n.visibility || 'shared') !== 'personal' && String(n.visibility || 'shared') !== 'private'; });
+  if (isKid()) list = list.filter(function (n) { var v = String(n.visibility || 'shared'); return v !== 'personal' && v !== 'private' && v !== 'adults'; });   // v27.47: and grown-ups only
   if (keepEditing !== false && nOpen && (nMode === 'edit' || nDirty) && N) {
     var mine = nById(nOpen);
     if (mine) for (var i = 0; i < list.length; i++) if (list[i].id === nOpen) list[i] = mine;
@@ -17011,7 +17045,7 @@ function notesApply(r, keepEditing) {
 function binApply(r) {
   if (!N) return;
   var del = ((r && r.notes) || []).map(noteFix);
-  if (isKid()) del = del.filter(function (n) { return String(n.visibility || 'shared') !== 'personal' && String(n.visibility || 'shared') !== 'private'; });
+  if (isKid()) del = del.filter(function (n) { var v = String(n.visibility || 'shared'); return v !== 'personal' && v !== 'private' && v !== 'adults'; });
   var busyIds = {}, gone = {}, ids = {}, emptied = false;
   getQueue().forEach(function (e) {
     if (!e || !e.args || OP_GROUP[e.fn] !== 'notes' || e.fn === 'createNote') return;
@@ -18061,8 +18095,7 @@ function openNoteMenu(n) {
     '<div class="fld"><label class="f">Icon</label><div class="chips nemos" style="flex-wrap:wrap;overflow:visible">' + noteEmoBtns(n.emoji) + '</div></div>' +
     '<button class="btn block" data-act="pin">' + tic('pin', 14) + ' ' + (n.pinned ? 'Unpin note' : 'Pin note') + '</button>' +
     '<button class="btn block" data-act="copyall">Copy all</button>' +
-    '<button class="btn block" data-act="vis"' + (n.visibility === 'shared' && !mine ? ' disabled' : '') + '>' + (n.visibility === 'personal' ? 'Make shared (everyone can see it)' : tic('lock', 14) + ' Make personal (only ' + esc(PROFILE || 'you') + ')') + '</button>' +
-    (n.visibility === 'shared' && !mine ? '<div class="help">Only ' + esc(n.owner || 'the creator') + ' can make this note personal.</div>' : '') +
+    noteVisSeg(n.visibility || 'shared', mine, n.owner) +   // v27.47: Everyone / Grown-ups only / Only me
     (c.total ? '<div class="row"><button class="btn grow" data-act="unall">Untick all</button><button class="btn grow danger" data-act="delt">Delete ticked</button></div>' : '') +
     '<div>' + swHtml('hidedone', 'Hide ticked boxes', noteHideDone(n)) + '</div>' +
     '<button class="btn block" data-act="arch">' + (n.archived ? 'Unarchive' : 'Archive') + ' note</button>' +
@@ -18073,7 +18106,7 @@ function openNoteMenu(n) {
     emo: function (el) { var e = el.getAttribute('data-e'); s.close(); notePatch(n, { emoji: e }); },
     pin: function () { s.close(); notePatch(n, { pinned: !n.pinned }, n.pinned ? 'Unpinned' : 'Pinned'); },
     copyall: function () { s.close(); copyText(noteAsText(n)).then(function () { toast('Copied', 'ok'); }, function () { toast('Could not copy', 'err'); }); },
-    vis: function () { s.close(); notePatch(n, { visibility: n.visibility === 'personal' ? 'shared' : 'personal' }, 'Updated'); },
+    vis: function (el) { var v = el.getAttribute('data-v'); if (el.disabled || v === (n.visibility || 'shared')) return; s.close(); notePatch(n, { visibility: v }, v === 'adults' ? 'Only grown-ups can see it now' : 'Updated'); },
     unall: function () { s.close(); noteUntickAll(n); },
     delt: function () { s.close(); noteDeleteTicked(n); },
     swchg: function (el) { ls('tylerNHide:' + n.id, el.checked ? '1' : null); if (nOpen === n.id && nMode === 'view') renderNote(); else if (nOpen === n.id) edRender(); },
@@ -18144,7 +18177,7 @@ function openNewNote() {
   var emo = EMOJI[0], vis = 'shared';
   var h = '<div class="fld"><label class="f">Title</label><input name="title" type="text" placeholder="e.g. Christmas" autocomplete="off" data-enter="create"></div>' +
     '<div class="fld"><label class="f">Icon</label><div class="chips nemos" style="flex-wrap:wrap;overflow:visible">' + noteEmoBtns(EMOJI[0]) + '</div></div>' +
-    '<div class="fld"><label class="f">Who can see it?</label><div class="seg"><button class="on" data-act="vis" data-v="shared">Shared</button><button data-act="vis" data-v="personal">' + tic('lock', 14) + ' Personal (' + esc(PROFILE || 'me') + ')</button></div></div>' +
+    noteVisSeg('shared', true) +   // v27.47: Everyone / Grown-ups only / Only me
     '<div class="sheet-f"><button class="btn gold" data-act="create">Create note</button></div>';
   var s = openSheet('New note', h);
   bindActs(s.body, {
@@ -18250,14 +18283,14 @@ function noteRowHtml(n, opt) {   // 35v: opt.list / opt.bin = a 56px list row (A
   }
   var priv = n.visibility === 'personal', who = noteLockedBy(n), c = noteCounts(n.body), when = n.pinned ? 'Pinned' : noteWhen(n, nToday()), foot, body;
   if (opt.rows) {   // 26.92: the list view: one compact row per note, inside one card
-    var meta = who ? who + ' is editing' : (priv ? (n.owner || PROFILE || 'Owner') + ' only' : (c.total ? (c.total - c.open) + ' of ' + c.total + ' ticked' : pv));
+    var meta = who ? who + ' is editing' : (priv ? (n.owner || PROFILE || 'Owner') + ' only' : n.visibility === 'adults' ? 'Grown-ups only' : (c.total ? (c.total - c.open) + ' of ' + c.total + ' ticked' : pv));
     return noteSwipeWrap(n, '<div class="nrow nlv tapr" data-act="nopen" data-id="' + esc(n.id) + '"' + (priv ? ' aria-label="' + esc((n.title || 'Untitled') + ', private. Tap to open') + '"' : '') + '><i class="nbar" style="background:' + noteInk(n) + '"></i><div class="nlb"><div class="t"><span class="tt">' + hiText(n.title || 'Untitled', words) + '</span></div>' +
       '<div class="s"><span>' + esc(when) + '</span>' + (meta ? ' · ' + (who || priv || c.total ? esc(meta) : hiText(meta, words)) : '') + '</div></div>' +
       (priv ? '<span class="ngl">' + glyphSvg('lock', 16) + '</span>' : '<span class="ngl">' + noteGlyph(n.emoji, 20) + '</span>') + '</div>');
   }
   if (who) foot = esc(who) + ' is editing';
   else if (priv) foot = esc(when) + ' \u00b7 ' + esc(n.owner || PROFILE || 'Owner') + ' only';
-  else foot = esc(when) + (c.total ? ' \u00b7 ' + (c.total - c.open) + ' of ' + c.total + ' ticked' : '');
+  else foot = esc(when) + (n.visibility === 'adults' ? ' \u00b7 Grown-ups only' : c.total ? ' \u00b7 ' + (c.total - c.open) + ' of ' + c.total + ' ticked' : '');   // v27.47
   if (priv) body = '<div class="npb" aria-hidden="true"><i style="width:100%"></i><i style="width:84%"></i><i style="width:62%"></i></div><div class="npt">Tap to open</div>';
   else body = '<div class="s npv">' + notePreviewLines(n, words).map(function (l) { return '<span>' + hiText(l, words) + '</span>'; }).join('') + '</div>';
   var row = '<div class="nrow ncard tapr' + (priv ? ' priv' : '') + '" data-act="nopen" data-id="' + esc(n.id) + '"' + (priv ? ' aria-label="' + esc((n.title || 'Untitled') + ', private. Tap to open') + '"' : '') + '><i class="ntab" style="background:' + noteInk(n) + '"></i>' +
@@ -20085,10 +20118,10 @@ async function openAdmin() {
       return '<label class="sw" style="margin:8px 0"><input type="checkbox" data-chg="feat" data-f="' + k + '"' + (on ? ' checked' : '') + '><span class="tg"></span><span>' + esc(k === 'food' ? secLabel('food') : f[1]) + '</span></label>' + (on ? admUnder(k) : '');
     }).join('') + '</div>';
     var grid = admFeats().filter(function (f) { return f[0] !== 'pink' && (f[0] === 'trains' ? A.trainsAvail && A.trains !== false : A.features[f[0]] !== false); });
-    var kidTabs = grid.filter(function (f) { return HH_KID_VIEW.indexOf(f[0]) >= 0; }).map(function (f) { return f[0] === 'food' ? secLabel('food') : f[1]; });
+    var kidTabs = grid.filter(function (f) { return HH_KID_VIEW.indexOf(f[0]) >= 0 || HH_KID_OPT.indexOf(f[0]) >= 0; }).map(function (f) { return f[0] === 'food' ? secLabel('food') : f[1]; });
     h += '<div class="sech">Who can open what</div><div class="card"><p class="sm muted sp-b">Tap to switch a tab off or on for one person.' + (kidTabs.length ? ' Kids can only have ' + esc(kidTabs.length > 1 ? kidTabs.slice(0, -1).join(', ') + ' and ' + kidTabs[kidTabs.length - 1] : kidTabs[0]) + '.' : '') + '</p>' +
       A.members.filter(function (m) { return m.profile !== false; }).map(function (m) {
-        var fs = grid.filter(function (f) { return m.kind === 'adult' || HH_KID_VIEW.indexOf(f[0]) >= 0; });
+        var fs = grid.filter(function (f) { return m.kind === 'adult' || HH_KID_VIEW.indexOf(f[0]) >= 0 || HH_KID_OPT.indexOf(f[0]) >= 0; });
         return '<div class="adm-g"><div class="xs muted" style="margin:8px 0 4px">' + esc(m.name) + '</div><div class="chips">' + fs.map(function (f) {
           return '<button class="chipb' + (canOpen(m.name, f[0]) ? ' on' : '') + '" data-act="acc" data-n="' + esc(m.name) + '" data-f="' + f[0] + '">' + esc(f[0] === 'food' ? secLabel('food') : f[1]) + '</button>';
         }).join('') + '</div></div>';
@@ -20205,7 +20238,8 @@ async function openAdmin() {
     acc: function (el) {
       var n = el.getAttribute('data-n'), f = el.getAttribute('data-f'), m = mem(n); if (!m) return;
       A.access[f] = A.access[f] || {};
-      if (canOpen(n, f)) A.access[f][n] = 'none'; else delete A.access[f][n];
+      var dflt = m.kind === 'adult' || HH_KID_VIEW.indexOf(f) >= 0;   // v27.47: a kid's Cars is off by default, so switching it on stores 'view'
+      if (canOpen(n, f)) { if (dflt) A.access[f][n] = 'none'; else delete A.access[f][n]; } else { if (dflt) delete A.access[f][n]; else A.access[f][n] = 'view'; }
       if (!Object.keys(A.access[f]).length) delete A.access[f];
       draw();
     },
