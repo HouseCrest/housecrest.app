@@ -794,6 +794,29 @@ html[data-theme=dark] .nswipe .nsw-del{color:#111317}
 .fhero .fh-row{display:flex;align-items:center;gap:14px;margin:10px 0 16px}
 .fhero .fh-t{min-width:0}
 .fh-n{overflow-wrap:anywhere}
+/* v27.48: the set screen and My lifts */
+.gex{padding:14px 14px 10px}
+.gx-n{font-weight:700;font-size:var(--fs-row);color:var(--ink);overflow-wrap:anywhere}
+.gx-l{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px}
+.gset{display:flex;align-items:center;gap:6px;margin-top:8px}
+.gset .gs-n{width:16px;flex:none;text-align:center;font-size:var(--fs-sm);color:var(--muted)}
+.gset input{width:64px;flex:none;min-height:44px;text-align:center;padding:6px 4px;margin:0}
+.gset .gs-u{width:30px;flex:none;font-size:var(--fs-sm);color:var(--muted)}
+.gset .gs-x{width:100px;flex:none}
+.gset .hb-tick{margin-left:auto;margin-right:-4px}
+.gset.on input{background:var(--sunk)}
+.gadd{display:flex;gap:8px;margin:4px 0 12px}
+.gadd input{flex:1;min-width:0;margin:0}
+.grest{position:sticky;bottom:0;padding:8px 0;background:var(--card)}
+.gdone{display:flex;flex-direction:column;align-items:center;gap:10px;margin:8px 0 14px}
+.gnew{display:flex;align-items:center;gap:10px;margin-bottom:8px;overflow-wrap:anywhere}
+.grefuel{margin:6px 0 10px;white-space:normal;height:auto}
+.gdays{align-items:center}
+.glift{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 0;border-bottom:1px dashed var(--perf)}
+.glift:last-child{border-bottom:0}
+.glift .grow{min-width:0}
+.gl-n{font-weight:600;overflow-wrap:anywhere}
+.gspark{flex:none}
 .fseals{padding:12px 16px 14px}
 .sl-row{display:grid;grid-template-columns:repeat(7,1fr);gap:0}
 .sl-c{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
@@ -3474,7 +3497,7 @@ function ribbonsSync(el) {   // puts the underline under the chosen tab (call af
   var on = r.querySelector('[aria-selected="true"]'), bar = r.querySelector('.rb-bar'); if (!on || !bar) return;
   bar.style.transform = 'translateX(' + Math.round(on.offsetLeft + (on.offsetWidth - 22) / 2) + 'px)';
 }
-var VERSION = 'House Crest v27.47 · Ready for kids';
+var VERSION = 'House Crest v27.48 · Gym page';
 var SCH = null, SCH_HID = [];   // phase 23: the schools list and the hidden school dates (from getSettings), for Settings and the event sheet
 var PW = '';
 var PROFILE = '';
@@ -3500,7 +3523,7 @@ var SECTIONS = [['home', 'Home', 'home'], ['calendar', 'Calendar', 'calendar'], 
    What only the first house has (its own extra tabs, their Home cards and stats, extra rows and switches, its own settings) is NOT in this file.
    It is in a separate kit file, which the server sends only to a signed-in phone of the first house (getExtras). The kit calls registerExtras({...}) and plugs into the lists
    in KX. Every list is empty until a kit arrives, so without one this screen is exactly what any other family sees. */
-var KX = { tab: {}, kidOut: {}, hydrate: [], boot: [], prefetch: [], reset: [], live: {}, label: {}, homeOk: {}, homeAfter: {}, layout: [], homeTop: [], brief: [], stats: { a: [], b: [] }, remTop: [], sheet: null, settings: [], sec: {}, saved: [], superPanel: null, energy: null };
+var KX = { tab: {}, kidOut: {}, hydrate: [], boot: [], prefetch: [], reset: [], live: {}, label: {}, homeOk: {}, homeAfter: {}, layout: [], homeTop: [], brief: [], stats: { a: [], b: [] }, remTop: [], sheet: null, settings: [], sec: {}, saved: [], superPanel: null, energy: null, racePlans: [] };
 KX.kidOut.energy = true;   // 35w-4: Energy is a shared section, adults only
 function kitScreen(id) {   // a kit tab's screen: made by the kit before its own code binds to it
   var s = document.getElementById('scr-' + id);
@@ -3749,6 +3772,7 @@ function registerExtras(x) {
   if (x.energy) KX.energy = x.energy;   // 35w-4: the Energy screen's extras (hero, old, extra, tail, budget, got, seen, drawn, start, stop)
   (x.settings || []).forEach(function (s) { KX.settings.push(s); KX.sec[s.id] = s; if (s.setFor) SET_SEC_FOR[s.setFor] = s.id; });   // {id, label, desc, after, setFor, attr, visible, html(cfg, sx), init(s, cfg, sx)}
   if (x.superPanel) KX.superPanel = x.superPanel;
+  if (Array.isArray(x.racePlans)) KX.racePlans = KX.racePlans.concat(x.racePlans);   // v27.48: ready-made race plans only this house has
   if (x.schoolPages) Object.assign(SCH_PAGE, x.schoolPages);   // the first house's own school calendar pages
   if (x.pinkAdvice) Object.assign(PK_ADVICE, x.pinkAdvice);   // the Pink advice wording, plans and plan screens (see PK_ADVICE in the Pink engine)
   TAB_DEF = null;   // the bar's own order is read again with the kit's buttons in it
@@ -4209,7 +4233,7 @@ async function getCred() {
 var API_URL = CREST_API;   // 36f release 1: the loader names the house's backend; the first house's address only as the fallback
 var IN_GAS = !!(window.google && google.script && google.script.run);
 var READ_FNS = { getSpace: 1, getEnergy: 1, getMeals: 1, getDinnerLibrary: 1, getHome: 1, getWeekEvents: 1, getEvents: 1, getWorkoutLibrary: 1, getFitness: 1, getDinners: 1, getShopping: 1, getNotes: 1, getDeletedNotes: 1, getSelfEmployed: 1, getLists: 1, getPractice: 1, getSettings: 1, getPreferences: 1, getReminders: 1, getWeather: 1, getWeekAhead: 1, getWeekFrom: 1, getPink: 1, getCars: 1, getTrains: 1, getTrips: 1, getTrip: 1, getTripInfo: 1, getPets: 1, getPetSitter: 1 };
-var QUEUE_FNS = { seenCalChange: 1, saveReminder: 1, deleteReminder: 1, deleteNoteLine: 1, batchShopping: 1, clearShopping: 1, setEssential: 1, setHistoryHidden: 1, setShoppingChecked: 1, addShoppingItem: 1, deleteShoppingItem: 1, clearCheckedShopping: 1, updateShoppingItem: 1, toggleTodo: 1, addTodo: 1, logSession: 1, doneReminder: 1, undoReminder: 1, hideSchoolEvent: 1, tickPackItem: 1, tickTripCheck: 1 };   // v27.17: packing ticks wait quietly with no signal (a trip is where the signal drops)
+var QUEUE_FNS = { logLifts: 1, seenCalChange: 1, saveReminder: 1, deleteReminder: 1, deleteNoteLine: 1, batchShopping: 1, clearShopping: 1, setEssential: 1, setHistoryHidden: 1, setShoppingChecked: 1, addShoppingItem: 1, deleteShoppingItem: 1, clearCheckedShopping: 1, updateShoppingItem: 1, toggleTodo: 1, addTodo: 1, logSession: 1, doneReminder: 1, undoReminder: 1, hideSchoolEvent: 1, tickPackItem: 1, tickTripCheck: 1 };   // v27.17: packing ticks wait quietly with no signal (a trip is where the signal drops)
 var ID_FNS = { setShoppingChecked: 1, deleteShoppingItem: 1, updateShoppingItem: 1 };   // args[0] is a shopping item id
 /* v27.17: a read that was already on its way when a change was saved can come back AFTER the change's own answer, carrying the figures from
    before it (Money's total went new, old, new after a card payment was marked). Every change is counted here, whether call() or the outbox
@@ -4435,6 +4459,7 @@ function opLabel(fn, a) {
   var o, v;
   if (KX.label[fn]) return KX.label[fn](a);   // the extras kit's own change names
   switch (fn) {
+    case 'logLifts': return 'Log your workout sets';
     case 'batchShopping':
       if ((a[0] || []).length === 1) { o = a[0][0]; v = { check: 'Tick', uncheck: 'Untick', 'delete': 'Delete', update: 'Edit', add: 'Add' }[o.op] || 'Change'; return v + ' ' + q(o.op === 'add' ? o.item : shn(o.id)) + ' in Shopping'; }
       return (a[0] || []).length + ' changes to Shopping';
@@ -6350,11 +6375,11 @@ var HC = {
       '<button class="hb-link snk-more" data-act="hsnacks">More snacks \u203a</button></div></div></article>';
   },
   training: function (d, opt) {
-    var who;
-    if (isKid()) { if (!(d.fitness && d.fitness[PROFILE])) return ''; who = [PROFILE]; }
+    var who, nx = homeNext();   // v27.48: Start on the card
+    if (isKid()) { if (!(d.fitness && d.fitness[PROFILE]) && !nx) return ''; who = d.fitness && d.fitness[PROFILE] ? [PROFILE] : []; }
     else who = opt === 'both' ? PROFILES.slice(0, 2).filter(function (p) { return p === PROFILE || !d.fitness || d.fitness[p] !== undefined; }) : [PROFILE && PROFILES.indexOf(PROFILE) >= 0 ? PROFILE : PROFILES[0]];   // 26.92: only people who let this phone see their training
-    if (!who.length) return '';
-    return '<div class="card"><h3 class="hb-h3">Training today</h3>' + who.map(miniTrain).join('') + '</div>';
+    if (!who.length && !nx) return '';
+    return '<div class="card"><h3 class="hb-h3">Training today</h3>' + who.map(miniTrain).join('') + (nx ? '<button class="btn gold block gym-hs" style="margin-top:8px" data-act="hstart" data-w="' + esc(nx.id) + '">' + esc('Start: ' + nx.title) + '</button>' : '') + '</div>';
   },
   stats: function (d) {   // 35v step 3: the Quick stats card, adults only (renderHome skips it for a kid), the last card by default
     var cat = statCatalog(d), by = {}, h = '';
@@ -7176,6 +7201,7 @@ var HOME_ACTS = {   // the one click map for the Home screen (the reminder actio
   go: function (el) { if (el.getAttribute('data-sid') === 'toclaim') seToClaimFocus(); go(el.getAttribute('data-t')); },
   train: function (el) { openFitnessFor(el.getAttribute('data-p')); },
   hdone: function (el) { homeDone(el.getAttribute('data-p')); },
+  hstart: function (el) { startWorkout(PROFILE, el.getAttribute('data-w')); },   // v27.48
   addev: function () { openAddEvent(); },
   week: function () { go('calendar'); },
   evopen: function (el) { openEventDetails(el.getAttribute('data-id')); },
@@ -12149,6 +12175,7 @@ function phIdx(ph) {
 function normalizeFitness(r) {
   r.plan = r.plan || {}; r.config = r.config || {};
   r.logs = r.logs || []; r.goals = r.goals || []; r.body = r.body || []; r.workouts = r.workouts || []; r.exercises = r.exercises || []; r.programme = r.programme || [];
+  r.lifts = r.lifts || []; r.lift_best = r.lift_best || {}; r.lifts.forEach(function (x) { x.date = String(x.date).slice(0, 10); });   // v27.48
   Object.keys(r.plan).forEach(function (p) { (r.plan[p] || []).forEach(function (x) { x.date = String(x.date).slice(0, 10); x.week = +x.week; x.day = +x.day; }); });
   r.logs.forEach(function (l) { l.date = String(l.date).slice(0, 10); });
   r.body.forEach(function (b) { b.date = String(b.date).slice(0, 10); });
@@ -12161,11 +12188,12 @@ function streakInfo(person) {
   var today = fToday(), logs = {}, plan = {};
   (F.logs || []).forEach(function (l) { if (l.person === person) logs[l.date] = l; });
   planRows(person).forEach(function (r) { plan[r.date] = r; });
+  var flex = flexOn(person);   // v27.48: days a person picks themselves are never "missed"
   function step(date) {
     var l = logs[date];
     if (l) { if (isDone(l)) return 1; if (l.did_type === 'skip') return -1; return 0; }
     var r = plan[date];
-    if (r && date < today && r.type !== 'rest') return -1;
+    if (r && date < today && r.type !== 'rest' && !flex) return -1;
     return 0;
   }
   var c = 0, d = today, i, s;
@@ -12266,7 +12294,7 @@ function paceOf(l) {   // seconds per km: the watch's own, else worked out from 
   return 0;
 }
 function cap1(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
-function fitWho() { var s = effSeg(); return s === 'h2h' ? (fitName(PROFILE) || hhFit()[0]) : (fitName(s) || hhFit()[0]); }
+function fitWho() { if (isKid()) return PROFILE; var s = effSeg(); return s === 'h2h' ? (fitName(PROFILE) || hhFit()[0]) : (fitName(s) || hhFit()[0]); }
 function isKidPerson(p) { return KIDS.indexOf(p) >= 0; }
 
 /* ----- goals ----- */
@@ -12375,7 +12403,7 @@ function dayInfo(p, date) {
       st = (!plannedSess || (num(row.km) > 0 && num(log.km) > num(row.km) * 1.1)) ? 'more' : 'ok';
       if (!row) tag = num(log.km) ? num(log.km) + ' km' : (num(log.minutes) ? num(log.minutes) + ' min' : '');
     } else if (log.did_type === 'skip' || plannedSess) st = 'miss';
-  } else if (plannedSess) st = date < today ? 'miss' : 'plan';
+  } else if (plannedSess) st = date < today ? (flexOn(p) ? '' : 'miss') : 'plan';
   return { row: row, log: log, name: name, ty: ty, tag: tag, st: st };
 }
 function fitGlyphFor(ty) { return { gym: 'dumbbell', home: 'house', run: 'shoe', walk: 'shoe', race: 'shoe', mobility: 'leaf' }[ty] || 'star'; }
@@ -12388,6 +12416,7 @@ function stMark(st) {   // 35v: the tick ring is a display of the day's state; t
 }
 function weekLimits(p) {
   var rows = planRows(p), cm = mondayOf(fromYmd(fToday())), lo = 0, hi = 0;
+  if (isKidPerson(p)) rows = rows.concat(((F && F.logs) || []).filter(function (l) { return l.person === p; }));   // v27.48: a kid with no plan can look back at what they did
   rows.forEach(function (r) { var o = Math.round((mondayOf(fromYmd(r.date)) - cm) / (7 * 86400000)); if (o < lo) lo = o; if (o > hi) hi = o; });
   return [lo, hi];
 }
@@ -12398,6 +12427,7 @@ function fitWeekSums(p) {   // this week (never the week the arrows show): sessi
     if (d.row && d.row.type !== 'rest') { planned++; if (d.log && isDone(d.log)) done++; }
     if (d.log && isDone(d.log)) km += num(d.log.km);
   }
+  if (isKidPerson(p) && (flexOn(p) || !planned)) done = periodStats(p, mon, addDays(mon, 6)).done;   // v27.48: any day's session counts
   return { mon: mon, done: done, planned: planned, km: Math.round(km * 10) / 10 };
 }
 var CHEV_L = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>', CHEV_R = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
@@ -12420,7 +12450,7 @@ function weekCard(p) {
   return h + '</div>';
 }
 function fitSealRow(p) {   // "Your seals": a seal for each session done this week, always the current week
-  var s = fitWeekSums(p), today = fToday(), L = hhLetter(), cells = '', sealed = s.planned > 0 && s.done >= s.planned;
+  var s = fitWeekSums(p), today = fToday(), L = hhLetter(), cells = '', sealed = s.planned > 0 && s.done >= s.planned, got = Math.min(s.done, s.planned);
   for (var i = 0; i < 7; i++) {
     var date = addDays(s.mon, i), d = dayInfo(p, date), done = !!(d.log && isDone(d.log)), isT = date === today, g;
     if (isT) g = '<i class="sl-today' + (done ? ' done' : '') + '">' + (done ? sealSvg(40, L) : '<b></b>') + '</i>';
@@ -12431,7 +12461,7 @@ function fitSealRow(p) {   // "Your seals": a seal for each session done this we
     cells += '<span class="sl-c' + (isT ? ' today' : '') + '"><span class="sl-g' + (done ? ' done' : '') + '">' + g + '</span><small>' + DOW[i].charAt(0) + '</small></span>';
   }
   return '<div class="hb-sec">Your seals</div><div class="card fseals"><div class="sl-row">' + cells + '</div>' +
-    (s.planned ? '<div class="sl-cap' + (sealed ? ' all' : '') + '"><i></i><span>' + (sealed ? 'Week sealed' : s.done + ' of ' + s.planned + ' sealed') + '</span><i></i></div>' : '') + '</div>';
+    (s.planned ? '<div class="sl-cap' + (sealed ? ' all' : '') + '"><i></i><span>' + (sealed ? 'Week sealed' : got + ' of ' + s.planned + ' sealed') + '</span><i></i></div>' : '') + '</div>';
 }
 function fitHero(p) {   // the next session: today's, or the next one this week
   if (isKid() || isKidPerson(p) || fOff !== 0) return '';
@@ -12667,10 +12697,13 @@ function fitVoice(text) { return '<div class="empty-st"><p class="hb-voice">' + 
 function renderFitness() {
   if (!F) return;
   var el = $('fitness-body');
-  if (isKid()) { el.innerHTML = planRows(PROFILE).length ? chapterHtml('Fitness', '', '') + fitSealRow(PROFILE) + weekCard(PROFILE) : chapterHtml('Fitness', '', '') + fitVoice('No training plan for you yet.'); return; }
+  if (isKid()) { renderKidFit(el, PROFILE); return; }   // v27.48: a kid's own Week | Workouts | My lifts
   var who = hhFit();
   if (!who.length) { el.innerHTML = chapterHtml('Fitness', '', '') + fitVoice(hhFitAll().length ? 'Nobody has shared their fitness with you yet.' : 'Nobody has a training plan yet. Add people to Fitness in Admin.'); return; }
-  var seg = effSeg(), p = fitWho(), week = fView === 'week' && !fitEmpty(p), sm = week ? fitWeekSums(p) : null;
+  var seg = effSeg(), p = fitWho();
+  if (isKidPerson(p) && seg !== 'h2h') { renderKidFit(el, p); return; }   // v27.48
+  if (fView === 'lifts') fView = 'progress';
+  var week = fView === 'week' && !fitEmpty(p), sm = week ? fitWeekSums(p) : null;
   var h = chapterHtml('Fitness', (week ? arrangeBtn(p) : '') + fitWhoBtn(p, seg === 'h2h' && fView === 'progress'), sm && (sm.planned || sm.km) ? sm.done + ' of ' + sm.planned + ' done this week' + (sm.km ? ' · ' + sm.km + ' km' : '') : '');
   h += ribbonsHtml(FIT_VIEWS, fView, 'fview').replace('class="hb-ribbons"', 'class="hb-ribbons fvseg"');
   if (fView === 'progress') h += seg === 'h2h' && who.length === 2 ? renderH2H() : progressView(p);
@@ -12723,7 +12756,8 @@ function syncHomeSess(p) {
   var row = planRow(p, H.today); if (!row) return;
   H.fitness[p].label = row.label; H.fitness[p].type = row.type; cachePut('getHome', [PROFILE], H);
 }
-function saveLog(entry) {
+function saveLog(entry, sets) {   // v27.48: sets = the set screen's rows; they go with the same Log entry through logLifts
+  var unlift = sets ? liftsSave(entry, sets) : null;
   var prev = F.logs.filter(function (l) { return l.person === entry.person && l.date === entry.date; });
   if (prev[0] && /^garmin:/.test(prev[0].ext_id || '')) ['source', 'ext_id', 'duration_s', 'avg_hr', 'pace_s_km', 'elev_m'].forEach(function (k) { if (entry[k] === undefined) entry[k] = prev[0][k]; });   // 35k part 3: an edit keeps what the watch sent
   F.logs = F.logs.filter(function (l) { return !(l.person === entry.person && l.date === entry.date); });
@@ -12732,14 +12766,16 @@ function saveLog(entry) {
   if (prow && entry.did_label && !/^(plan|rest|skip)$/.test(entry.did_type)) { prow.label = entry.did_label; prow.type = entry.did_type; prow.workout_id = entry.workout_id || ''; }   // plan shows what was actually done
   syncHomeFit(entry.person, entry.date); fitPersist();
   renderFitness();
-  sendLater('logSession', [{
+  var sent = {
     person: entry.person, date: entry.date, week: entry.week, day: entry.day, planned_label: entry.planned_label, planned_type: entry.planned_type,
     did_type: entry.did_type, did_desc: entry.did_desc, did_label: entry.did_label || '', workout_id: entry.workout_id || '', km: entry.km, minutes: entry.minutes, rpe: entry.rpe, notes: entry.notes
-  }], {
+  };
+  sendLater(sets ? 'logLifts' : 'logSession', sets ? [sent, sets] : [sent], {
     tmp: isTmp(entry.id) ? entry.id : undefined,
     onDone: function (r) { if (r && r.id) { entry.id = r.id; fitPersist(); } },
     onFail: function () {
       F.logs = F.logs.filter(function (l) { return l !== entry; }).concat(prev);
+      if (unlift) unlift();
       if (prow && pprev) { prow.label = pprev.label; prow.type = pprev.type; prow.workout_id = pprev.workout_id; }
       syncHomeFit(entry.person, entry.date); fitPersist();
       if (cur === 'fitness') renderFitness();
@@ -12759,10 +12795,12 @@ function baseEntry(p, date) {
 function undoLog(id, p, date) {
   var gone = F.logs.filter(function (l) { return l.id === id; });
   F.logs = F.logs.filter(function (l) { return l.id !== id; });
+  var mineSets = (F.lifts || []).filter(function (x) { return x.person === p && x.date === date; });   // v27.48
+  F.lifts = (F.lifts || []).filter(function (x) { return mineSets.indexOf(x) < 0; });
   syncHomeFit(p, date); fitPersist(); renderFitness();
   if (isTmp(id) && obCancel(id)) return;   // the log never left the phone
   if (String(id).indexOf('tmp') === 0) return;
-  sendLater('deleteLog', [id], { idArg: 0, onFail: function () { F.logs = F.logs.concat(gone); syncHomeFit(p, date); fitPersist(); if (cur === 'fitness') renderFitness(); } });
+  sendLater('deleteLog', [id], { idArg: 0, onFail: function () { F.logs = F.logs.concat(gone); F.lifts = F.lifts.concat(mineSets); syncHomeFit(p, date); fitPersist(); if (cur === 'fitness') renderFitness(); } });
 }
 
 function openLogSheet(p, date) {
@@ -12842,6 +12880,11 @@ function openDaySheet(p, date) {
       var vid = w ? videoOf(w) : '';
       if (vid) h += '<a class="btn block" style="text-decoration:none;margin:8px 0" href="' + esc(vid) + '" target="_blank" rel="noopener">▶ Watch</a>';
     } else h += '<div class="empty">Nothing planned</div>';
+    if (!log && (p === PROFILE || isKidPerson(p))) {   // v27.48: the set screen
+      var mine = p === PROFILE, mon0 = ymd(mondayOf(fromYmd(fToday()))), thisWk = date >= mon0 && date <= addDays(mon0, 6), nx = date === fToday() && (!row || row.type === 'rest') ? flexNext(p) : null;
+      if (row && row.type !== 'rest' && gymExercises(w) && (!mine || date === fToday() || (flexOn(p) && thisWk))) h += '<button class="btn gold block" style="margin-bottom:8px" data-act="gstart2" data-w="' + esc(w.id) + '"' + a + '>' + (mine ? 'Start' : 'See the sets') + '</button>';
+      else if (nx) h += '<button class="btn gold block" style="margin-bottom:8px" data-act="gstart2" data-w="' + esc(nx.id) + '"' + a + '>' + esc((mine ? 'Start: ' : 'See: ') + nx.title) + '</button>';
+    }
     if (log) {
       h += '<div class="card" style="background:var(--green-dim);margin:10px 0"><div class="green" style="font-weight:700">' + (isDone(log) ? tic('check', 15) + ' Done' : 'Logged') + '</div><div>' + esc(loggedSummary(log)) + '</div>' +
         (log.did_desc ? '<div class="sm muted">' + esc(log.did_desc) + '</div>' : '') + garminTag(log) + (log.notes ? '<div class="sm muted ital">' + esc(log.notes) + '</div>' : '') + '</div>' +
@@ -12858,6 +12901,7 @@ function openDaySheet(p, date) {
   bindActs(s.body, Object.assign({}, FIT_ACTS, {
     done: function () { s.close(); markDone(p, date); },
     undo: function (el) { s.close(); undoLog(el.getAttribute('data-id'), p, date); },
+    gstart2: function (el) { var r = planRow(p, date), wid = el.getAttribute('data-w'); s.close(); startWorkout(p, wid, r && r.type !== 'rest' && date !== fToday() ? r : null); },
     move: function () { openMoveSheet(p, date, s); },
     change: function () { openChangeSheet(p, date, s); },
     skip: function () { s.close(); var e = baseEntry(p, date); e.did_type = 'skip'; e.km = 0; saveLog(e); }
@@ -12882,13 +12926,8 @@ function openMoveSheet(p, date, parent) {
     to: function (el) {
       var b = parseInt(el.getAttribute('data-i'), 10), a = dayIdx(date);
       if (b === a) return;
-      var other = planRow(p, addDays(mon, b)), da = row.date, db = addDays(mon, b), wk = weekArg(p, row);
-      row.day = b; row.date = db; if (other) { other.day = a; other.date = da; }
-      function swapBack() { row.day = a; row.date = da; if (other) { other.day = b; other.date = db; } }
       s.close(); parent.close();
-      syncHomeSess(p); fitPersist(); renderFitness();
-      if (cycleN(p)) fitDirty = true;
-      sendLater('moveSession', [p, wk, a, b], { onFail: function () { swapBack(); syncHomeSess(p); fitPersist(); if (cur === 'fitness') renderFitness(); } });
+      moveRow(p, row, b);
     }
   });
 }
@@ -13169,6 +13208,11 @@ bindActs($('scr-fitness'), Object.assign({}, FIT_ACTS, {
   wplans: function (el) { openPlans(el.getAttribute('data-p')); },
   wnew: function (el) { openRoutineForm(el.getAttribute('data-p'), null); },
   arrange: function (el) { openArrange(el.getAttribute('data-p')); },
+  gstart2: function (el) { startWorkout(el.getAttribute('data-p'), el.getAttribute('data-w')); },   // v27.48
+  gown: function () { startWorkout(PROFILE, ''); },
+  gpick: function () { fView = 'workouts'; ensureLib().then(function () { if (cur === 'fitness') renderFitness(); }, function () { /* shared only */ }); renderFitness(); window.scrollTo(0, 0); },
+  gdays: function (el) { var p = el.getAttribute('data-p'); swLoad().then(function () { var st = fPerson(p).tpl, pl = st && swPlan(st.id); if (!pl) { toast('Plan not available', 'err'); return; } openFlexDays(p, pl); }); },
+  gplan: function (el) { var pl = swPlan(el.getAttribute('data-id')); if (pl) openFlexDays(el.getAttribute('data-p'), pl); },
   gstart: function (el) { openGoalPicker(el.getAttribute('data-p'), +el.getAttribute('data-i')); },
   justplan: function (el) { var p = el.getAttribute('data-p'); swLoad().then(function () { var pl = swPlan('keepfit'); if (!pl) { toast('Plans are not available right now', 'err'); return; } startPlanNow(p, pl, {}, el); }); },
   ptsinfo: function () { toast('Points: 10 a session, +5 if done as planned, +1 a km'); }
@@ -13440,10 +13484,11 @@ var KIND_TYPE = { home: 'home', gym: 'gym', run: 'run', stretch: 'mobility', yog
 function swOn() { return !HH || HH.sharedWorkouts !== false; }
 function swClean(j) {
   if (!j || !Array.isArray(j.workouts)) return null;
-  return { workouts: j.workouts.filter(function (w) { return w && w.id && w.title; }), plans: (Array.isArray(j.plans) ? j.plans : []).filter(function (x) { return x && x.id && Array.isArray(x.week_plans) && x.week_plans.length; }) };
+  return { workouts: j.workouts.filter(function (w) { return w && w.id && w.title; }), plans: (Array.isArray(j.plans) ? j.plans : []).filter(function (x) { return x && x.id && Array.isArray(x.week_plans) && x.week_plans.length; }),
+    race_plans: (Array.isArray(j.race_plans) ? j.race_plans : []).filter(readyOk) };   // v27.48: ready-made race plans (week by week up to race day)
 }
 function swSet(d) { SW = d; SW_BY = {}; d.workouts.forEach(function (w) { SW_BY[w.id] = w; }); }
-function swCached() { try { var c = JSON.parse(ls(SW_KEY) || 'null'); if (c && typeof c.at === 'number' && swClean(c.data)) return c; } catch (e) { /* none */ } return null; }
+function swCached() { try { var c = JSON.parse(ls(SW_KEY) || 'null'); if (c && typeof c.at === 'number' && c.data && Array.isArray(c.data.race_plans) && swClean(c.data)) return c; } catch (e) { /* none */ } return null; }
 function swLoad(force) {   // resolves the library, or null when it cannot be had (our own workouts carry on without it)
   if (SW_P) return SW_P;
   if (SW && !force) return Promise.resolve(SW);
@@ -13452,7 +13497,7 @@ function swLoad(force) {   // resolves the library, or null when it cannot be ha
   SW_P = fetch(SHARED_WORKOUTS_URL, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (j) {
     var d = swClean(j); if (!d) throw new Error('Not a workout list');
     swSet(d); SW_P = null;
-    try { ls(SW_KEY, JSON.stringify({ at: Date.now(), data: { workouts: d.workouts, plans: d.plans } })); } catch (e) { /* too big for this phone: fetched again next time */ }
+    try { ls(SW_KEY, JSON.stringify({ at: Date.now(), data: { workouts: d.workouts, plans: d.plans, race_plans: d.race_plans } })); } catch (e) { /* too big for this phone: fetched again next time */ }
     return SW;
   }).catch(function () {
     SW_P = null;
@@ -13495,7 +13540,7 @@ function wkKind(w) {
   return 'home';
 }
 function wkNoKit(w) { var e = Array.isArray(w.equipment) ? w.equipment : String(w.equipment || '').split(','); return !e.map(function (x) { return String(x).trim().toLowerCase(); }).filter(function (x) { return x && !/^(mat|none|no kit|bodyweight|trainers)$/.test(x); }).length; }
-function fitMe() { return fitName(PROFILE) || fitWho(); }
+function fitMe() { return isKid() ? PROFILE : fitName(PROFILE) || fitWho(); }
 
 /* ----- the Workouts view ----- */
 var fwq = '', fwf = {}, fwShown = 40;
@@ -13515,6 +13560,8 @@ function wkRowHtml(it, shared) {
 }
 function wkListHtml(p) {
   var own = libWorkouts(p).filter(function (w) { return wkMatch(w, false); }), sh = swOn() && SW ? SW.workouts.filter(function (w) { return wkMatch(w, true); }) : [], h = '', cap = fwShown;
+  var teen = function (w) { return (w.tags || []).indexOf('teen') >= 0; };   // v27.48: the teen workouts come first for a kid
+  if (isKidPerson(p) || isKid()) sh = sh.filter(teen).concat(sh.filter(function (w) { return !teen(w); }));
   if (own.length) h += '<div class="sech">Ours</div><div class="card">' + own.slice(0, fwShown).map(function (w) { return wkRowHtml(w, false); }).join('') + '</div>';
   if (swOn()) {
     if (!SW) h += '<div class="sech">Shared</div>' + (swCached() || SW_P ? skel(2) : '<div class="empty">Not available right now</div>');
@@ -13556,6 +13603,9 @@ function openWkDetail(w) {
     if (!vid && !steps.length && !exs.length && !w.description) h += '<div class="empty">Nothing listed</div>';
     h += '<div class="sheet-f" style="margin-top:10px">' + (w.shared ? (saved ? '<span class="tag" style="align-self:center">Saved</span>' : '<button class="btn" data-act="wsave">Save to our workouts</button>') : '') +
       (mine ? '<button class="btn" data-act="wedit">Edit</button><button class="btn danger" data-act="wdel">Delete</button>' : '') + '<button class="btn gold" data-act="addwk">Add to my week</button></div>';
+    var gp = isKid() ? PROFILE : (cur === 'fitness' && isKidPerson(fitWho()) ? fitWho() : fitName(PROFILE)), gx = gymExercises(w);   // v27.48: Start (the set screen), or a kid's plain Done
+    if (gp && gx) h = '<button class="btn gold block sp-b" data-act="wstart" data-p="' + esc(gp) + '">' + (gp === PROFILE ? 'Start' : 'See the sets') + '</button>' + h;
+    else if (gp && isKid()) h = '<button class="btn gold block sp-b" data-act="wstart" data-p="' + esc(gp) + '">Done today</button>' + h;
     s.body.querySelector('#wd').innerHTML = h;
   }
   if (w.shared && ownCopy()) saved = true;
@@ -13563,6 +13613,7 @@ function openWkDetail(w) {
   bindActs(s.body, {
     watch: function () { /* the link opens YouTube */ },
     addwk: function () { s.close(); openAddToWeek(w); },
+    wstart: function (el) { var gp = el.getAttribute('data-p'); s.close(); startWorkout(gp, w.id); },
     wsave: function () { saveRoutine(p, { name: w.name, kind: w.kind, minutes: w.minutes, video_url: w.video_url, steps: w.steps, level: w.level, source_id: w.id, equipment: w.equipment, focus: w.focus }); saved = true; draw(); toast('Saved to our workouts', 'ok'); },
     wedit: function () { s.close(); if (exs.length) openWorkoutBuilder(p, w, function () { renderFitness(); }); else openRoutineForm(p, w); },
     wdel: async function () { if (!(await askConfirm('Delete "' + w.name + '"? Days already planned with it keep their label.', 'Delete', true))) return; s.close(); deleteOwnWorkout(w); }
@@ -13681,11 +13732,14 @@ function openPlans(p) {
   function draw() {
     if (s.closed) return;
     var st = fPerson(p).tpl, h = '', adult = !isKid() && !isKidPerson(p), rc = fPerson(p).race, arch = fPerson(p).archives || [];
-    if (adult) h += '<div class="card"><div class="row"><b class="grow">Training for a race?</b></div>' + (rc && RACES[rc.race] ? '<div class="xs muted">Now: ' + esc(RACES[rc.race].name) + ', ' + esc(fmtDay(rc.date)) + '</div>' : '<div class="xs muted">Pick the race and your running days, and the weeks are built up to race day.</div>') +
-      '<button class="btn gold block" style="margin-top:8px" data-act="prace">Build a race plan</button></div>';
+    if (adult) h += '<div class="card"><div class="row"><b class="grow">Training for a race?</b></div>' + (rc && RACES[rc.race] ? '<div class="xs muted">Now: ' + esc(rc.title || RACES[rc.race].name) + ', ' + esc(fmtDay(rc.date)) + '</div>' : '<div class="xs muted">Pick the race and your running days, and the weeks are built up to race day.</div>') +
+      '<button class="btn gold block" style="margin-top:8px" data-act="prace">Build a race plan</button>' +
+      (readyPlans().length ? '<div class="xs muted" style="margin:12px 0 2px">Or follow a ready-made plan</div>' + readyPlans().map(function (rp) {   // v27.48
+        return '<div class="srow" data-act="pready" data-id="' + esc(rp.id) + '"><span class="grow trunc"><b style="font-weight:600">' + esc(rp.title) + '</b></span><span class="tag">' + esc(rp.weeks + ' wks') + '</span></div>';
+      }).join('') : '') + '</div>';
     if (st) h += '<div class="card"><div class="row"><b class="grow">' + esc(st.title || 'Plan') + '</b>' + (st.paused ? '<span class="tag">Paused</span>' : '') + '</div><div class="row wrap" style="margin-top:8px">' +
-      (st.paused ? '<button class="btn gold grow" data-act="presume">Resume</button>' : '<button class="btn grow" data-act="ppause">Pause</button>') + '<button class="btn danger grow" data-act="pend">End</button></div></div>';
-    if (!cycleN(p)) h += swPlans().map(function (pl) {
+      (st.paused ? '<button class="btn gold grow" data-act="presume">Resume</button>' : '<button class="btn grow" data-act="ppause">Pause</button>') + '<button class="btn danger grow" data-act="pend">End</button></div></div>';   // v27.48: a kid may pause and end his own plan too
+    if (!cycleN(p)) h += swPlans().filter(function (pl) { return !pl.for_kids || isKidPerson(p) || isKid(); }).map(function (pl) {
       return '<div class="srow" data-act="pview" data-id="' + esc(pl.id) + '"><span class="grow trunc"><b style="font-weight:600">' + esc(pl.title) + '</b></span><span class="tag">' + esc(planDays(pl)) + '</span><span class="tag">' + (pl.repeat ? 'Repeats' : pl.weeks + ' wks') + '</span></div>';
     }).join('');
     if (!cycleN(p)) h += '<div style="margin-top:10px"><button class="btn ghost block" data-act="pbuild">Build my own</button></div>';
@@ -13699,13 +13753,15 @@ function openPlans(p) {
     pview: function (el) { var pl = swPlan(el.getAttribute('data-id')); if (pl) { s.close(); openPlanPreview(p, pl, false); } },
     pbuild: function () { s.close(); openPlanSheet(p); },
     prace: function () { s.close(); openRacePlan(p); },
+    pready: function (el) { var rp = readyPlan(el.getAttribute('data-id')); if (rp) { s.close(); openReadyPlan(p, rp); } },
     pback: function (el) { bringBackNow(p, el.getAttribute('data-id'), el.getAttribute('data-t'), el); },
-    presume: function (el) { var st = fPerson(p).tpl, pl = st && swPlan(st.id); if (!pl) { toast('Plan not available', 'err'); return; } startPlanNow(p, pl, { idx: st.idx || 0 }, el); },
+    presume: function (el) { var st = fPerson(p).tpl, pl = st && swPlan(st.id); if (!pl) { toast('Plan not available', 'err'); return; } if (pl.flex) { openFlexDays(p, pl); return; } startPlanNow(p, pl, { idx: st.idx || 0 }, el); },
     ppause: function (el) { endPlanNow(p, 'pause', el); },
     pend: async function (el) { if (!(await askConfirm('End this plan? Days already done stay.', 'End', true))) return; endPlanNow(p, 'end', el); }
   });
 }
 function openPlanPreview(p, pl, suggest) {
+  if (pl.flex) { openFlexDays(p, pl); return; }   // v27.48: the person ticks their days
   var wp = pl.week_plans[0], first = planFirst(p), h = '<div class="chipsrow"><span class="tag">' + esc(planDays(pl)) + '</span><span class="tag">' + (pl.repeat ? 'Repeats' : pl.weeks + ' weeks') + '</span></div>' +
     '<div class="card">' + [0, 1, 2, 3, 4, 5, 6].map(function (d) {
       var x = (wp.days || {})[d], it = x ? swById(x.workout_id) : null;
@@ -13716,10 +13772,10 @@ function openPlanPreview(p, pl, suggest) {
   var s = openSheet(pl.title, h);
   bindActs(s.body, { pno: function () { s.close(); }, pgo: function (el) { startPlanNow(p, pl, {}, el); } });
 }
-async function startPlanNow(p, pl, opts, btn) {
+async function startPlanNow(p, pl, opts, btn, payload) {
   await busy(btn, async function () {
     try {
-      var res = await call('startPlan', p, tplPayload(pl), opts || {});
+      var res = await call('startPlan', p, payload || tplPayload(pl), opts || {});
       closeAllSheets(); toast('Starts ' + fmtDay(res.from), 'ok');
       fView = 'week'; await loadFitness(true);
       fOff = Math.round((fromYmd(res.from) - mondayOf(fromYmd(fToday()))) / (7 * 86400000)); renderFitness();
@@ -13869,6 +13925,79 @@ function openRacePlan(p) {
     }
   });
 }
+/* ----- v27.48: ready-made race plans (SETUP 126) -----
+ * A fixed plan, week by week, whose last week holds race day: the shared library's race_plans (our own) and the kit's (KX.racePlans, a plan only this
+ * house has). Placed so its last week is race week; a plan already under way is joined at this week (the weeks gone by are skipped) and sent with now:true,
+ * which lets startRacePlan start this Monday. */
+function readyOk(x) { return !!(x && x.id && x.title && typeof RACES !== 'undefined' && RACES[x.race] && Array.isArray(x.week_plans) && x.week_plans.length && x.week_plans.length <= 40); }
+function readyPlans() { return (KX.racePlans || []).filter(readyOk).concat(SW && SW.race_plans ? SW.race_plans : []); }
+function readyPlan(id) { var f = null; readyPlans().forEach(function (x) { if (!f && x.id === id) f = x; }); return f; }
+function readyPlace(rp, date, today) {   // pure: {ok, idx (0-based week to start at), from, now, weeks} or {ok:false, err}
+  if (!/^\d{4}-\d\d-\d\d$/.test(String(date || ''))) return { ok: false, err: 'Pick the race date' };
+  var W = rp.week_plans.length, thisMon = ymd(mondayOf(fromYmd(today))), raceMon = ymd(mondayOf(fromYmd(date)));
+  if (date <= today) return { ok: false, err: 'Pick a race date after today' };
+  var w1 = addDays(raceMon, -(W - 1) * 7), idx = Math.round((fromYmd(thisMon) - fromYmd(w1)) / (7 * 86400000)), now = idx >= 0;
+  if (idx < 0) idx = 0;
+  var from = now ? thisMon : w1, rdow = (fromYmd(date).getDay() + 6) % 7, rday = isFinite(+rp.race_day) ? +rp.race_day : 6;
+  var weeks = rp.week_plans.slice(idx).map(function (w, k) {
+    var days = {}, last = idx + k === W - 1, src = w.days || {};
+    for (var d = 0; d < 7; d++) {
+      var x = src[d] || src[String(d)];
+      if (last && d === rday) continue;
+      if (last && d > rdow) continue;   // nothing after race day
+      if (x && x.label) days[d] = { label: String(x.label), type: x.type === 'race' ? 'race' : (x.type || 'run'), workout_id: x.workout_id || '', km: x.km || '', detail: x.detail || '', focus: '' };
+    }
+    if (last) { var r = src[rday] || src[String(rday)] || { label: 'Race day: ' + RACES[rp.race].name, type: 'race', km: RACES[rp.race].km, detail: '' }; days[rdow] = { label: String(r.label), type: 'race', workout_id: '', km: r.km || RACES[rp.race].km, detail: r.detail || '', focus: '' }; }
+    return { n: idx + k + 1, from: addDays(from, k * 7), phase: RACE_PHASE.indexOf(w.phase) >= 0 ? w.phase : 'Base', cutback: !!w.cutback, days: days };
+  });
+  return { ok: true, idx: idx, now: now, from: from, weeks: weeks, total: W };
+}
+function readyPayload(rp, date, b) {
+  var days = []; b.weeks.forEach(function (w) { Object.keys(w.days).forEach(function (d) { d = +d; if (w.days[d].type !== 'race' && days.indexOf(d) < 0) days.push(d); }); });
+  return { race: rp.race, date: date, days: days.sort(), long_day: isFinite(+rp.long_day) ? +rp.long_day : 6, longest_km: 0, from: b.from, now: b.now, ready: rp.id, title: rp.title, total: b.total, first_week: b.idx + 1,
+    weeks: b.weeks.map(function (w) { return { phase: w.phase, cutback: w.cutback, days: w.days }; }) };
+}
+function openReadyPlan(p, rp) {
+  var md = String((F && F.config && F.config.marathon_date) || ''), today = fToday();
+  var st = { date: rp.race_date && rp.race_date > today ? rp.race_date : (rp.race === 'marathon' && /^\d{4}-\d\d-\d\d$/.test(md) && md > today ? md : '') };
+  var s = openSheet(rp.title, '<div class="muted sm" style="margin-bottom:10px">' + esc(rp.weeks + ' weeks, ' + (rp.days_per_week || 4) + ' runs a week' + (rp['for'] ? ': ' + rp['for'] : '')) + '</div>' +
+    '<div class="fld"><label class="f">Race date</label><input name="date" type="date" data-chg="ydate" value="' + esc(st.date) + '"></div><div id="yp-prev"></div>' +
+    '<div class="sheet-f"><button class="btn" data-act="ycancel">Cancel</button><button class="btn gold" data-act="ygo">Use this plan</button></div>');
+  function draw() {
+    var el = s.body.querySelector('#yp-prev'), b = st.built = readyPlace(rp, st.date, today), h = '';
+    if (!b.ok) { el.innerHTML = '<div class="sm muted">' + esc(b.err) + '</div>'; return; }
+    h += '<div class="card"><b>' + esc(b.now ? (b.idx === 0 ? 'Week 1 starts this week' : 'You are in week ' + (b.idx + 1) + ' of ' + b.total + ' now') : 'Week 1 starts ' + fmtDay(b.from)) + '</b>' +
+      (b.now && b.idx > 0 ? '<div class="xs muted">The weeks gone by are skipped; this week starts today, and what you have logged stays.</div>' : '') + '</div>';
+    var w0 = b.weeks[0];
+    h += '<div class="sech">' + esc(b.now ? 'This week' : 'Week ' + w0.n) + '</div><div class="card">' + [0, 1, 2, 3, 4, 5, 6].map(function (d) {
+      var x = w0.days[d];
+      return '<div class="srow" style="cursor:default;align-items:flex-start"><span class="muted" style="width:44px;flex:none">' + DOW[d] + '</span><span class="grow">' + (x ? esc(x.label) + (x.detail ? '<span class="xs muted" style="display:block">' + esc(x.detail) + '</span>' : '') : '<span class="muted">Rest</span>') + '</span></div>';
+    }).join('') + '</div>';
+    h += '<div class="sech">Week by week</div><div class="card">' + b.weeks.map(function (w) {
+      var big = ''; Object.keys(w.days).forEach(function (d) { var x = w.days[d]; if (/^(Long|Steady long|Race day)/.test(x.label)) big = x.label; });
+      return '<div class="srow" style="cursor:default"><span class="muted" style="width:64px;flex:none">Week ' + w.n + '</span><span class="grow trunc">' + esc(big || (Object.keys(w.days).length + ' runs')) + '</span><span class="xs muted">' + esc(w.phase) + '</span></div>';
+    }).join('') + '</div>';
+    h += '<div class="xs muted" style="margin-top:8px">Your weekly plan from ' + esc(fmtDay(b.from)) + ' is kept under Earlier plans, so it can come back.</div>';
+    el.innerHTML = h;
+  }
+  draw();
+  bindActs(s.body, {
+    ydate: function (el) { st.date = el.value; draw(); },
+    ycancel: function () { s.close(); },
+    ygo: function (btn) {
+      var b = st.built; if (!b || !b.ok) { toast((b && b.err) || 'Pick the race date', 'err'); return; }
+      busy(btn, async function () {
+        mark('saving');
+        try {
+          var res = await call('startRacePlan', p, readyPayload(rp, st.date, b));
+          mark('saved'); closeAllSheets(); toast(b.now && b.idx > 0 ? 'Week ' + (b.idx + 1) + ' starts today' : 'Plan starts ' + fmtDay(res.from), 'ok');
+          fView = 'week'; await loadFitness(true);
+          fOff = Math.round((fromYmd(res.from) - mondayOf(fromYmd(fToday()))) / (7 * 86400000)); renderFitness();
+        } catch (e) { mark(null); toast(e.message, 'err'); }
+      });
+    }
+  });
+}
 async function bringBackNow(p, id, title, btn) {
   if (!(await askConfirm('Bring back "' + title + '"? The plan you have now is kept under Earlier plans.', 'Bring back'))) return;
   await busy(btn, async function () {
@@ -13885,6 +14014,340 @@ function goalCard35(p) {
   var pick = [['Weight', 1], ['5k', 4], ['10k', 5], ['Strength', 10], ['Race', 0], ['Habit', 11]];
   return '<div class="card"><p class="hb-voice" style="margin-bottom:12px">No plan yet</p><div class="gpick">' + pick.map(function (x) { return '<button class="btn" data-act="gstart" data-p="' + esc(p) + '" data-i="' + x[1] + '">' + x[0] + '</button>'; }).join('') + '</div>' +
     '<button class="btn gold block" style="margin-top:10px" data-act="justplan" data-p="' + esc(p) + '">Just plan my week</button></div>';
+}
+
+/* ---------- v27.48: Gym page: a kid's Fitness, the set screen, next up on a flex plan, My lifts ---------- */
+var GYM_OWN = 'My own workout', GYM_DRAFT = 'tylerGymDraft', gymSwAsked = false;
+var KID_VIEWS = [['week', 'Week'], ['workouts', 'Workouts'], ['lifts', 'My lifts']];
+function flexOn(p) {   // on a plan whose days the person picks, and not paused
+  var st = fPerson(p).tpl; if (!st || st.paused) return false;
+  if (st.days && st.days.length) return true;
+  var pl = swPlan(st.id); return !!(pl && pl.flex);
+}
+function flexIds(pl) {   // the plan's workouts in turn: A, B
+  var d = (pl && pl.week_plans[0] && pl.week_plans[0].days) || {}, out = [];
+  Object.keys(d).sort(function (a, b) { return a - b; }).forEach(function (k) { var id = d[k].workout_id; if (id && out.indexOf(id) < 0) out.push(id); });
+  return out;
+}
+function flexLast(p, ids) {   // the plan workout done most recently
+  var best = null;
+  ((F && F.lifts) || []).concat(((F && F.logs) || []).filter(isDone)).forEach(function (x) { if (x.person === p && ids.indexOf(x.workout_id) >= 0 && (!best || x.date >= best.date)) best = x; });
+  return best ? best.workout_id : '';
+}
+function flexNext(p) {   // {id, title} of the next session, or null (no flex plan, or the shared list is not here yet)
+  if (!F || !flexOn(p)) return null;
+  var pl = swPlan(fPerson(p).tpl.id), ids = flexIds(pl); if (!ids.length) return null;
+  var id = ids[(ids.indexOf(flexLast(p, ids)) + 1) % ids.length], w = swById(id);
+  return w ? { id: id, title: w.title } : null;
+}
+function flexDaysOf(p) {   // the weekdays picked (0 = Monday)
+  var st = fPerson(p).tpl || {}; if (st.days && st.days.length) return st.days.map(Number).sort(function (a, b) { return a - b; });
+  var out = [], from = ymd(mondayOf(fromYmd(fToday())));
+  [7, 0].forEach(function (off) { if (out.length) return; planRows(p).forEach(function (r) { if (r.type !== 'rest' && r.date >= addDays(from, off) && r.date <= addDays(from, off + 6)) out.push(r.day); }); });
+  return out.length ? out.sort(function (a, b) { return a - b; }) : [0, 2, 4];
+}
+function flexPayload(pl, days, first) {   // the plan's workouts, in turn, on the days picked (an odd number of days takes two weeks to come round)
+  var ids = flexIds(pl), weeks = [], n = days.length, count = 1, i = Math.max(0, ids.indexOf(first));
+  while ((n * count) % ids.length && count < 6) count++;
+  for (var w = 0; w < count; w++) {
+    var o = {};
+    days.forEach(function (d) { var it = swById(ids[i % ids.length]); i++; if (it) o[d] = { workout_id: it.id, label: it.title, type: KIND_TYPE[it.kind] || 'gym', km: '', detail: swDetail(it), focus: '' }; });
+    weeks.push({ days: o });
+  }
+  return { id: pl.id, title: pl.title, repeat: true, weeks: weeks };
+}
+function openFlexDays(p, pl) {
+  var st = fPerson(p).tpl, on = !!(st && st.id === pl.id), days = on ? flexDaysOf(p) : [0, 2, 4], ids = flexIds(pl);
+  var s = openSheet(on ? 'My days' : pl.title, '<div class="muted sm" style="margin-bottom:10px">Tick the days you usually go, 2 to 4. You can move any session later.</div><div class="dgrid" id="fx-days"></div>' +
+    '<div class="xs muted" style="margin:8px 0">' + (on ? 'New days count from next week.' : 'The sessions take turns, whatever the day.') + '</div><div class="sheet-f"><button class="btn gold" data-act="fxgo">' + (on ? 'Save days' : 'Start plan') + '</button></div>');
+  function draw() { s.body.querySelector('#fx-days').innerHTML = DOW.map(function (d, i) { var y = days.indexOf(i) >= 0; return '<button class="chipb' + (y ? ' on' : '') + '" data-act="fxday" data-i="' + i + '" aria-pressed="' + y + '">' + d + '</button>'; }).join(''); }
+  draw();
+  bindActs(s.body, {
+    fxday: function (el) { var i = +el.getAttribute('data-i'), at = days.indexOf(i); if (at >= 0) days.splice(at, 1); else if (days.length < 4) days.push(i); else toast('Up to 4 days'); days.sort(function (a, b) { return a - b; }); draw(); },
+    fxgo: function (el) {
+      if (days.length < 2) { toast('Pick at least 2 days', 'err'); return; }
+      var nx = flexNext(p);
+      startPlanNow(p, pl, { days: days.slice() }, el, flexPayload(pl, days, nx ? nx.id : ids[0]));
+    }
+  });
+}
+
+/* ----- reading a workout's exercises: "<name> <sets> x <reps or range>[ s][ each leg|each side]" ----- */
+var GYM_STEP = /^(.+?)\s+(\d{1,2})\s*[x×]\s*(max|\d{1,3}(?:\s*[-–]\s*\d{1,3})?)(\s*s(?:ecs?)?)?(?:\s+(each leg|each side))?$/i;
+var GYM_BW = /plank|push[- ]?up|press[- ]?up|pull[- ]?up|chin[- ]?up|\bdips?\b|hanging|dead ?bug|bird ?dog|mountain climber|burpee|sit[- ]?up|crunch|jump|superman|hollow|wall sit/i;
+function gymStep(s) {
+  var m = GYM_STEP.exec(String(s || '').trim()); if (!m) return null;
+  var r = m[3].toLowerCase() === 'max' ? [] : m[3].split(/\s*[-–]\s*/).map(Number);
+  return { name: m[1].trim().slice(0, 60), sets: Math.max(1, Math.min(10, +m[2])), lo: r[0] || 0, hi: r.length ? r[r.length - 1] : 0, unit: m[4] ? 's' : 'reps', side: m[5] || '' };
+}
+function gymExercises(w) {   // null = no set screen (a run, a stretch, or steps that are not sets and reps): the plain Done
+  if (!w) return null;
+  var k = wkKind(w); if (k !== 'gym' && k !== 'home') return null;
+  var lines = stepsArr(w.steps);
+  if (!lines.length) lines = exOf(w.id).map(function (x) { return x.exercise + ' ' + x.sets + ' x ' + String(x.reps).replace(/\s*\/\s*(leg|side)$/i, ' each $1').replace(/(\d)s\b/, '$1 s'); });
+  var out = lines.map(gymStep);
+  return out.length && out.every(Boolean) ? out.slice(0, 12) : null;
+}
+function liftsOf(p, name) { var k = String(name).toLowerCase(); return ((F && F.lifts) || []).filter(function (x) { return x.person === p && String(x.exercise).toLowerCase() === k; }); }
+function setBeats(a, b) {   // heavier, then more reps, then a longer hold (the server's order)
+  return num(a.kg) > num(b.kg) || (num(a.kg) === num(b.kg) && (num(a.reps) > num(b.reps) || (num(a.reps) === num(b.reps) && num(a.secs) > num(b.secs))));
+}
+function setTop(list) { return list.reduce(function (a, b) { return !a || setBeats(b, a) ? b : a; }, null); }
+function setWords(x) { return num(x.kg) > 0 ? (num(x.reps) ? num(x.reps) + ' × ' : '') + num(x.kg) + ' kg' : (num(x.secs) ? num(x.secs) + ' s' : num(x.reps) + ' reps'); }
+function gymCard(p, date, x) {   // one exercise: last time's numbers filled in, today's ticked sets kept
+  var all = liftsOf(p, x.name), byN = function (a, b) { return num(a.set_no) - num(b.set_no); };
+  var today = all.filter(function (s) { return s.date === date; }).sort(byN), before = all.filter(function (s) { return s.date < date; });
+  var lastDate = before.reduce(function (a, s) { return s.date > a ? s.date : a; }, ''), last = before.filter(function (s) { return s.date === lastDate; }).sort(byN);
+  var e = { name: x.name, sets: x.sets, lo: x.lo, hi: x.hi, unit: x.unit, side: x.side, rows: [] };
+  e.noKg = x.unit === 's' || (GYM_BW.test(x.name) && !/weighted|assisted/i.test(x.name) && !all.some(function (s) { return num(s.kg) > 0; }));
+  var row = function (s, done) { var v = s ? (e.unit === 's' ? s.secs : s.reps) : ''; return { reps: num(v) ? String(num(v)) : '', kg: !s || e.noKg || s.kg === '' || s.kg == null ? '' : String(num(s.kg)), done: done }; };
+  for (var i = 0; i < Math.max(e.sets, today.length); i++) e.rows.push(today[i] ? row(today[i], true) : row(last[i] || last[last.length - 1], false));
+  var top = setTop(last), kg = top ? num(top.kg) : 0;
+  e.last = top ? 'Last time ' + setWords(top) : '';
+  e.tip = !e.noKg && kg > 0 && e.hi && last.length >= e.sets && last.every(function (s) { return num(s.reps) >= e.hi; }) ? 'Try ' + (Math.round((kg + 2.5) * 100) / 100) + ' kg' : '';
+  return e;
+}
+function gymBuild(p, date, list) {   // today's sets for anything not in this workout stay on the screen, so Finish never drops them
+  var cards = list.map(function (x) { return gymCard(p, date, x); }), have = {};
+  cards.forEach(function (c) { have[c.name.toLowerCase()] = 1; });
+  ((F && F.lifts) || []).forEach(function (s) {
+    var k = String(s.exercise).toLowerCase(); if (s.person !== p || s.date !== date || have[k]) return;
+    have[k] = 1; var n = liftsOf(p, s.exercise).filter(function (z) { return z.date === date; }).length;
+    cards.push(gymCard(p, date, { name: s.exercise, sets: n, lo: 0, hi: 0, unit: num(s.secs) ? 's' : 'reps', side: '' }));
+  });
+  return cards.slice(0, 12);
+}
+function gymNames(p) {   // for "Add an exercise": the ones done before, then the library's
+  var seen = {}, out = [];
+  function add(n) { var k = String(n || '').toLowerCase(); if (k && !seen[k]) { seen[k] = 1; out.push(n); } }
+  ((F && F.lifts) || []).forEach(function (s) { if (s.person === p) add(s.exercise); });
+  ((SW && SW.workouts) || []).forEach(function (w) { if (w.kind === 'gym') (w.steps || []).forEach(function (t) { var x = gymStep(t); if (x) add(x.name); }); });
+  ((WL && WL.library) || []).forEach(function (x) { add(x.name); });
+  return out.slice(0, 250);
+}
+
+/* ----- moving the week's open session to today ----- */
+function moveRow(p, row, b) {   // the week view's "Move to another day", also used when the next session starts on another day
+  var a = row.day, da = row.date, db = addDays(ymd(mondayOf(fromYmd(da))), b), other = planRow(p, db), wk = weekArg(p, row);
+  row.day = b; row.date = db; if (other) { other.day = a; other.date = da; }
+  function swapBack() { row.day = a; row.date = da; if (other) { other.day = b; other.date = db; } }
+  syncHomeSess(p); fitPersist(); renderFitness();
+  if (cycleN(p)) fitDirty = true;
+  sendLater('moveSession', [p, wk, a, b], { onFail: function () { swapBack(); syncHomeSess(p); fitPersist(); if (cur === 'fitness') renderFitness(); } });
+}
+function moveToToday(p, only) {   // nothing open today: the nearest session still to do this week comes to today (only = that one row)
+  var today = fToday(), now = planRow(p, today);
+  if (now && now.type !== 'rest' && !only) return;
+  var mon = ymd(mondayOf(fromYmd(today))), gap = function (r) { return Math.abs(dayIdx(r.date) - dayIdx(today)); };
+  var open = planRows(p).filter(function (r) { return r.type !== 'rest' && r.date >= mon && r.date <= addDays(mon, 6) && r.date !== today && !logOn(p, r.date); });
+  open.sort(function (a, b) { return gap(a) - gap(b) || (a.date < b.date ? -1 : 1); });
+  var row = only || open[0];
+  if (row) moveRow(p, row, dayIdx(today));
+}
+
+/* ----- the set screen ----- */
+function startWorkout(p, wid, only) {   // Start on a session or a workout; no id = My own workout
+  swLoad().then(function () {
+    var w = wid ? wkFind(wid) : null, list = w ? gymExercises(w) : [];
+    if (wid && !list) { if (p === PROFILE && w) gymDone(p, w); return; }
+    if (p === PROFILE && w && flexOn(p) && flexIds(swPlan(fPerson(p).tpl.id)).indexOf(w.id) >= 0) moveToToday(p, only);
+    openSetScreen(p, w, list);
+  });
+}
+function gymEntry(p, w) {   // exactly what the Done button sends
+  var date = fToday(), row = planRow(p, date), had = logOn(p, date), e = baseEntry(p, date), t = w ? wkType(w) : 'gym';
+  if (t !== 'home' && t !== 'gym') t = 'gym';
+  e.workout_id = w ? w.id : '';
+  if (row && w && row.workout_id === w.id) { e.did_type = 'plan'; e.did_label = ''; }
+  else { e.did_type = t; e.did_label = String(w ? w.name : GYM_OWN).slice(0, 60); }
+  e.km = 0;
+  if (had) { e.id = had.id; e.minutes = had.minutes; e.rpe = had.rpe; e.notes = had.notes || ''; }
+  return e;
+}
+function gymDone(p, w) { closeAllSheets(); saveLog(gymEntry(p, w)); if (cur === 'home' && H) renderHome(); toast('Done', 'ok'); }
+function gymBest(p, sets) {   // exercises where today beats every earlier day
+  var out = [], by = {}, today = fToday();
+  sets.forEach(function (s) { (by[s.exercise] = by[s.exercise] || []).push(s); });
+  Object.keys(by).forEach(function (n) {
+    var top = setTop(by[n]), old = setTop(liftsOf(p, n).filter(function (s) { return s.date < today; })), all = F.lift_best && F.lift_best[p] && F.lift_best[p][n];
+    if (all && all.date < today) old = setTop([old, all].filter(Boolean));
+    if (old && setBeats(top, old)) out.push({ name: n, words: setWords(top) });
+  });
+  return out;
+}
+function openSetScreen(p, w, list) {
+  var mine = p === PROFILE, date = fToday(), wid = w ? w.id : '', label = w ? w.name : GYM_OWN, ex = null, restT = null, restEnd = 0;
+  if (mine) { try { var d = JSON.parse(ls(GYM_DRAFT) || 'null'); if (d && d.p === p && d.date === date && d.wid === wid && Array.isArray(d.ex)) ex = d.ex; } catch (e) { /* no draft */ } }
+  if (!ex) ex = gymBuild(p, date, list);
+  var s = openSheet(label, '<div id="gym"></div><div class="grest hide" id="grest"><button class="btn block" data-act="gskip"></button></div>', { onClose: function () { clearInterval(restT); } });
+  function keep() { if (mine) ls(GYM_DRAFT, JSON.stringify({ p: p, date: date, wid: wid, ex: ex })); }
+  function field(i, j, f, v, hint, aria) { return '<input type="text" inputmode="decimal" autocomplete="off" maxlength="6" data-inp="gval" data-i="' + i + '" data-j="' + j + '" data-f="' + f + '" value="' + esc(v) + '" placeholder="' + esc(hint) + '" aria-label="' + esc(aria) + '"' + (mine ? '' : ' disabled') + '>'; }
+  function draw() {
+    var vid = w ? videoOf(w) : '', h = '';
+    if (vid) h += '<a class="btn block" data-act="gwatch" style="text-decoration:none;margin-bottom:10px" href="' + esc(vid) + '" target="_blank" rel="noopener">▶ Watch</a>';
+    if (!mine) h += '<div class="xs muted" style="margin-bottom:8px">Only ' + esc(p) + ' can tick these.</div>';
+    h += ex.map(function (e, i) {
+      var range = e.hi ? (e.lo !== e.hi ? e.lo + '-' + e.hi : String(e.hi)) : '', u = e.unit === 's' ? 's' : 'reps';
+      return '<div class="card gex"><div class="gx-n">' + esc(e.name) + '</div><div class="xs muted">' + esc(e.rows.length + (e.rows.length === 1 ? ' set' : ' sets') + (range ? ' · ' + range + ' ' + u : '') + (e.side ? ' ' + e.side : '')) + '</div>' +
+        (e.last || e.tip ? '<div class="gx-l">' + (e.last ? '<span class="sm muted">' + esc(e.last) + '</span>' : '') + (e.tip ? '<span class="hb-cap gold">' + esc(e.tip) + '</span>' : '') + '</div>' : '') +
+        e.rows.map(function (r, j) {
+          var n = e.name + ', set ' + (j + 1);
+          return '<div class="gset' + (r.done ? ' on' : '') + '"><span class="gs-n">' + (j + 1) + '</span>' + field(i, j, 'reps', r.reps, range, n + ' ' + u) + '<span class="gs-u">' + u + '</span>' +
+            (e.noKg ? '<span class="gs-x"></span>' : field(i, j, 'kg', r.kg, '', n + ' kg') + '<span class="gs-u">kg</span>') +
+            (mine ? '<button class="hb-tick' + (r.done ? ' on' : '') + '" data-act="gtick" data-i="' + i + '" data-j="' + j + '" aria-pressed="' + !!r.done + '" aria-label="' + esc('Tick ' + n) + '"><span>' + ico('check', 16) + '</span></button>' : '') + '</div>';
+        }).join('') + (mine && e.rows.length < 10 ? '<button class="hb-link" data-act="gset" data-i="' + i + '">+ Add a set</button>' : '') + '</div>';
+    }).join('');
+    if (mine) h += '<div class="gadd"><input type="text" name="gx" list="gx-names" maxlength="60" autocomplete="off" placeholder="Add an exercise" aria-label="Add an exercise" data-enter="gadd"><button class="btn" data-act="gadd">Add</button></div>' +
+      '<datalist id="gx-names">' + gymNames(p).map(function (n) { return '<option value="' + esc(n) + '"></option>'; }).join('') + '</datalist>' +
+      '<button class="btn gold block" data-act="gfin">Finish</button>';
+    s.body.querySelector('#gym').innerHTML = h;
+  }
+  function restStop() { clearInterval(restT); restT = null; var b = s.body.querySelector('#grest'); if (b) b.classList.add('hide'); }
+  function restDraw() {
+    var left = Math.ceil((restEnd - Date.now()) / 1000);
+    if (left <= 0) { restStop(); if (navigator.vibrate) try { navigator.vibrate(200); } catch (e) { /* no buzz */ } return; }
+    s.body.querySelector('#grest button').textContent = 'Rest ' + Math.floor(left / 60) + ':' + ('0' + left % 60).slice(-2) + ' · tap to skip';
+  }
+  function restStart() { clearInterval(restT); restEnd = Date.now() + 90000; s.body.querySelector('#grest').classList.remove('hide'); restDraw(); restT = setInterval(restDraw, 500); }
+  function clean(v, max, step) { return Math.round(Math.max(0, Math.min(max, num(String(v).replace(',', '.')))) / step) * step; }
+  function finish() {
+    var sets = [], count = {};
+    ex.forEach(function (e) {
+      e.rows.forEach(function (r) {
+        if (!r.done) return;
+        count[e.name] = (count[e.name] || 0) + 1; if (count[e.name] > 10) return;
+        sets.push({ exercise: e.name, set_no: count[e.name], reps: e.unit === 's' ? 0 : clean(r.reps, 100, 1), kg: e.noKg || String(r.kg).trim() === '' ? '' : clean(r.kg, 500, 0.25), secs: e.unit === 's' ? clean(r.reps, 600, 1) : '' });
+      });
+    });
+    if (!sets.length) { toast('Tick at least one set', 'err'); return; }
+    var best = gymBest(p, sets);
+    restStop(); ls(GYM_DRAFT, null);
+    saveLog(gymEntry(p, w), sets.slice(0, 120));
+    if (cur === 'home' && H) renderHome();
+    summary(sets.length, best);
+  }
+  function summary(n, best) {
+    s.h.textContent = 'Done';
+    s.body.innerHTML = '<div class="gdone">' + sealSvg(64, hhLetter()) + '<div class="hb-h2">' + n + (n === 1 ? ' set' : ' sets') + ' logged</div></div>' +
+      best.map(function (b) { return '<div class="gnew"><span class="hb-cap gold">New best</span><span class="grow">' + esc(b.name + ' · ' + b.words) + '</span></div>'; }).join('') +
+      '<div id="gfuel"></div><button class="btn block" data-act="gclose">Close</button>';
+    function fuel() {
+      var el = s.body.querySelector('#gfuel'), x = sharedOn() && SL ? snackOfDay(fToday()) : null; if (!el || !x) return;
+      var g = snackProtein(x);
+      el.innerHTML = '<button class="btn block grefuel" data-act="gsnack" data-i="' + SL.indexOf(x) + '">' + esc('Refuel: ' + x.title + (g ? ', ' + g + ' g protein' : '')) + '</button>';
+    }
+    fuel(); if (sharedOn() && !SL) slLoad().then(fuel);
+  }
+  draw();
+  if (sharedOn() && !SL) slLoad();
+  if (mine) ensureLib().then(null, function () { /* the names already here */ });
+  bindActs(s.body, {
+    gwatch: function () { /* the link opens YouTube */ },
+    gval: function (el) { var e = ex[+el.getAttribute('data-i')]; e.rows[+el.getAttribute('data-j')][el.getAttribute('data-f')] = el.value.trim(); keep(); },
+    gtick: function (el) {
+      var e = ex[+el.getAttribute('data-i')], r = e.rows[+el.getAttribute('data-j')];
+      if (!r.done && !(num(r.reps) > 0)) { toast(e.unit === 's' ? 'Add the seconds' : 'Add the reps', 'err'); return; }
+      r.done = !r.done; el.classList.toggle('on', r.done); el.setAttribute('aria-pressed', String(r.done)); el.parentNode.classList.toggle('on', r.done);
+      keep(); if (r.done) restStart(); else restStop();
+    },
+    gskip: restStop,
+    gset: function (el) { var e = ex[+el.getAttribute('data-i')], l = e.rows[e.rows.length - 1] || { reps: '', kg: '' }; e.rows.push({ reps: l.reps, kg: l.kg, done: false }); keep(); draw(); },
+    gadd: function () {
+      var n = val(s.body, 'gx').trim().slice(0, 60); if (!n) { toast('Name the exercise', 'err'); return; }
+      if (ex.length >= 12) { toast('That is 12 exercises, the most for one session', 'err'); return; }
+      if (ex.some(function (e) { return e.name.toLowerCase() === n.toLowerCase(); })) { toast('Already here', 'err'); return; }
+      ex.push(gymCard(p, date, { name: n, sets: 3, lo: 0, hi: 0, unit: /plank|hold|wall sit/i.test(n) ? 's' : 'reps', side: '' })); keep(); draw();
+    },
+    gfin: finish,
+    gsnack: function (el) { var x = SL ? SL[+el.getAttribute('data-i')] : null; if (x) openIdea(x, 'snack', {}); },
+    gclose: function () { s.close(); }
+  });
+}
+function liftsSave(entry, sets) {   // the sets go onto the phone at once; returns what puts them back if the server says no
+  var p = entry.person, d = entry.date, other = function (x) { return !(x.person === p && x.date === d); };
+  var old = (F.lifts || []).filter(function (x) { return !other(x); }), best = (F.lift_best = F.lift_best || {}), had = best[p] ? JSON.parse(JSON.stringify(best[p])) : null;
+  F.lifts = (F.lifts || []).filter(other).concat(sets.map(function (s) { return { date: d, person: p, workout_id: entry.workout_id || '', exercise: s.exercise, set_no: s.set_no, reps: s.reps, kg: s.kg, secs: s.secs }; }));
+  var b = best[p] = best[p] || {};
+  sets.forEach(function (s) { var o = b[s.exercise]; if (!o || setBeats(s, o)) b[s.exercise] = { kg: num(s.kg), reps: num(s.reps), secs: num(s.secs), date: d }; });
+  return function () { F.lifts = F.lifts.filter(other).concat(old); if (had) best[p] = had; else delete best[p]; };
+}
+
+/* ----- a kid's Fitness: Week | Workouts | My lifts (a grown-up looking at a kid's disc sees the same) ----- */
+function kidWeekSub(p) {
+  var s = fitWeekSums(p);
+  return s.planned ? s.done + ' of ' + s.planned + ' done this week' : (s.done ? s.done + (s.done === 1 ? ' session' : ' sessions') + ' this week' : '');
+}
+function kidNextCard(p) {
+  if (fOff !== 0) return '';
+  var mine = p === PROFILE, today = fToday(), log = logOn(p, today), done = !!(log && isDone(log)), flex = flexOn(p), nx = flex ? flexNext(p) : null, row = planRow(p, today), h = '';
+  if (!flex && row && row.type !== 'rest' && row.workout_id && !log && gymExercises(wkFind(row.workout_id))) nx = { id: row.workout_id, title: row.label };
+  if (done) h += '<div class="hb-eyebrow">Done today</div><div class="hb-h2 fh-n">' + esc(doneLabel(log, row)) + '</div>';
+  else if (nx) h += '<div class="hb-eyebrow next">Next up</div><div class="hb-h2 fh-n">' + esc(nx.title) + '</div><button class="btn gold block" style="margin-top:12px" data-act="gstart2" data-p="' + esc(p) + '" data-w="' + esc(nx.id) + '">' + esc((mine ? 'Start: ' : 'See: ') + nx.title) + '</button>';
+  if (mine) h += '<div class="row wrap" style="margin-top:' + (h ? '10' : '0') + 'px"><button class="btn grow" data-act="gpick">Start a workout</button><button class="btn grow" data-act="gown">' + GYM_OWN + '</button></div>';
+  h = h ? '<div class="card hero fhero gnext">' + h + '</div>' : '';
+  if (flex) h += '<div class="card row gdays"><div class="grow"><div class="hb-eyebrow">My days</div><div class="sm">' + esc(flexDaysOf(p).map(function (d) { return DOW[d]; }).join(', ')) + '</div></div><button class="chipb" data-act="gdays" data-p="' + esc(p) + '">Change</button></div>';
+  return h;
+}
+function kidPlanCard(p) {   // Workouts: the teen plan first, and My own workout
+  var st = fPerson(p).tpl, h = '';
+  swPlans().filter(function (pl) { return pl.for_kids && !(st && st.id === pl.id && !st.paused); }).forEach(function (pl) {
+    h += '<div class="card gplan"><div class="hb-eyebrow">Plan</div><div class="hb-h2">' + esc(pl.title) + '</div><div class="sm muted" style="margin:4px 0 10px">2 to 4 days a week, on the days you pick.</div><button class="btn gold block" data-act="gplan" data-p="' + esc(p) + '" data-id="' + esc(pl.id) + '">Start plan</button></div>';
+  });
+  if (p === PROFILE) h += '<button class="btn block sp-b" data-act="gown">' + GYM_OWN + '</button>';
+  return h;
+}
+function liftSpark(pts) {   // the top set of each week, 12 weeks
+  if (!pts.length) return '';
+  var W = 96, H = 28, lo = Math.min.apply(null, pts.map(function (x) { return x[1]; })), hi = Math.max.apply(null, pts.map(function (x) { return x[1]; }));
+  var X = function (w) { return 3 + w / 11 * (W - 6); }, Y = function (v) { return hi === lo ? H / 2 : H - 3 - (v - lo) / (hi - lo) * (H - 6); };
+  var s = '<svg class="gspark" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="Top set, last 12 weeks">';
+  if (pts.length > 1) s += '<polyline fill="none" stroke="var(--gold-fill)" stroke-width="2" stroke-linejoin="round" points="' + pts.map(function (x) { return X(x[0]).toFixed(1) + ',' + Y(x[1]).toFixed(1); }).join(' ') + '"/>';
+  var last = pts[pts.length - 1];
+  return s + '<circle cx="' + X(last[0]).toFixed(1) + '" cy="' + Y(last[1]).toFixed(1) + '" r="3" fill="var(--gold-fill)"/></svg>';
+}
+function weeksInRow(p) {   // weeks running with at least one session (this week counts once it has one)
+  var mon = ymd(mondayOf(fromYmd(fToday()))), n = 0;
+  for (var i = 0; i < 17; i++) {
+    var a = addDays(mon, -7 * i);
+    if (periodStats(p, a, addDays(a, 6)).done) n++; else if (i) break;
+  }
+  return n;
+}
+function liftsView(p) {
+  var today = fToday(), first = addDays(ymd(mondayOf(fromYmd(today))), -77), mr = monthRange(), by = {}, bests = (F.lift_best && F.lift_best[p]) || {};
+  (F.lifts || []).forEach(function (s) { if (s.person === p) (by[s.exercise] = by[s.exercise] || []).push(s); });
+  Object.keys(bests).forEach(function (n) { by[n] = by[n] || []; });
+  var n = periodStats(p, mr[0], mr[1]).done, wk = weeksInRow(p);
+  var h = '<div class="card gsum"><div class="grid2" style="text-align:center"><div><div class="big hb-fig">' + n + '</div><div class="xs muted">' + (n === 1 ? 'session' : 'sessions') + ' this month</div></div><div><div class="big hb-fig stk" style="justify-content:center">' + tic('flame', 24) + ' ' + wk + '</div><div class="xs muted">' + (wk === 1 ? 'week' : 'weeks') + ' in a row</div></div></div></div>';
+  var lastOf = function (k) { return by[k].reduce(function (a, s) { return s.date > a ? s.date : a; }, (bests[k] && bests[k].date) || ''); };
+  var names = Object.keys(by).sort(function (a, b) { var x = lastOf(a), y = lastOf(b); return x < y ? 1 : x > y ? -1 : (a < b ? -1 : 1); });
+  if (!names.length) return h + fitVoice(p === PROFILE ? 'Your lifts show here after your first workout.' : 'Nothing lifted yet.');
+  return h + '<div class="card flush">' + names.map(function (k) {
+    var list = by[k], best = bests[k] || setTop(list), secs = list.reduce(function (a, s) { return Math.max(a, num(s.secs)); }, num(best && best.secs));
+    var kgs = num(best && best.kg) > 0, value = function (s) { return kgs ? num(s.kg) : (secs ? num(s.secs) : num(s.reps)); };
+    var weeks = {}; list.forEach(function (s) { if (s.date < first) return; var w = Math.floor(Math.round((fromYmd(s.date) - fromYmd(first)) / 86400000) / 7); weeks[w] = Math.max(weeks[w] || 0, value(s)); });
+    var pts = Object.keys(weeks).map(function (w) { return [+w, weeks[w]]; }).sort(function (a, b) { return a[0] - b[0]; });
+    var isNew = !!best && best.date === today && list.some(function (s) { return s.date < today; });
+    return '<div class="glift"><div class="grow"><div class="gl-n">' + esc(k) + '</div><div class="sm muted">' + (best ? 'Best ' + esc(setWords(best)) : '') + '</div>' + (isNew ? '<span class="hb-cap gold">New best</span>' : '') + '</div>' + liftSpark(pts) + '</div>';
+  }).join('') + '</div>';
+}
+function renderKidFit(el, p) {
+  var v = fView === 'progress' ? 'lifts' : fView;
+  var h = chapterHtml('Fitness', isKid() ? '' : fitWhoBtn(p, false), v === 'week' ? kidWeekSub(p) : '');
+  h += ribbonsHtml(KID_VIEWS, v, 'fview').replace('class="hb-ribbons"', 'class="hb-ribbons fvseg"');
+  if (v === 'workouts') h += kidPlanCard(p) + workoutsView(p);
+  else if (v === 'lifts') h += liftsView(p);
+  else h += kidNextCard(p) + fitSealRow(p) + weekCard(p);
+  el.innerHTML = h; ribbonsSync(el);
+}
+function homeNext() {   // the Home training card's Start: a flex plan's next session, or a kid's planned gym session
+  if (!F || !PROFILE) return null;
+  var st = fPerson(PROFILE).tpl, today = fToday();
+  if (logOn(PROFILE, today)) return null;
+  if (st && !SW) { if (!gymSwAsked) { gymSwAsked = true; swLoad().then(function (l) { if (l && cur === 'home' && H) renderHome(); }); } return null; }
+  if (flexOn(PROFILE)) return flexNext(PROFILE);
+  var row = isKid() ? planRow(PROFILE, today) : null;
+  return row && row.type !== 'rest' && row.workout_id && gymExercises(wkFind(row.workout_id)) ? { id: row.workout_id, title: row.label } : null;
 }
 
 /* =====================================================================

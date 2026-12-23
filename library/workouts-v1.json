@@ -4,6 +4,75 @@
  "note": "Shared workout library for House of. Videos are free on YouTube; steps are our own short summaries.",
  "workouts": [
   {
+   "id": "teen-gym-a",
+   "title": "Gym starter A",
+   "kind": "gym",
+   "minutes": 45,
+   "level": "easy",
+   "equipment": [
+    "barbell",
+    "cable",
+    "dumbbells"
+   ],
+   "focus": [
+    "full",
+    "legs",
+    "upper"
+   ],
+   "steps": [
+    "Barbell back squat 3 x 8-12",
+    "Barbell bench press 3 x 8-12",
+    "Lat pulldown 3 x 8-12",
+    "Dumbbell Romanian deadlift 3 x 8-12",
+    "Cable face pull 2 x 12-15",
+    "Plank 3 x 30-45 s"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=DTUPgXC9Qsk",
+   "channel": "Mind Pump Show",
+   "image": "https://i.ytimg.com/vi/DTUPgXC9Qsk/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=DTUPgXC9Qsk",
+   "tags": [
+    "teen",
+    "beginner",
+    "full body"
+   ]
+  },
+  {
+   "id": "teen-gym-b",
+   "title": "Gym starter B",
+   "kind": "gym",
+   "minutes": 45,
+   "level": "easy",
+   "equipment": [
+    "machines",
+    "cable",
+    "dumbbells",
+    "barbell"
+   ],
+   "focus": [
+    "full",
+    "legs",
+    "upper"
+   ],
+   "steps": [
+    "Leg press 3 x 10-12",
+    "Seated cable row 3 x 8-12",
+    "Dumbbell shoulder press 3 x 8-12",
+    "Barbell hip thrust 3 x 8-12",
+    "Dumbbell walking lunge 2 x 10 each leg",
+    "Cable woodchop 2 x 10 each side"
+   ],
+   "video_url": "https://www.youtube.com/watch?v=7dwd32vXqCE",
+   "channel": "Mind Pump Show",
+   "image": "https://i.ytimg.com/vi/7dwd32vXqCE/hqdefault.jpg",
+   "source_url": "https://www.youtube.com/watch?v=7dwd32vXqCE",
+   "tags": [
+    "teen",
+    "beginner",
+    "machines"
+   ]
+  },
+  {
    "id": "home-madfit-small-space",
    "title": "Small space full body",
    "kind": "home",
@@ -4326,6 +4395,48 @@
  ],
  "plans": [
   {
+   "id": "teen3",
+   "title": "Gym starter",
+   "group": "gym",
+   "for": "teenagers new to the gym: the whole gym, 8 to 12 reps, on whichever days you go",
+   "goals": [
+    "lift"
+   ],
+   "for_kids": true,
+   "flex": true,
+   "weeks": 2,
+   "repeat": true,
+   "days_per_week": 3,
+   "week_plans": [
+    {
+     "days": {
+      "0": {
+       "workout_id": "teen-gym-a"
+      },
+      "2": {
+       "workout_id": "teen-gym-b"
+      },
+      "4": {
+       "workout_id": "teen-gym-a"
+      }
+     }
+    },
+    {
+     "days": {
+      "0": {
+       "workout_id": "teen-gym-b"
+      },
+      "2": {
+       "workout_id": "teen-gym-a"
+      },
+      "4": {
+       "workout_id": "teen-gym-b"
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "gym3",
    "title": "Gym strength",
    "group": "gym",
@@ -4933,6 +5044,493 @@
       },
       "4": {
        "workout_id": "yoga-vinyasa-20"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "race_plans": [
+  {
+   "id": "race-marathon16",
+   "title": "Marathon in 16 weeks",
+   "race": "marathon",
+   "for": "for runners who have done a half marathon or more; the long run builds to 32 km, then 3 weeks easing off",
+   "weeks": 16,
+   "days_per_week": 4,
+   "race_day": 6,
+   "week_plans": [
+    {
+     "phase": "Base",
+     "cutback": false,
+     "days": {
+      "1": {
+       "label": "Easy run 6 km",
+       "type": "run",
+       "km": 6,
+       "detail": "Easy pace, you can chat"
+      },
+      "2": {
+       "label": "Easy run 5 km",
+       "type": "run",
+       "km": 5,
+       "detail": "Easy pace, you can chat"
+      },
+      "4": {
+       "label": "Easy run 5 km",
+       "type": "run",
+       "km": 5,
+       "detail": "Easy pace, you can chat"
+      },
+      "6": {
+       "label": "Long run 12 km",
+       "type": "run",
+       "km": 12,
+       "detail": "Slow and steady"
+      }
+     }
+    },
+    {
+     "phase": "Base",
+     "cutback": false,
+     "days": {
+      "1": {
+       "label": "Easy run 6 km",
+       "type": "run",
+       "km": 6,
+       "detail": "Easy pace, you can chat"
+      },
+      "2": {
+       "label": "Steady run 7 km",
+       "type": "run",
+       "km": 7,
+       "detail": "Comfortable but purposeful, short sentences only"
+      },
+      "4": {
+       "label": "Easy run 5 km",
+       "type": "run",
+       "km": 5,
+       "detail": "Easy pace, you can chat"
+      },
+      "6": {
+       "label": "Long run 14 km",
+       "type": "run",
+       "km": 14,
+       "detail": "Slow and steady"
+      }
+     }
+    },
+    {
+     "phase": "Base",
+     "cutback": false,
+     "days": {
+      "1": {
+       "label": "Easy run 7 km",
+       "type": "run",
+       "km": 7,
+       "detail": "Easy pace, you can chat"
+      },
+      "2": {
+       "label": "Steady run 8 km",
+       "type": "run",
+       "km": 8,
+       "detail": "Comfortable but purposeful, short sentences only"
+      },
+      "4": {
+       "label": "Easy run 5 km",
+       "type": "run",
+       "km": 5,
+       "detail": "Easy pace, you can chat"
+      },
+      "6": {
+       "label": "Long run 16 km",
+       "type": "run",
+       "km": 16,
+       "detail": "Slow and steady"
+      }
+     }
+    },
+    {
+     "phase": "Base",
+     "cutback": true,
+     "days": {
+      "1": {
+       "label": "Easy run 5 km",
+       "type": "run",
+       "km": 5,
+       "detail": "Easy pace, you can chat"
+      },
+      "2": {
+       "label": "Easy run 6 km",
+       "type": "run",
+       "km": 6,
+       "detail": "Easy pace, you can chat"
+      },
+      "4": {
+       "label": "Easy run 5 km",
+       "type": "run",
+       "km": 5,
+       "detail": "Easy pace, you can chat"
+      },
+      "6": {
+       "label": "Long run 12 km",
+       "type": "run",
+       "km": 12,
+       "detail": "Slow and steady"
+      }
+     }
+    },
+    {
+     "phase": "Build",
+     "cutback": false,
+     "days": {
+      "1": {
+       "label": "Hill reps 8 km",
+       "type": "run",
+       "km": 8,
+       "detail": "10 min easy, 6 x 60 s uphill hard, jog back down, 10 min easy"
+      },
+      "2": {
+       "label": "Easy run 6 km",
+       "type": "run",
+       "km": 6,
+       "detail": "Easy pace, you can chat"
+      },
+      "4": {
+       "label": "Easy run 6 km",
+       "type": "run",
+       "km": 6,
+       "detail": "Easy pace, you can chat"
+      },
+      "6": {
+       "label": "Long run 18 km",
+       "type": "run",
+       "km": 18,
+       "detail": "Slow and steady"
+      }
+     }
+    },
+    {
+     "phase": "Build",
+     "cutback": false,
+     "days": {
+      "1": {
+       "label": "Tempo run 9 km",
+       "type": "run",
+       "km": 9,
+       "detail": "2 km easy, 5 km comfortably hard, 2 km easy"
+      },
+      "2": {
+       "label": "Easy run 6 km",
+       "type": "run",
+       "km": 6,
+       "detail": "Easy pace, you can chat"
+      },
+      "4": {
+       "label": "Easy run 6 km",
+       "type": "run",
+       "km": 6,
+       "detail": "Easy pace, you can chat"
+      },
+      "6": {
+       "label": "Long run 20 km",
+       "type": "run",
+       "km": 20,
+       "detail": "Slow and steady"
+      }
+     }
+    },
+    {
+     "phase": "Build",
+     "cutback": false,
+     "days": {
+      "1": {
+       "label": "Intervals 9 km",
+       "type": "run",
+       "km": 9,
+       "detail": "2 km easy, 5 x 1 km at 10K effort with 2 min jog, 2 km easy"
+      },
+      "2": {
+       "label": "Easy run 7 km",
+       "type": "run",
+       "km": 7,
+       "detail": "Easy pace, you can chat"
+      },
+      "4": {
+       "label": "Easy run 6 km",
+       "type": "run",
+       "km": 6,
+       "detail": "Easy pace, you can chat"
+      },
+      "6": {
+       "label": "Long run 23 km",
+       "type": "run",
+       "km": 23,
+       "detail": "Slow and steady"
+      }
+     }
+    },
+    {
+     "phase": "Build",
+     "cutback": true,
+     "days": {
+      "1": {
+       "label": "Easy run 6 km",
+       "type": "run",
+       "km": 6,
+       "detail": "Easy pace, you can chat"
+      },
+      "2": {
+       "label": "Steady run 8 km",
+       "type": "run",
+       "km": 8,
+       "detail": "Comfortable but purposeful, short sentences only"
+      },
+      "4": {
+       "label": "Easy run 5 km",
+       "type": "run",
+       "km": 5,
+       "detail": "Easy pace, you can chat"
+      },
+      "6": {
+       "label": "Long run 16 km",
+       "type": "run",
+       "km": 16,
+       "detail": "Steady; or race a half marathon this weekend"
+      }
+     }
+    },
+    {
+     "phase": "Build",
+     "cutback": false,
+     "days": {
+      "1": {
+       "label": "Tempo run 10 km",
+       "type": "run",
+       "km": 10,
+       "detail": "2 km easy, 6 km comfortably hard, 2 km easy"
+      },
+      "2": {
+       "label": "Easy run 7 km",
+       "type": "run",
+       "km": 7,
+       "detail": "Easy pace, you can chat"
+      },
+      "4": {
+       "label": "Easy run 6 km",
+       "type": "run",
+       "km": 6,
+       "detail": "Easy pace, you can chat"
+      },
+      "6": {
+       "label": "Long run 26 km",
+       "type": "run",
+       "km": 26,
+       "detail": "Slow and steady"
+      }
+     }
+    },
+    {
+     "phase": "Build",
+     "cutback": false,
+     "days": {
+      "1": {
+       "label": "Intervals 10 km",
+       "type": "run",
+       "km": 10,
+       "detail": "2 km easy, 6 x 1 km at 10K effort with 2 min jog, 2 km easy"
+      },
+      "2": {
+       "label": "Easy run 8 km",
+       "type": "run",
+       "km": 8,
+       "detail": "Easy pace, you can chat"
+      },
+      "4": {
+       "label": "Easy run 6 km",
+       "type": "run",
+       "km": 6,
+       "detail": "Easy pace, you can chat"
+      },
+      "6": {
+       "label": "Long run 28 km",
+       "type": "run",
+       "km": 28,
+       "detail": "Slow and steady, the last 8 km at marathon pace"
+      }
+     }
+    },
+    {
+     "phase": "Peak",
+     "cutback": false,
+     "days": {
+      "1": {
+       "label": "Marathon pace run 12 km",
+       "type": "run",
+       "km": 12,
+       "detail": "2 km easy, 8 km at marathon pace, 2 km easy"
+      },
+      "2": {
+       "label": "Easy run 8 km",
+       "type": "run",
+       "km": 8,
+       "detail": "Easy pace, you can chat"
+      },
+      "4": {
+       "label": "Easy run 6 km",
+       "type": "run",
+       "km": 6,
+       "detail": "Easy pace, you can chat"
+      },
+      "6": {
+       "label": "Long run 30 km",
+       "type": "run",
+       "km": 30,
+       "detail": "Slow and steady; practise your race fuel and drinks"
+      }
+     }
+    },
+    {
+     "phase": "Peak",
+     "cutback": true,
+     "days": {
+      "1": {
+       "label": "Easy run 8 km",
+       "type": "run",
+       "km": 8,
+       "detail": "Easy pace, you can chat"
+      },
+      "2": {
+       "label": "Steady run 8 km",
+       "type": "run",
+       "km": 8,
+       "detail": "Comfortable but purposeful, short sentences only"
+      },
+      "4": {
+       "label": "Easy run 6 km",
+       "type": "run",
+       "km": 6,
+       "detail": "Easy pace, you can chat"
+      },
+      "6": {
+       "label": "Long run 21 km",
+       "type": "run",
+       "km": 21,
+       "detail": "Steady, the middle 8 km at marathon pace"
+      }
+     }
+    },
+    {
+     "phase": "Peak",
+     "cutback": false,
+     "days": {
+      "1": {
+       "label": "Tempo run 12 km",
+       "type": "run",
+       "km": 12,
+       "detail": "3 km easy, 2 x 3 km comfortably hard with 3 min jog, 3 km easy"
+      },
+      "2": {
+       "label": "Easy run 8 km",
+       "type": "run",
+       "km": 8,
+       "detail": "Easy pace, you can chat"
+      },
+      "4": {
+       "label": "Easy run 6 km",
+       "type": "run",
+       "km": 6,
+       "detail": "Easy pace, you can chat"
+      },
+      "6": {
+       "label": "Long run 32 km",
+       "type": "run",
+       "km": 32,
+       "detail": "Your longest run: race kit and breakfast, the last 10 km at marathon pace"
+      }
+     }
+    },
+    {
+     "phase": "Taper & Race",
+     "cutback": false,
+     "days": {
+      "1": {
+       "label": "Marathon pace run 10 km",
+       "type": "run",
+       "km": 10,
+       "detail": "2 km easy, 6 km at marathon pace, 2 km easy"
+      },
+      "2": {
+       "label": "Easy run 6 km",
+       "type": "run",
+       "km": 6,
+       "detail": "Easy pace, you can chat"
+      },
+      "4": {
+       "label": "Easy run 5 km",
+       "type": "run",
+       "km": 5,
+       "detail": "Easy pace, you can chat"
+      },
+      "6": {
+       "label": "Long run 24 km",
+       "type": "run",
+       "km": 24,
+       "detail": "Slow and steady"
+      }
+     }
+    },
+    {
+     "phase": "Taper & Race",
+     "cutback": false,
+     "days": {
+      "1": {
+       "label": "Intervals 8 km",
+       "type": "run",
+       "km": 8,
+       "detail": "2 km easy, 5 x 800 m brisk with 2 min jog, 2 km easy"
+      },
+      "2": {
+       "label": "Easy run 6 km",
+       "type": "run",
+       "km": 6,
+       "detail": "Easy pace, you can chat"
+      },
+      "4": {
+       "label": "Easy run 5 km",
+       "type": "run",
+       "km": 5,
+       "detail": "Easy pace, you can chat"
+      },
+      "6": {
+       "label": "Long run 16 km",
+       "type": "run",
+       "km": 16,
+       "detail": "Slow and steady"
+      }
+     }
+    },
+    {
+     "phase": "Taper & Race",
+     "cutback": false,
+     "days": {
+      "1": {
+       "label": "Easy run 5 km",
+       "type": "run",
+       "km": 5,
+       "detail": "Easy, with 4 x 1 min a little faster"
+      },
+      "4": {
+       "label": "Easy jog 3 km",
+       "type": "run",
+       "km": 3,
+       "detail": "Very easy jog, legs loose"
+      },
+      "6": {
+       "label": "Race day: Marathon",
+       "type": "race",
+       "km": 42.2,
+       "detail": "Start at your planned pace and stick to it"
       }
      }
     }
